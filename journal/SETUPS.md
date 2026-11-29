@@ -21,14 +21,14 @@ Confirmation needed: a daily CHoCH or BOS up within 15 days, without a daily clo
 
 CONTEXT
 Trend: MIXED (one of phase / weekly structure agrees)
-- Cycle: 31 months after the halving (bull phase on the halving clock); 52.5% below the all-time high
+- Cycle: 31 months after the halving (bull phase on the halving clock); 52.0% below the all-time high
 - Weekly structure: bear (last: weekly CHoCH down at 74,913 (week of 2026-11-02))
 - Daily structure: bear (last: daily BOS down at 61,947 (2026-11-19))
 - weekly EMA50 77,222 / EMA200 69,608 (50 above 200)
 Where price is likely to meet resistance next (nearest levels in the trade's direction):
-- 60,883: daily bearish FVG 60,883-61,365, 2.7% away (0.2x the stop distance)
-- 64,197: daily swing high 64,197 (2026-06-07), 8.2% away (0.7x the stop distance)
-- 64,505: daily swing high 64,505 (2026-11-23), 8.8% away (0.7x the stop distance)
+- 60,883: daily bearish FVG 60,883-61,365, 1.7% away (0.1x the stop distance)
+- 64,197: daily swing high 64,197 (2026-06-07), 7.2% away (0.6x the stop distance)
+- 64,505: daily swing high 64,505 (2026-11-23), 7.7% away (0.6x the stop distance)
 
 Verdict: not a trade yet - waiting for confirmation
 Setup status: candidate, forward-test only; candidate: 89% (9) and 81% (16) vs matched random 75%/71%; not independent proof.
