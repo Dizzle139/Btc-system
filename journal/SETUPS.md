@@ -3,25 +3,25 @@
 ## Today's bias
 
 ```
-[BIAS 2026-11-27] BULLISH  (close 59,307)
+[BIAS 2026-11-28] BULLISH  (close 59,318)
 Up 10% before down 10% in this setting: 96% (2011-18) / 81% (2019-26).
 
 WHY
 - Halving clock: 31 months after the halving = bull phase. In 30+ months after the halving, price rose 10% before falling 10% 74% / 64% of the time (2011-18 / 2019-26; base rate 61% / 57%).
-- Close 59,307 is 14.8% below the weekly EMA200 (69,608). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.
+- Close 59,318 is 14.8% below the weekly EMA200 (69,608). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.
 - Together (bull phase, below the weekly EMA200): up 10% first 96% / 81% of the time.
-- 52.5% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split).
+- 52.4% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split).
 - Caution: past days in this setting were mostly 66-81% below the ATH; today is 52% (OUTSIDE that range, so history is a weaker guide here).
 - Weekly structure bear, daily structure bear, weekly EMA50 above EMA200. Context only: in testing, structure did not predict the next 10% move's direction (since 2019 a bearish weekly structure was followed by an up-move more often).
 
 Nearest levels above (resistance):
-- 60,883: daily bearish FVG 60,883-61,365, 2.7% away
+- 60,883: daily bearish FVG 60,883-61,365, 2.6% away
 - 64,197: daily swing high 64,197 (2026-06-07), 8.2% away
-- 64,505: daily swing high 64,505 (2026-11-23), 8.8% away
+- 64,505: daily swing high 64,505 (2026-11-23), 8.7% away
 Nearest levels below (support):
-- 59,100: daily swing low 59,100 (2026-06-05), 0.3% away
-- 58,035: daily swing low 58,035 (2026-06-25), 2.1% away
-- 57,735: daily swing low 57,735 (2026-07-01), 2.7% away
+- 59,313: weekly bullish FVG 53,015-59,313, 0.0% away
+- 59,100: daily swing low 59,100 (2026-06-05), 0.4% away
+- 58,035: daily swing low 58,035 (2026-06-25), 2.2% away
 
 A bias is a probability from history, not a forecast. Research, not financial advice.
 ```
@@ -48,14 +48,14 @@ Confirmation needed: a daily CHoCH or BOS up within 15 days, without a daily clo
 CONTEXT
 Trend: MIXED (one of phase / weekly structure agrees)
 Bias: BULLISH - this trade goes WITH it
-- Cycle: 31 months after the halving (bull phase on the halving clock); 52.5% below the all-time high
+- Cycle: 31 months after the halving (bull phase on the halving clock); 52.0% below the all-time high
 - Weekly structure: bear (last: weekly CHoCH down at 74,913 (week of 2026-11-02))
 - Daily structure: bear (last: daily BOS down at 61,947 (2026-11-19))
 - weekly EMA50 77,222 / EMA200 69,608 (50 above 200)
 Where price is likely to meet resistance next (nearest levels in the trade's direction):
-- 60,883: daily bearish FVG 60,883-61,365, 2.7% away (0.2x the stop distance)
-- 64,197: daily swing high 64,197 (2026-06-07), 8.2% away (0.7x the stop distance)
-- 64,505: daily swing high 64,505 (2026-11-23), 8.8% away (0.7x the stop distance)
+- 60,883: daily bearish FVG 60,883-61,365, 1.7% away (0.1x the stop distance)
+- 64,197: daily swing high 64,197 (2026-06-07), 7.2% away (0.6x the stop distance)
+- 64,505: daily swing high 64,505 (2026-11-23), 7.7% away (0.6x the stop distance)
 
 Verdict: not a trade yet - waiting for confirmation
 Setup status: candidate, forward-test only; candidate: 89% (9) and 81% (16) vs matched random 75%/71%; not independent proof.
