@@ -1,0 +1,89 @@
+date,close,bias,up_first_2011_18,up_first_2019_26,phase,vs_weekly_ema200
+2026-09-01,77397.43,BEARISH,25,27,bear,above
+2026-09-02,77301.83,BEARISH,25,27,bear,above
+2026-09-03,81265.00,BEARISH,25,27,bear,above
+2026-09-04,79676.60,BEARISH,25,27,bear,above
+2026-09-05,79830.42,BEARISH,25,27,bear,above
+2026-09-06,80338.98,BEARISH,25,27,bear,above
+2026-09-07,79090.41,BEARISH,25,27,bear,above
+2026-09-08,78449.00,BEARISH,25,27,bear,above
+2026-09-09,78281.65,BEARISH,25,27,bear,above
+2026-09-10,76528.75,BEARISH,25,27,bear,above
+2026-09-11,77212.48,BEARISH,25,27,bear,above
+2026-09-12,77269.22,BEARISH,25,27,bear,above
+2026-09-13,76808.69,BEARISH,25,27,bear,above
+2026-09-14,78185.01,BEARISH,25,27,bear,above
+2026-09-15,75577.29,BEARISH,25,27,bear,above
+2026-09-16,76138.60,BEARISH,25,27,bear,above
+2026-09-17,76354.94,BEARISH,25,27,bear,above
+2026-09-18,80878.77,BEARISH,25,27,bear,above
+2026-09-19,81235.14,BEARISH,25,27,bear,above
+2026-09-20,81151.65,BEARISH,25,27,bear,above
+2026-09-21,86586.52,BEARISH,25,27,bear,above
+2026-09-22,86201.35,BEARISH,25,27,bear,above
+2026-09-23,84384.54,BEARISH,25,27,bear,above
+2026-09-24,84383.03,BEARISH,25,27,bear,above
+2026-09-25,84089.54,BEARISH,25,27,bear,above
+2026-09-26,84433.05,BEARISH,25,27,bear,above
+2026-09-27,84457.20,BEARISH,25,27,bear,above
+2026-09-28,83461.65,BEARISH,25,27,bear,above
+2026-09-29,83629.41,BEARISH,25,27,bear,above
+2026-09-30,83562.58,BEARISH,25,27,bear,above
+2026-10-01,84852.65,BEARISH,25,27,bear,above
+2026-10-02,84500.84,BEARISH,25,27,bear,above
+2026-10-03,84746.87,BEARISH,25,27,bear,above
+2026-10-04,86510.16,BEARISH,25,27,bear,above
+2026-10-05,85756.06,BEARISH,25,27,bear,above
+2026-10-06,85553.52,BEARISH,25,27,bear,above
+2026-10-07,83274.86,BEARISH,25,27,bear,above
+2026-10-08,81676.02,BEARISH,25,27,bear,above
+2026-10-09,82562.20,BEARISH,25,27,bear,above
+2026-10-10,82922.78,BEARISH,25,27,bear,above
+2026-10-11,83679.01,BEARISH,25,27,bear,above
+2026-10-12,81745.86,BEARISH,25,27,bear,above
+2026-10-13,83093.57,BEARISH,25,27,bear,above
+2026-10-14,81574.32,BEARISH,25,27,bear,above
+2026-10-15,82131.10,BEARISH,25,27,bear,above
+2026-10-16,81501.10,BEARISH,25,27,bear,above
+2026-10-17,81384.63,BEARISH,25,27,bear,above
+2026-10-18,82001.58,BEARISH,25,27,bear,above
+2026-10-19,81840.01,BEARISH,25,27,bear,above
+2026-10-20,82946.03,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-21,84023.24,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-22,81315.35,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-23,81076.46,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-24,80771.95,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-25,80048.21,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-26,80005.52,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-27,80811.00,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-28,81250.12,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-29,77792.67,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-30,77187.27,NEUTRAL (about the base rate),68,60,bull,above
+2026-10-31,77429.98,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-01,78233.25,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-02,76674.25,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-03,77345.00,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-04,80434.13,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-05,75971.22,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-06,75746.53,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-07,75747.40,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-08,74742.52,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-09,75266.85,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-10,73697.92,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-11,73915.03,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-12,71374.07,NEUTRAL (about the base rate),68,60,bull,above
+2026-11-13,68225.90,BULLISH,96,81,bull,below
+2026-11-14,64113.69,BULLISH,96,81,bull,below
+2026-11-15,65312.48,BULLISH,96,81,bull,below
+2026-11-16,64821.90,BULLISH,96,81,bull,below
+2026-11-17,64877.24,BULLISH,96,81,bull,below
+2026-11-18,62976.18,BULLISH,96,81,bull,below
+2026-11-19,61914.05,BULLISH,96,81,bull,below
+2026-11-20,58813.83,BULLISH,96,81,bull,below
+2026-11-21,60078.34,BULLISH,96,81,bull,below
+2026-11-22,61169.55,BULLISH,96,81,bull,below
+2026-11-23,61209.32,BULLISH,96,81,bull,below
+2026-11-24,59743.50,BULLISH,96,81,bull,below
+2026-11-25,60382.11,BULLISH,96,81,bull,below
+2026-11-26,60492.37,BULLISH,96,81,bull,below
+2026-11-27,59306.95,BULLISH,96,81,bull,below

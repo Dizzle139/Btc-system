@@ -273,7 +273,7 @@ def targets(M, i, side, entry, stop, k=3):
     """Where price is likely to go next, from structure: the nearest active opposing zones (daily and weekly) and the
     nearest swing levels in the trade's direction, beyond the entry. Room = distance / stop distance."""
     C = M.C
-    risk = abs(entry / stop - 1) if stop else None
+    risk = abs(entry / stop - 1) if stop else None  # no stop -> no room figure
     lv = []
     for tf in ("D", "W"):
         for zside, bot, top, kd, inv, kind, ztf in M.ZT[tf]:
@@ -322,6 +322,8 @@ def context(M, sig):
         daily_structure=sd_, daily_last=None if ld is None else f"daily {ld['kind']} {ld['dir']} at {ld['level']:,.0f} ({M.dates[ld['idx']]})",
         weekly_ema=f"weekly EMA50 {M.we50[i]:,.0f} / EMA200 {M.we200[i]:,.0f} ({'50 above 200' if M.we50[i] > M.we200[i] else '50 below 200'})",
         trend=trend, trend_score=agree, targets=tg,
+        bias=BIAS_CELLS[(bool(M.bull_phase[i]), bool(M.C[i] < M.we200[i]))][0],
+        bias_with=bias_dir(M, i) == side, bias_against=bias_dir(M, i) == -side,
         stop_pct=None if not sig["stop"] else round(abs(entry / sig["stop"] - 1) * 100, 1))
 
 
@@ -357,3 +359,59 @@ def outcome(M, s, horizon=120):
         status = "+10% reached, open"
     return dict(status=status, day=None, best=round(best, 1), hit10=hit10, hit20=hit20,
                 now=round((C[-1] / C[e] - 1) * 100 * side, 1))
+
+
+# ---------------------------------------------------------------- market bias (research/moves/bias_test.py, step 15)
+# Tested: which comes first on daily closes within 120 days, +10% or -10%. Only the halving phase and the close vs the
+# weekly EMA200 separated up-first from down-first in BOTH halves. Structure (weekly/daily), weekly EMA50 vs 200 and
+# distance from the ATH did not, so they are shown as context only.
+BIAS_CELLS = {  # (bull phase, below weekly EMA200) -> label, up-first % 2011-18, 2019-26
+    (True, True): ("BULLISH", 96, 81),
+    (False, True): ("LEANING UP", 77, 64),
+    (True, False): ("NEUTRAL (about the base rate)", 68, 60),
+    (False, False): ("BEARISH", 25, 27),
+}
+CLOCK = [(0, 182, "0-6 months after the halving", 87, 69), (182, 548, "6-18 months after the halving", 60, 57),
+         (548, 913, "18-30 months after the halving (bear window)", 36, 40), (913, 99999, "30+ months after the halving", 74, 64)]
+
+
+def bias_dir(M, i):
+    bull, below = bool(M.bull_phase[i]), bool(M.C[i] < M.we200[i])
+    return 1 if (bull and below) else -1 if (not bull and not below) else 0
+
+
+def bias(M, i=None):
+    i = M.n - 1 if i is None else i
+    C = float(M.C[i])
+    bull, below = bool(M.bull_phase[i]), bool(C < M.we200[i])
+    label, a, b = BIAS_CELLS[(bull, below)]
+    w = next(x for x in CLOCK if x[0] <= M.hc[i] < x[1])
+    why = [f"Halving clock: {M.hc[i] / 30.44:.0f} months after the halving = {'bull' if bull else 'bear'} phase. In {w[2]}, price rose 10% before falling 10% {w[3]}% / {w[4]}% of the time (2011-18 / 2019-26; base rate 61% / 57%).",
+           f"Close {C:,.0f} is {abs(C / M.we200[i] - 1) * 100:.1f}% {'below' if below else 'above'} the weekly EMA200 ({M.we200[i]:,.0f}). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.",
+           f"Together ({'bull' if bull else 'bear'} phase, {'below' if below else 'above'} the weekly EMA200): up 10% first {a}% / {b}% of the time.",
+           f"{M.below_ath[i]:.1f}% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split)."]
+    struct = [f"Weekly structure {M.st_w[i] or 'none'}, daily structure {M.st_d[i] or 'none'}, weekly EMA50 {'above' if M.we50[i] > M.we200[i] else 'below'} EMA200. "
+              "Context only: in testing, structure did not predict the next 10% move's direction (since 2019 a bearish weekly structure was followed by an up-move more often)."]
+    same = np.flatnonzero((M.bull_phase == bull) & ((M.C < M.we200) == below) & (np.arange(M.n) >= 200) & (np.arange(M.n) < i - 120))
+    if len(same):
+        lo_, hi_ = np.percentile(M.below_ath[same], [10, 90])
+        now = M.below_ath[i]
+        fit = "inside" if lo_ <= now <= hi_ else "OUTSIDE"
+        why.append(f"Caution: past days in this setting were mostly {lo_:.0f}-{hi_:.0f}% below the ATH; today is {now:.0f}% ({fit} that range"
+                   + (", so history is a weaker guide here)." if fit == "OUTSIDE" else ")."))
+    up = targets(M, i, 1, C, None, k=3)
+    dn = targets(M, i, -1, C, None, k=3)
+    return dict(date=M.dates[i], close=C, label=label, dir=bias_dir(M, i), up_first=(a, b), why=why, structure=struct,
+                resistance=up, support=dn)
+
+
+def bias_text(B):
+    lines = [f"[BIAS {B['date']}] {B['label']}  (close {B['close']:,.0f})",
+             f"Up 10% before down 10% in this setting: {B['up_first'][0]}% (2011-18) / {B['up_first'][1]}% (2019-26).", "", "WHY"]
+    lines += [f"- {x}" for x in B["why"]] + [f"- {x}" for x in B["structure"]]
+    if B["resistance"]:
+        lines += ["", "Nearest levels above (resistance):"] + [f"- {t['price']:,.0f}: {t['what']}, {t['dist_pct']}% away" for t in B["resistance"]]
+    if B["support"]:
+        lines += ["Nearest levels below (support):"] + [f"- {t['price']:,.0f}: {t['what']}, {t['dist_pct']}% away" for t in B["support"]]
+    lines += ["", "A bias is a probability from history, not a forecast. Research, not financial advice."]
+    return "\n".join(lines)

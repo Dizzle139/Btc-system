@@ -1,0 +1,182 @@
+{
+ "base": {
+  "2011-18": {
+   "n": 2493,
+   "up_first": 61
+  },
+  "2019-26": {
+   "n": 2874,
+   "up_first": 57
+  }
+ },
+ "readings": {
+  "phase": {
+   "bear": {
+    "2011-18": {
+     "n": 991,
+     "up": 48
+    },
+    "2019-26": {
+     "n": 737,
+     "up": 40
+    }
+   },
+   "bull": {
+    "2011-18": {
+     "n": 1502,
+     "up": 70
+    },
+    "2019-26": {
+     "n": 2137,
+     "up": 63
+    }
+   }
+  },
+  "weekly_structure": {
+   "bear": {
+    "2011-18": {
+     "n": 666,
+     "up": 55
+    },
+    "2019-26": {
+     "n": 1257,
+     "up": 63
+    }
+   },
+   "bull": {
+    "2011-18": {
+     "n": 1827,
+     "up": 64
+    },
+    "2019-26": {
+     "n": 1617,
+     "up": 52
+    }
+   }
+  },
+  "daily_structure": {
+   "bear": {
+    "2011-18": {
+     "n": 981,
+     "up": 52
+    },
+    "2019-26": {
+     "n": 1235,
+     "up": 59
+    }
+   },
+   "bull": {
+    "2011-18": {
+     "n": 1512,
+     "up": 67
+    },
+    "2019-26": {
+     "n": 1639,
+     "up": 55
+    }
+   }
+  },
+  "weekly_ema": {
+   "50 above 200": {
+    "2011-18": {
+     "n": 2179,
+     "up": 58
+    },
+    "2019-26": {
+     "n": 2797,
+     "up": 57
+    }
+   },
+   "50 below 200": {
+    "2011-18": {
+     "n": 314,
+     "up": 84
+    },
+    "2019-26": {
+     "n": 77,
+     "up": 38
+    }
+   }
+  },
+  "vs_weekly_ema200": {
+   "above": {
+    "2011-18": {
+     "n": 2101,
+     "up": 56
+    },
+    "2019-26": {
+     "n": 2388,
+     "up": 54
+    }
+   },
+   "below": {
+    "2011-18": {
+     "n": 392,
+     "up": 88
+    },
+    "2019-26": {
+     "n": 486,
+     "up": 72
+    }
+   }
+  },
+  "below_ath": {
+   "20-50%": {
+    "2011-18": {
+     "n": 651,
+     "up": 55
+    },
+    "2019-26": {
+     "n": 1076,
+     "up": 54
+    }
+   },
+   "50%+": {
+    "2011-18": {
+     "n": 1241,
+     "up": 59
+    },
+    "2019-26": {
+     "n": 999,
+     "up": 66
+    }
+   },
+   "under 20%": {
+    "2011-18": {
+     "n": 601,
+     "up": 73
+    },
+    "2019-26": {
+     "n": 799,
+     "up": 50
+    }
+   }
+  }
+ },
+ "kept": [
+  "phase"
+ ],
+ "score": {
+  "-1": {
+   "2011-18": {
+    "n": 991,
+    "up": 48
+   },
+   "2019-26": {
+    "n": 737,
+    "up": 40
+   }
+  },
+  "1": {
+   "2011-18": {
+    "n": 1502,
+    "up": 70
+   },
+   "2019-26": {
+    "n": 2137,
+    "up": 63
+   }
+  }
+ },
+ "doc": "Step 15: market bias - which readings tell us whether BTC is more likely to move +10% or -10% first?\nFixed before the run (2026-11-29). For every day: on daily closes, which comes first within 120 days, +10% or -10%.\nReadings (all known at that day's close): halving phase (clock), weekly structure, daily structure, weekly EMA50 vs EMA200,\nclose vs weekly EMA200, distance below the all-time high. Each reading is kept only if it separates up-first from\ndown-first by 10+ points in BOTH halves (2011-18 / 2019-26). Bias score = number of kept readings pointing up minus down.\nCaution: neighbouring days overlap (same move), so the real sample is a few dozen swings per half, not thousands of days."
+}

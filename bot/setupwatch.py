@@ -30,15 +30,23 @@ RECORD = {  # tested record, research/moves strict_test.py / confirm_test.py / t
     "S6": "tested: 65% (2011-18) and 53% (2019-26) vs matched random 45%/45%; grade A 9/9 and 10/11",
     "WR": "candidate: 89% (9) and 81% (16) vs matched random 75%/71%; not independent proof",
 }
-TREND_RECORD = "all setups: WITH the trend won 84% and 83%; MIXED 82% and 62%; AGAINST 70% and 46% (2011-18 / 2019-26)"
+TREND_RECORD = ("all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; "
+                "skipped by the rule 72% / 41%")
 
 
 def verdict(s):
+    """Step 15 (option C): skip if against the trend (phase + weekly structure) OR against the bias (phase + weekly EMA200).
+    Tested: kept signals 82% / 74% (2011-18 / 2019-26); kept AND with the bias 94% / 87%."""
+    c = s["ctx"]
     if s["setup"] == "S6" and s["grade"] == "no trade":
         return "NO TRADE (grade: neither bear phase nor 1.5x volume)"
-    if s["ctx"]["trend_score"] == 0:
+    if c["trend_score"] == 0:
         return "NO TRADE (against the trend)"
-    return "VALID SETUP" + (" - with the trend" if s["ctx"]["trend_score"] == 2 else " - mixed trend")
+    if c["bias_against"]:
+        return f"NO TRADE (against the bias: {c['bias']})"
+    if c["bias_with"]:
+        return "VALID SETUP - with the bias (strongest group: 94% / 87% tested)"
+    return "VALID SETUP" + (" - with the trend" if c["trend_score"] == 2 else " - mixed trend")
 
 
 def key(s):
@@ -66,6 +74,7 @@ def message(s, out):
             lines.append(f"Zone: {s['zone']}")
     lines += ["", "CONTEXT",
               f"Trend: {c['trend']}",
+              f"Bias: {c['bias']}" + (" - this trade goes WITH it" if c["bias_with"] else " - this trade goes AGAINST it" if c["bias_against"] else ""),
               f"- Cycle: {c['phase_text']}; {c['below_ath']}% below the all-time high",
               f"- Weekly structure: {c['weekly_structure']}" + (f" (last: {c['weekly_last']})" if c["weekly_last"] else ""),
               f"- Daily structure: {c['daily_structure']}" + (f" (last: {c['daily_last']})" if c["daily_last"] else ""),
@@ -92,8 +101,11 @@ def row(s, out, source, logged):
                 closed_day=out.get("day") or "", source=source, logged=logged)
 
 
-def write_md(J, details):
-    lines = ["# Setup journal", "",
+def write_md(J, details, B=None):
+    lines = ["# Setup journal", ""]
+    if B is not None:
+        lines += ["## Today's bias", "", "```", setuplib.bias_text(B), "```", ""]
+    lines += [
              "Every approved setup signal since Sep 1, 2026, newest first, with its context and what happened next "
              "(+10% / +20% in the trade's direction before a daily close beyond the stop, 120 days). "
              "`backfill` rows were found afterwards from history; `live` rows were alerted on the day. Research, not financial advice.", "",
@@ -140,7 +152,18 @@ def process(d, days, source, send=None, since="2026-09-01"):
         old.loc[old.verdict == "watching", "verdict"] = "watch ended"
     N = pd.concat([old, pd.DataFrame(keep, columns=COLS)], ignore_index=True).sort_values(["setup_day", "setup"])
     N.to_csv(p, index=False)
-    write_md(N, details)
+    B = setuplib.bias(M)
+    bp = JDIR / "bias_log.csv"
+    BL = pd.read_csv(bp, dtype=str).fillna("") if bp.exists() else pd.DataFrame(columns=["date", "close", "bias", "up_first_2011_18", "up_first_2019_26", "phase", "vs_weekly_ema200"])
+    prev_bias = BL.bias.iloc[-1] if len(BL) else None
+    if B["date"] not in set(BL.date):
+        BL = pd.concat([BL, pd.DataFrame([dict(date=B["date"], close=f"{B['close']:.2f}", bias=B["label"], up_first_2011_18=B["up_first"][0],
+                                                up_first_2019_26=B["up_first"][1], phase="bull" if M.bull_phase[-1] else "bear",
+                                                vs_weekly_ema200="below" if M.C[-1] < M.we200[-1] else "above")]).astype(str)], ignore_index=True)
+        BL.to_csv(bp, index=False)
+        if B["date"] in days and (prev_bias != B["label"] or pd.Timestamp(B["date"]).weekday() == 6):
+            msgs.insert(0, ("BIAS CHANGED\n" if prev_bias and prev_bias != B["label"] else "") + setuplib.bias_text(B))
+    write_md(N, details, B)
     if send:
         for m in msgs:
             send(m)
