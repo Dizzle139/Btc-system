@@ -1,0 +1,147 @@
+"""
+Setup watch: logs every approved setup signal with its context, sends an alert on new ones, and tracks each one
+forward (+10% / +20% before the stop, 120 days). Research, not financial advice.
+
+Files (committed by the Daily alerts workflow):
+  journal/setups.csv   one row per signal (and per zone being watched for confirmation), outcome filled in daily
+  journal/SETUPS.md    readable log, newest first, with the full context of each signal
+
+Trade or not (user rule 2026-11-29: "We never want to trade against the trend in most cases"; step 14 test):
+  AGAINST the trend (halving phase AND weekly structure both against the trade) -> NO TRADE by default
+  S6 grade "no trade" (neither bear phase nor 1.5x volume on the confirmation day) -> NO TRADE
+  otherwise -> VALID SETUP (WITH trend = stronger than MIXED)
+"""
+import json
+from pathlib import Path
+import pandas as pd
+
+import setuplib
+
+ROOT = Path(__file__).resolve().parent.parent
+JDIR = ROOT / "journal"
+COLS = ["key", "setup", "name", "side", "grade", "verdict", "trend", "setup_day", "entry_day", "entry", "stop", "stop_pct",
+        "zone", "phase", "below_ath", "weekly_structure", "daily_structure", "targets", "status", "best_pct", "hit10", "hit20",
+        "closed_day", "source", "logged"]
+RECORD = {  # tested record, research/moves strict_test.py / confirm_test.py / trend_test.py (+10% before the stop)
+    "S1": "tested: 5/5 since 2019 (random in the same phase 52%); no signals before 2019, so forward proof needed",
+    "S2": "tested: 2/2 (2011-18) and 4/5 (2019-26); too few to judge",
+    "S4": "tested: 12/12 (2011-18, random 72%) but 3/6 since 2019 (random 57%); mixed",
+    "S5": "tested: 2/2 and 2/5; too few to judge",
+    "S6": "tested: 65% (2011-18) and 53% (2019-26) vs matched random 45%/45%; grade A 9/9 and 10/11",
+    "WR": "candidate: 89% (9) and 81% (16) vs matched random 75%/71%; not independent proof",
+}
+TREND_RECORD = "all setups: WITH the trend won 84% and 83%; MIXED 82% and 62%; AGAINST 70% and 46% (2011-18 / 2019-26)"
+
+
+def verdict(s):
+    if s["setup"] == "S6" and s["grade"] == "no trade":
+        return "NO TRADE (grade: neither bear phase nor 1.5x volume)"
+    if s["ctx"]["trend_score"] == 0:
+        return "NO TRADE (against the trend)"
+    return "VALID SETUP" + (" - with the trend" if s["ctx"]["trend_score"] == 2 else " - mixed trend")
+
+
+def key(s):
+    return f"{s['setup']}|{s['setup_day']}|{s['zone']}|{'pending' if s['pending'] else s['entry_day']}"
+
+
+def fmt(x):
+    return f"{x:,.0f}" if x >= 100 else f"{x:,.2f}"
+
+
+def message(s, out):
+    c = s["ctx"]
+    side = "LONG" if s["side"] > 0 else "SHORT"
+    head = f"[SETUP {s['setup']}] {s['name']} ({side})" + (f" - grade {s['grade']}" if s["grade"] else "")
+    lines = [head]
+    if s["pending"]:
+        lines += [f"WATCH: price reached the {s['zone']} on {s['setup_day']}.",
+                  f"Confirmation needed: a daily {'CHoCH or BOS' if s['setup'] in ('S6', 'WR') else 'CHoCH'} {'up' if s['side'] > 0 else 'down'} within 15 days, "
+                  f"without a daily close {'below' if s['side'] > 0 else 'above'} {fmt(s['stop'])}." if s["stop"] else
+                  "Confirmation needed: a daily CHoCH down within 15 days."]
+    else:
+        lines += [f"Entry: {s['entry_day']} close {fmt(s['entry'])}" + (f" (setup day {s['setup_day']})" if s["setup_day"] != s["entry_day"] else ""),
+                  f"Stop: a daily close {'below' if s['side'] > 0 else 'above'} {fmt(s['stop'])} ({c['stop_pct']}% away)"]
+        if s["zone"]:
+            lines.append(f"Zone: {s['zone']}")
+    lines += ["", "CONTEXT",
+              f"Trend: {c['trend']}",
+              f"- Cycle: {c['phase_text']}; {c['below_ath']}% below the all-time high",
+              f"- Weekly structure: {c['weekly_structure']}" + (f" (last: {c['weekly_last']})" if c["weekly_last"] else ""),
+              f"- Daily structure: {c['daily_structure']}" + (f" (last: {c['daily_last']})" if c["daily_last"] else ""),
+              f"- {c['weekly_ema']}"]
+    if c["targets"]:
+        lines.append(f"Where price is likely to meet {'resistance' if s['side'] > 0 else 'support'} next (nearest levels in the trade's direction):")
+        for t in c["targets"]:
+            lines.append(f"- {fmt(t['price'])}: {t['what']}, {t['dist_pct']}% away" + (f" ({t['room']}x the stop distance)" if t["room"] is not None else ""))
+    lines += ["", f"Verdict: {verdict(s)}" if not s["pending"] else "Verdict: not a trade yet - waiting for confirmation",
+              f"Setup status: {setuplib.STATUS[s['setup']]}; {RECORD[s['setup']]}.", f"Trend record: {TREND_RECORD}.",
+              "Research, not financial advice."]
+    return "\n".join(lines)
+
+
+def row(s, out, source, logged):
+    c = s["ctx"]
+    return dict(key=key(s), setup=s["setup"], name=s["name"], side="long" if s["side"] > 0 else "short", grade=s["grade"],
+                verdict="watching" if s["pending"] else verdict(s), trend=c["trend"], setup_day=s["setup_day"],
+                entry_day=s["entry_day"] or "", entry="" if s["entry"] is None else f"{s['entry']:.2f}",
+                stop="" if s["stop"] is None else f"{s['stop']:.2f}", stop_pct="" if c["stop_pct"] is None else c["stop_pct"],
+                zone=s["zone"], phase=c["phase_text"], below_ath=c["below_ath"], weekly_structure=c["weekly_structure"],
+                daily_structure=c["daily_structure"], targets=" ; ".join(f"{fmt(t['price'])} {t['what']} ({t['dist_pct']}%)" for t in c["targets"]),
+                status=out.get("status", ""), best_pct=out.get("best", ""), hit10=out.get("hit10") or "", hit20=out.get("hit20") or "",
+                closed_day=out.get("day") or "", source=source, logged=logged)
+
+
+def write_md(J, details):
+    lines = ["# Setup journal", "",
+             "Every approved setup signal since Sep 1, 2026, newest first, with its context and what happened next "
+             "(+10% / +20% in the trade's direction before a daily close beyond the stop, 120 days). "
+             "`backfill` rows were found afterwards from history; `live` rows were alerted on the day. Research, not financial advice.", "",
+             "| Logged | Setup | Side | Grade | Verdict | Entry day | Entry | Stop | Status | Best |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for _, r in J.sort_values(["setup_day", "setup"], ascending=False).iterrows():
+        lines.append(f"| {r.source} | {r.setup} {r['name']} | {r.side} | {r.grade or '-'} | {r.verdict} | {r.entry_day or '(watching)'} | "
+                     f"{r.entry or '-'} | {r.stop or '-'} | {r.status} | {r.best_pct} |")
+    lines += ["", "## Details", ""]
+    for k in sorted(details, key=lambda k: k.split("|")[1], reverse=True):
+        lines += ["```", details[k], "```", ""]
+    (JDIR / "SETUPS.md").write_text("\n".join(lines))
+
+
+def process(d, days, source, send=None, since="2026-09-01"):
+    """d: closed daily candles. days: candle dates to alert on (normally the last closed day).
+    Logs every signal with a setup or entry day on/after `since`; alerts only for `days`."""
+    JDIR.mkdir(exist_ok=True)
+    M, S = setuplib.all_signals(d)
+    p = JDIR / "setups.csv"
+    J = pd.read_csv(p, dtype=str).fillna("") if p.exists() else pd.DataFrame(columns=COLS)
+    today = M.dates[-1]
+    keep, details, msgs = [], {}, []
+    live_keys = set()
+    for s in S:
+        day = s["entry_day"] or s["setup_day"]
+        if day < since:
+            continue
+        if s["pending"] and s["setup_day"] < M.dates[max(0, M.n - 1 - setuplib.EPISODE)]:
+            continue
+        k = key(s)
+        out = setuplib.outcome(M, s)
+        prev = J[J.key == k]
+        src = prev.source.iloc[0] if len(prev) else (source if day in days else "backfill")
+        logged = prev.logged.iloc[0] if len(prev) else today
+        keep.append(row(s, out, src, logged))
+        live_keys.add(k)
+        txt = message(s, out)
+        details[k] = f"{k.split('|')[0]} | {s['setup_day']}\n" + txt + (f"\nOutcome so far: {out.get('status')}, best {out.get('best')}%" if not s["pending"] else "")
+        if day in days and not len(prev):
+            msgs.append(txt)
+    # watches that were confirmed or dropped stay in the file as history
+    old = J[~J.key.isin(live_keys)].copy()
+    if len(old):
+        old.loc[old.verdict == "watching", "verdict"] = "watch ended"
+    N = pd.concat([old, pd.DataFrame(keep, columns=COLS)], ignore_index=True).sort_values(["setup_day", "setup"])
+    N.to_csv(p, index=False)
+    write_md(N, details)
+    if send:
+        for m in msgs:
+            send(m)
+    return msgs, N

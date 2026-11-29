@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BTC alert bot v4 (daily close).
+BTC alert bot v5 (daily close): turn watch + setup watch.
   python bot/run.py                       live: fetch Bitstamp daily, alert on the last closed day
   python bot/run.py --dry-run             print instead of sending
   python bot/run.py --status              send status
@@ -62,6 +62,10 @@ def main():
     day = closed.time.iloc[-1].tz_convert(None).strftime("%Y-%m-%d")
     msgs, _ = turnwatch.process(closed, mac, asof, [day], "live", send=lambda m: send(m, a.dry_run))
     print(f"turn watch {day}: {len(msgs)} alert(s); journal updated")
+    # setup watch (research/moves steps 9-14): approved setups with context, logged and tracked forward
+    import setupwatch
+    smsgs, _ = setupwatch.process(closed, [day], "live", send=lambda m: send(m, a.dry_run))
+    print(f"setup watch {day}: {len(smsgs)} new signal(s); journal/setups.csv updated")
 
 
 if __name__ == "__main__":

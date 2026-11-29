@@ -1,0 +1,419 @@
+{
+ "doc": "Step 14: does trading against the trend hurt? (user, 2026-11-29: \"We never want to trade against the trend in most cases.\")\nFixed before the run. Trend for a trade = halving phase (bull/bear) + weekly structure state (bull/bear), both known at entry.\n  WITH = both point the trade's way; MIXED = one does; AGAINST = neither.\nAlso: ROOM = distance to the nearest opposing level (zone or swing) in the trade's direction, in multiples of the stop.\nEvery signal of every setup (bot/setuplib.py, identical to the research signals) is scored against matched random\nentries (side, half, halving phase, stop width), +10% before the stop, 120 days.",
+ "results": {
+  "all WITH": {
+   "2011-18": {
+    "n": 25,
+    "win": 84,
+    "exp": 64,
+    "edge": 20,
+    "z": 2.1,
+    "win20": 78,
+    "stop_med": 18.5
+   },
+   "2019-26": {
+    "n": 18,
+    "win": 83,
+    "exp": 70,
+    "edge": 13,
+    "z": 1.3,
+    "win20": 71,
+    "stop_med": 13.6
+   }
+  },
+  "all MIXED": {
+   "2011-18": {
+    "n": 11,
+    "win": 82,
+    "exp": 58,
+    "edge": 24,
+    "z": 1.7,
+    "win20": 55,
+    "stop_med": 21.0
+   },
+   "2019-26": {
+    "n": 40,
+    "win": 62,
+    "exp": 54,
+    "edge": 8,
+    "z": 1.1,
+    "win20": 54,
+    "stop_med": 12.1
+   }
+  },
+  "all AGAINST": {
+   "2011-18": {
+    "n": 23,
+    "win": 70,
+    "exp": 41,
+    "edge": 29,
+    "z": 2.9,
+    "win20": 41,
+    "stop_med": 15.2
+   },
+   "2019-26": {
+    "n": 28,
+    "win": 46,
+    "exp": 37,
+    "edge": 10,
+    "z": 1.1,
+    "win20": 23,
+    "stop_med": 9.3
+   }
+  },
+  "S1 WITH": {
+   "2011-18": {
+    "n": 0
+   },
+   "2019-26": {
+    "n": 0
+   }
+  },
+  "S1 MIXED": {
+   "2011-18": {
+    "n": 0
+   },
+   "2019-26": {
+    "n": 5,
+    "win": 100,
+    "exp": 48,
+    "edge": 52,
+    "z": 2.4,
+    "win20": 100,
+    "stop_med": 6.4
+   }
+  },
+  "S1 AGAINST": {
+   "2011-18": {
+    "n": 0
+   },
+   "2019-26": {
+    "n": 0
+   }
+  },
+  "S2 WITH": {
+   "2011-18": {
+    "n": 1,
+    "win": 100,
+    "exp": 59,
+    "edge": 41,
+    "z": 0.8,
+    "win20": 100,
+    "stop_med": 21.9
+   },
+   "2019-26": {
+    "n": 3,
+    "win": 100,
+    "exp": 76,
+    "edge": 24,
+    "z": 1.0,
+    "win20": 100,
+    "stop_med": 21.4
+   }
+  },
+  "S2 MIXED": {
+   "2011-18": {
+    "n": 1,
+    "win": 100,
+    "exp": 59,
+    "edge": 41,
+    "z": 0.8,
+    "win20": 100,
+    "stop_med": 21.0
+   },
+   "2019-26": {
+    "n": 2,
+    "win": 50,
+    "exp": 61,
+    "edge": -11,
+    "z": -0.3,
+    "win20": 50,
+    "stop_med": 10.1
+   }
+  },
+  "S2 AGAINST": {
+   "2011-18": {
+    "n": 0
+   },
+   "2019-26": {
+    "n": 0
+   }
+  },
+  "S4 WITH": {
+   "2011-18": {
+    "n": 3,
+    "win": 100,
+    "exp": 78,
+    "edge": 22,
+    "z": 0.9,
+    "win20": 100,
+    "stop_med": 14.3
+   },
+   "2019-26": {
+    "n": 1,
+    "win": 100,
+    "exp": 51,
+    "edge": 49,
+    "z": 1.0,
+    "win20": 100,
+    "stop_med": 6.5
+   }
+  },
+  "S4 MIXED": {
+   "2011-18": {
+    "n": 2,
+    "win": 100,
+    "exp": 79,
+    "edge": 21,
+    "z": 0.8,
+    "win20": 50,
+    "stop_med": 36.5
+   },
+   "2019-26": {
+    "n": 2,
+    "win": 50,
+    "exp": 92,
+    "edge": -42,
+    "z": -2.2,
+    "win20": 50,
+    "stop_med": 41.8
+   }
+  },
+  "S4 AGAINST": {
+   "2011-18": {
+    "n": 7,
+    "win": 100,
+    "exp": 55,
+    "edge": 45,
+    "z": 2.5,
+    "win20": 71,
+    "stop_med": 15.2
+   },
+   "2019-26": {
+    "n": 3,
+    "win": 33,
+    "exp": 40,
+    "edge": -7,
+    "z": -0.2,
+    "win20": 0,
+    "stop_med": 7.7
+   }
+  },
+  "S5 WITH": {
+   "2011-18": {
+    "n": 0
+   },
+   "2019-26": {
+    "n": 0
+   }
+  },
+  "S5 MIXED": {
+   "2011-18": {
+    "n": 0
+   },
+   "2019-26": {
+    "n": 2,
+    "win": 100,
+    "exp": 56,
+    "edge": 44,
+    "z": 1.3,
+    "win20": 100,
+    "stop_med": 13.6
+   }
+  },
+  "S5 AGAINST": {
+   "2011-18": {
+    "n": 2,
+    "win": 100,
+    "exp": 38,
+    "edge": 62,
+    "z": 1.8,
+    "win20": 50,
+    "stop_med": 28.4
+   },
+   "2019-26": {
+    "n": 3,
+    "win": 0,
+    "exp": 29,
+    "edge": -29,
+    "z": -1.1,
+    "win20": 0,
+    "stop_med": 5.9
+   }
+  },
+  "S6 WITH": {
+   "2011-18": {
+    "n": 14,
+    "win": 79,
+    "exp": 55,
+    "edge": 24,
+    "z": 1.8,
+    "win20": 69,
+    "stop_med": 16.9
+   },
+   "2019-26": {
+    "n": 7,
+    "win": 57,
+    "exp": 65,
+    "edge": -8,
+    "z": -0.4,
+    "win20": 57,
+    "stop_med": 10.9
+   }
+  },
+  "S6 MIXED": {
+   "2011-18": {
+    "n": 7,
+    "win": 71,
+    "exp": 51,
+    "edge": 20,
+    "z": 1.1,
+    "win20": 43,
+    "stop_med": 14.7
+   },
+   "2019-26": {
+    "n": 21,
+    "win": 52,
+    "exp": 45,
+    "edge": 7,
+    "z": 0.7,
+    "win20": 35,
+    "stop_med": 10.6
+   }
+  },
+  "S6 AGAINST": {
+   "2011-18": {
+    "n": 13,
+    "win": 46,
+    "exp": 32,
+    "edge": 15,
+    "z": 1.1,
+    "win20": 17,
+    "stop_med": 11.8
+   },
+   "2019-26": {
+    "n": 21,
+    "win": 52,
+    "exp": 37,
+    "edge": 15,
+    "z": 1.5,
+    "win20": 26,
+    "stop_med": 10.1
+   }
+  },
+  "WR WITH": {
+   "2011-18": {
+    "n": 7,
+    "win": 86,
+    "exp": 78,
+    "edge": 8,
+    "z": 0.5,
+    "win20": 86,
+    "stop_med": 21.5
+   },
+   "2019-26": {
+    "n": 7,
+    "win": 100,
+    "exp": 76,
+    "edge": 24,
+    "z": 1.5,
+    "win20": 75,
+    "stop_med": 17.4
+   }
+  },
+  "WR MIXED": {
+   "2011-18": {
+    "n": 1,
+    "win": 100,
+    "exp": 66,
+    "edge": 34,
+    "z": 0.7,
+    "win20": 100,
+    "stop_med": 35.0
+   },
+   "2019-26": {
+    "n": 8,
+    "win": 62,
+    "exp": 70,
+    "edge": -8,
+    "z": -0.5,
+    "win20": 62,
+    "stop_med": 19.9
+   }
+  },
+  "WR AGAINST": {
+   "2011-18": {
+    "n": 1,
+    "win": 100,
+    "exp": 66,
+    "edge": 34,
+    "z": 0.7,
+    "win20": 100,
+    "stop_med": 29.8
+   },
+   "2019-26": {
+    "n": 1,
+    "win": 100,
+    "exp": 47,
+    "edge": 53,
+    "z": 1.1,
+    "win20": 100,
+    "stop_med": 21.6
+   }
+  },
+  "room under 1x stop": {
+   "2011-18": {
+    "n": 58,
+    "win": 78,
+    "exp": 54,
+    "edge": 24,
+    "z": 3.9,
+    "win20": 58,
+    "stop_med": 16.8
+   },
+   "2019-26": {
+    "n": 83,
+    "win": 60,
+    "exp": 52,
+    "edge": 8,
+    "z": 1.6,
+    "win20": 45,
+    "stop_med": 12.1
+   }
+  },
+  "room 1-2x stop": {
+   "2011-18": {
+    "n": 0
+   },
+   "2019-26": {
+    "n": 2,
+    "win": 100,
+    "exp": 51,
+    "edge": 49,
+    "z": 1.4,
+    "win20": 100,
+    "stop_med": 6.6
+   }
+  },
+  "room 2x stop or more": {
+   "2011-18": {
+    "n": 1,
+    "win": 100,
+    "exp": 62,
+    "edge": 38,
+    "z": 0.8,
+    "win20": 100,
+    "stop_med": 23.8
+   },
+   "2019-26": {
+    "n": 1,
+    "win": 100,
+    "exp": 33,
+    "edge": 67,
+    "z": 1.4,
+    "win20": 100,
+    "stop_med": 1.8
+   }
+  }
+ }
+}
