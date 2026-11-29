@@ -1,0 +1,509 @@
+{
+ "doc": "Step 13: FVG/OB retest LONGS - does it work only as a later touch, or alongside the S1 / S4 conditions?\nFixed before the run (2026-11-29). Signals = confirm_test.py long signals, confirmation = CHoCH or BOS up (either),\ndaily and weekly bullish zones. Each split is scored against matched random (side, half, phase, stop width).\n  repeat  = second-or-later arrival at that zone\n  s1_reg  = S1 regime: weekly EMA50 above EMA200 and close above weekly EMA200 at arrival\n  deep    = S4 regime: close 50%+ below the all-time-high close at arrival\n  vol     = confirmation-day volume 1.5x+ its 20-day average\n  phase   = halving bull phase at entry\nA split counts only if it beats matched random by 5+ points in BOTH halves with 8+ trades in each.",
+ "results": {
+  "D|any all": {
+   "2011-18": {
+    "n": 43,
+    "win": 70,
+    "exp": 71,
+    "edge": -1,
+    "z": -0.2,
+    "win20": 67,
+    "stop_med": 17.4
+   },
+   "2019-26": {
+    "n": 61,
+    "win": 49,
+    "exp": 60,
+    "edge": -11,
+    "z": -1.8,
+    "win20": 36,
+    "stop_med": 11.3
+   },
+   "passes": false
+  },
+  "D|any repeat": {
+   "2011-18": {
+    "n": 10,
+    "win": 80,
+    "exp": 74,
+    "edge": 6,
+    "z": 0.5,
+    "win20": 70,
+    "stop_med": 21.2
+   },
+   "2019-26": {
+    "n": 22,
+    "win": 50,
+    "exp": 61,
+    "edge": -11,
+    "z": -1.1,
+    "win20": 40,
+    "stop_med": 12.7
+   },
+   "passes": false
+  },
+  "D|any first": {
+   "2011-18": {
+    "n": 33,
+    "win": 67,
+    "exp": 70,
+    "edge": -3,
+    "z": -0.5,
+    "win20": 67,
+    "stop_med": 14.5
+   },
+   "2019-26": {
+    "n": 39,
+    "win": 49,
+    "exp": 59,
+    "edge": -10,
+    "z": -1.4,
+    "win20": 34,
+    "stop_med": 10.7
+   },
+   "passes": false
+  },
+  "D|any s1_reg": {
+   "2011-18": {
+    "n": 34,
+    "win": 68,
+    "exp": 76,
+    "edge": -8,
+    "z": -1.2,
+    "win20": 65,
+    "stop_med": 20.3
+   },
+   "2019-26": {
+    "n": 46,
+    "win": 48,
+    "exp": 63,
+    "edge": -15,
+    "z": -2.2,
+    "win20": 35,
+    "stop_med": 11.6
+   },
+   "passes": false
+  },
+  "D|any not s1_reg": {
+   "2011-18": {
+    "n": 9,
+    "win": 78,
+    "exp": 53,
+    "edge": 25,
+    "z": 1.6,
+    "win20": 78,
+    "stop_med": 11.8
+   },
+   "2019-26": {
+    "n": 15,
+    "win": 53,
+    "exp": 50,
+    "edge": 3,
+    "z": 0.3,
+    "win20": 40,
+    "stop_med": 11.3
+   },
+   "passes": false
+  },
+  "D|any deep": {
+   "2011-18": {
+    "n": 20,
+    "win": 55,
+    "exp": 64,
+    "edge": -9,
+    "z": -0.9,
+    "win20": 50,
+    "stop_med": 13.6
+   },
+   "2019-26": {
+    "n": 24,
+    "win": 50,
+    "exp": 60,
+    "edge": -10,
+    "z": -1.1,
+    "win20": 42,
+    "stop_med": 11.4
+   },
+   "passes": false
+  },
+  "D|any vol": {
+   "2011-18": {
+    "n": 9,
+    "win": 56,
+    "exp": 68,
+    "edge": -12,
+    "z": -0.8,
+    "win20": 56,
+    "stop_med": 10.0
+   },
+   "2019-26": {
+    "n": 16,
+    "win": 50,
+    "exp": 63,
+    "edge": -13,
+    "z": -1.1,
+    "win20": 31,
+    "stop_med": 13.3
+   },
+   "passes": false
+  },
+  "D|any phase": {
+   "2011-18": {
+    "n": 29,
+    "win": 76,
+    "exp": 79,
+    "edge": -4,
+    "z": -0.5,
+    "win20": 76,
+    "stop_med": 22.2
+   },
+   "2019-26": {
+    "n": 48,
+    "win": 54,
+    "exp": 65,
+    "edge": -11,
+    "z": -1.7,
+    "win20": 42,
+    "stop_med": 12.2
+   },
+   "passes": false
+  },
+  "D|any repeat+s1_reg": {
+   "2011-18": {
+    "n": 8,
+    "win": 75,
+    "exp": 77,
+    "edge": -2,
+    "z": -0.1,
+    "win20": 62,
+    "stop_med": 21.2
+   },
+   "2019-26": {
+    "n": 13,
+    "win": 46,
+    "exp": 65,
+    "edge": -19,
+    "z": -1.5,
+    "win20": 36,
+    "stop_med": 12.9
+   },
+   "passes": false
+  },
+  "D|any repeat+vol": {
+   "2011-18": {
+    "n": 3,
+    "win": 100,
+    "exp": 76,
+    "edge": 24,
+    "z": 1.0,
+    "win20": 100,
+    "stop_med": 17.5
+   },
+   "2019-26": {
+    "n": 5,
+    "win": 60,
+    "exp": 59,
+    "edge": 1,
+    "z": 0.0,
+    "win20": 60,
+    "stop_med": 11.3
+   },
+   "passes": false
+  },
+  "D|any s1_reg+vol": {
+   "2011-18": {
+    "n": 8,
+    "win": 50,
+    "exp": 69,
+    "edge": -19,
+    "z": -1.2,
+    "win20": 50,
+    "stop_med": 12.2
+   },
+   "2019-26": {
+    "n": 10,
+    "win": 40,
+    "exp": 68,
+    "edge": -28,
+    "z": -2.0,
+    "win20": 20,
+    "stop_med": 14.8
+   },
+   "passes": false
+  },
+  "D|any repeat+phase": {
+   "2011-18": {
+    "n": 7,
+    "win": 86,
+    "exp": 80,
+    "edge": 6,
+    "z": 0.4,
+    "win20": 86,
+    "stop_med": 17.5
+   },
+   "2019-26": {
+    "n": 16,
+    "win": 56,
+    "exp": 69,
+    "edge": -13,
+    "z": -1.1,
+    "win20": 50,
+    "stop_med": 12.9
+   },
+   "passes": false
+  },
+  "W|any all": {
+   "2011-18": {
+    "n": 16,
+    "win": 69,
+    "exp": 78,
+    "edge": -9,
+    "z": -0.9,
+    "win20": 69,
+    "stop_med": 27.8
+   },
+   "2019-26": {
+    "n": 30,
+    "win": 57,
+    "exp": 69,
+    "edge": -13,
+    "z": -1.6,
+    "win20": 38,
+    "stop_med": 17.9
+   },
+   "passes": false
+  },
+  "W|any repeat": {
+   "2011-18": {
+    "n": 9,
+    "win": 89,
+    "exp": 75,
+    "edge": 14,
+    "z": 1.0,
+    "win20": 89,
+    "stop_med": 22.5
+   },
+   "2019-26": {
+    "n": 16,
+    "win": 81,
+    "exp": 71,
+    "edge": 10,
+    "z": 0.9,
+    "win20": 69,
+    "stop_med": 19.9
+   },
+   "passes": true
+  },
+  "W|any first": {
+   "2011-18": {
+    "n": 7,
+    "win": 43,
+    "exp": 81,
+    "edge": -38,
+    "z": -2.6,
+    "win20": 43,
+    "stop_med": 40.2
+   },
+   "2019-26": {
+    "n": 14,
+    "win": 29,
+    "exp": 67,
+    "edge": -39,
+    "z": -3.3,
+    "win20": 8,
+    "stop_med": 13.2
+   },
+   "passes": false
+  },
+  "W|any s1_reg": {
+   "2011-18": {
+    "n": 13,
+    "win": 62,
+    "exp": 80,
+    "edge": -18,
+    "z": -1.7,
+    "win20": 62,
+    "stop_med": 25.7
+   },
+   "2019-26": {
+    "n": 26,
+    "win": 54,
+    "exp": 70,
+    "edge": -17,
+    "z": -1.9,
+    "win20": 36,
+    "stop_med": 17.9
+   },
+   "passes": false
+  },
+  "W|any not s1_reg": {
+   "2011-18": {
+    "n": 3,
+    "win": 100,
+    "exp": 68,
+    "edge": 32,
+    "z": 1.2,
+    "win20": 100,
+    "stop_med": 29.8
+   },
+   "2019-26": {
+    "n": 4,
+    "win": 75,
+    "exp": 63,
+    "edge": 12,
+    "z": 0.5,
+    "win20": 50,
+    "stop_med": 18.1
+   },
+   "passes": false
+  },
+  "W|any deep": {
+   "2011-18": {
+    "n": 8,
+    "win": 75,
+    "exp": 72,
+    "edge": 3,
+    "z": 0.2,
+    "win20": 75,
+    "stop_med": 26.1
+   },
+   "2019-26": {
+    "n": 10,
+    "win": 70,
+    "exp": 69,
+    "edge": 1,
+    "z": 0.1,
+    "win20": 50,
+    "stop_med": 17.4
+   },
+   "passes": false
+  },
+  "W|any vol": {
+   "2011-18": {
+    "n": 1,
+    "win": 0,
+    "exp": 72,
+    "edge": -72,
+    "z": -1.6,
+    "win20": 0,
+    "stop_med": 14.3
+   },
+   "2019-26": {
+    "n": 6,
+    "win": 67,
+    "exp": 79,
+    "edge": -12,
+    "z": -0.8,
+    "win20": 67,
+    "stop_med": 23.4
+   },
+   "passes": false
+  },
+  "W|any phase": {
+   "2011-18": {
+    "n": 11,
+    "win": 64,
+    "exp": 81,
+    "edge": -17,
+    "z": -1.5,
+    "win20": 64,
+    "stop_med": 21.5
+   },
+   "2019-26": {
+    "n": 24,
+    "win": 62,
+    "exp": 75,
+    "edge": -13,
+    "z": -1.5,
+    "win20": 45,
+    "stop_med": 17.7
+   },
+   "passes": false
+  },
+  "W|any repeat+s1_reg": {
+   "2011-18": {
+    "n": 7,
+    "win": 86,
+    "exp": 78,
+    "edge": 8,
+    "z": 0.5,
+    "win20": 86,
+    "stop_med": 22.5
+   },
+   "2019-26": {
+    "n": 15,
+    "win": 80,
+    "exp": 73,
+    "edge": 7,
+    "z": 0.6,
+    "win20": 67,
+    "stop_med": 18.9
+   },
+   "passes": false
+  },
+  "W|any repeat+vol": {
+   "2011-18": {
+    "n": 1,
+    "win": 0,
+    "exp": 72,
+    "edge": -72,
+    "z": -1.6,
+    "win20": 0,
+    "stop_med": 14.3
+   },
+   "2019-26": {
+    "n": 3,
+    "win": 100,
+    "exp": 80,
+    "edge": 20,
+    "z": 0.9,
+    "win20": 100,
+    "stop_med": 22.2
+   },
+   "passes": false
+  },
+  "W|any s1_reg+vol": {
+   "2011-18": {
+    "n": 1,
+    "win": 0,
+    "exp": 72,
+    "edge": -72,
+    "z": -1.6,
+    "win20": 0,
+    "stop_med": 14.3
+   },
+   "2019-26": {
+    "n": 5,
+    "win": 60,
+    "exp": 76,
+    "edge": -16,
+    "z": -0.9,
+    "win20": 60,
+    "stop_med": 22.2
+   },
+   "passes": false
+  },
+  "W|any repeat+phase": {
+   "2011-18": {
+    "n": 7,
+    "win": 86,
+    "exp": 78,
+    "edge": 8,
+    "z": 0.5,
+    "win20": 86,
+    "stop_med": 21.5
+   },
+   "2019-26": {
+    "n": 13,
+    "win": 92,
+    "exp": 77,
+    "edge": 16,
+    "z": 1.4,
+    "win20": 80,
+    "stop_med": 18.9
+   },
+   "passes": false
+  }
+ }
+}
