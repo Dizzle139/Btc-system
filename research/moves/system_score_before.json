@@ -1,0 +1,44 @@
+{
+ "2011-18": {
+  "score": 21,
+  "accuracy": 91,
+  "capture": 9,
+  "filter": 63,
+  "kept": 32,
+  "raw": 59,
+  "moves": 150,
+  "caught": 13,
+  "trades_per_year": 4.3,
+  "high_grade": 16,
+  "high_grade_per_year": 2.2,
+  "high_grade_acc": 94
+ },
+ "2019-26": {
+  "score": 32,
+  "accuracy": 87,
+  "capture": 15,
+  "filter": 71,
+  "kept": 45,
+  "raw": 86,
+  "moves": 129,
+  "caught": 19,
+  "trades_per_year": 5.7,
+  "high_grade": 15,
+  "high_grade_per_year": 1.9,
+  "high_grade_acc": 93
+ },
+ "all": {
+  "score": 26,
+  "accuracy": 88,
+  "capture": 11,
+  "filter": 68,
+  "kept": 77,
+  "raw": 145,
+  "moves": 279,
+  "caught": 32,
+  "trades_per_year": 5.0,
+  "high_grade": 31,
+  "high_grade_per_year": 2.0,
+  "high_grade_acc": 94
+ }
+}

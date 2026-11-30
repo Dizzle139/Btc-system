@@ -1,0 +1,61 @@
+{
+ "doc": "Exit plans on all kept signals (live system incl. BD). Next-day open entry, 0.1% fee each side, 120 days max.\nA  all out at +10%\nB  all out at +20%\nC  all out at 3R\nD  SPLIT: half out at +10%; the other half at 3R, with its stop moved to the entry price once +10% is hit",
+ "results": {
+  "A 2011-18": {
+   "n": 52,
+   "win": 85,
+   "avg_ret": 2.4,
+   "avg_R": 0.32,
+   "worst": -105.2
+  },
+  "A 2019-26": {
+   "n": 67,
+   "win": 82,
+   "avg_ret": 4.9,
+   "avg_R": 0.52,
+   "worst": -33.7
+  },
+  "B 2011-18": {
+   "n": 52,
+   "win": 73,
+   "avg_ret": 6.1,
+   "avg_R": 0.57,
+   "worst": -105.2
+  },
+  "B 2019-26": {
+   "n": 67,
+   "win": 66,
+   "avg_ret": 6.8,
+   "avg_R": 0.82,
+   "worst": -33.7
+  },
+  "C 2011-18": {
+   "n": 52,
+   "win": 62,
+   "avg_ret": 10.3,
+   "avg_R": 0.75,
+   "worst": -105.2
+  },
+  "C 2019-26": {
+   "n": 67,
+   "win": 66,
+   "avg_ret": 13.6,
+   "avg_R": 1.1,
+   "worst": -33.7
+  },
+  "D 2011-18": {
+   "n": 52,
+   "win": 85,
+   "avg_ret": 4.4,
+   "avg_R": 0.44,
+   "worst": -105.2
+  },
+  "D 2019-26": {
+   "n": 67,
+   "win": 82,
+   "avg_ret": 9.1,
+   "avg_R": 0.8,
+   "worst": -33.7
+  }
+ }
+}

@@ -2,9 +2,14 @@ name: Daily alerts
 on:
   schedule:
     - cron: "7 0 * * *"           # 7 minutes after each daily close (00:00 UTC)
+    - cron: "41 1 * * *"          # backups: GitHub often starts scheduled runs hours late;
+    - cron: "23 3 * * *"          # whichever run comes first sends, the others skip what was already sent
   workflow_dispatch: {}
 permissions:
   contents: write
+concurrency:
+  group: daily-alerts
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest

@@ -16,12 +16,24 @@ sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "data_agent"
 from engine import Engine, D1
 
 
+SENT = HERE.parent / "journal" / "sent.csv"     # every message actually sent (day, fingerprint) - backup runs never repeat one
+
+
 def send(text, dry):
+    import hashlib
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not dry and tok and chat:
+        fp = hashlib.sha1(text.encode()).hexdigest()[:16]
+        done = set(SENT.read_text().split()) if SENT.exists() else set()
+        if fp in done:
+            print("already sent, skipped:", text.splitlines()[0]); return
     if dry or not tok or not chat:
         print(("---- ALERT (Telegram not set up, printed only) ----\n" if not dry else "---- ALERT ----\n") + text + "\n"); return
     requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
                   json={"chat_id": chat, "text": text}, timeout=20).raise_for_status()
+    SENT.parent.mkdir(exist_ok=True)
+    with open(SENT, "a") as f:
+        f.write(fp + "\n")
 
 
 def load_csv(p):

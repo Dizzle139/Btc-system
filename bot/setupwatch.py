@@ -29,6 +29,7 @@ RECORD = {  # tested record, research/moves strict_test.py / confirm_test.py / t
     "S5": "tested: 2/2 and 2/5; too few to judge",
     "S6": "tested: 65% (2011-18) and 53% (2019-26) vs matched random 45%/45%; grade A 9/9 and 10/11",
     "WR": "candidate: 89% (9) and 81% (16) vs matched random 75%/71%; not independent proof",
+    "BD": "tested through the filter: 75% (20) and 71% (24) vs matched random 60%/58%; with the bias 92% (12) and 100% (10)",
 }
 TREND_RECORD = ("all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; "
                 "skipped by the rule 72% / 41%")

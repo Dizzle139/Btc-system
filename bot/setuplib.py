@@ -30,9 +30,10 @@ VOL_X = 1.5           # S6 grade: confirmation-day volume vs its 20-day average
 PHASE = (548, 913)    # bear window on the halving clock, days after the halving
 EMA_LONG = 200        # weekly EMA used for the bias
 NAMES = {"S1": "Bull pullback", "S2": "Bear rally into resistance", "S4": "Sweep & reclaim", "S5": "Cycle top",
-         "S6": "FVG/OB retest short", "WR": "Weekly zone repeat retest"}
+         "S6": "FVG/OB retest short", "WR": "Weekly zone repeat retest", "BD": "Breakdown short"}
 STATUS = {"S1": "approved, forward-test only", "S2": "approved, too few signals so far", "S4": "approved, mixed results",
-          "S5": "approved, too few signals so far", "S6": "approved, tested in both halves", "WR": "candidate, forward-test only"}
+          "S5": "approved, too few signals so far", "S6": "approved, tested in both halves", "WR": "candidate, forward-test only",
+          "BD": "approved 2026-11-29, passes both halves only through the trend + bias filter"}
 
 
 class Market:
@@ -260,7 +261,32 @@ def wr(M):
     return _retest(M, "WR", "W", 1, True)
 
 
-SETUPS = {"S1": s1, "S2": s2, "S4": s4, "S5": s5, "S6": s6, "WR": wr}
+def bd(M):
+    """Breakdown short (step 16): a daily CHoCH or BOS down, and a daily close below an ACTIVE daily bullish FVG/OB
+    on that day or within the 3 days before (the zone is flipped). Entry: the break-day close. Stop: a daily close
+    above the highest high of the 10 days before the break. One signal per 15 days."""
+    C, H, n = M.C, M.H, M.n
+    flip = {}
+    for zside, bot, top, kd, inv, kind, tf in M.ZT["D"]:
+        j = inv - 1
+        if zside > 0 and kd < j < n:
+            flip.setdefault(j, []).append(f"daily bullish {kind} {bot:,.0f}-{top:,.0f}")
+    out, last = [], -10 ** 9
+    for e in M.ev["any"][-1]:
+        if e <= last or e < 30:
+            continue
+        fl = [z for k in range(e - 3, e + 1) for z in flip.get(k, [])]
+        if not fl:
+            continue
+        stop = float(H[e - 10:e].max())
+        if stop <= C[e]:
+            continue
+        last = e + EPISODE
+        out.append(_sig(M, "BD", -1, int(e), int(e), stop, zone="broke below " + "; ".join(fl[:2])))
+    return out
+
+
+SETUPS = {"S1": s1, "S2": s2, "S4": s4, "S5": s5, "S6": s6, "WR": wr, "BD": bd}
 
 
 # ---------------------------------------------------------------- context

@@ -1,0 +1,293 @@
+{
+ "doc": "Step 16: breakout setup from the user's breakout marks (Feb 2019, Mar 2020, Dec 2022, Jun 2023, Sep 2023, Apr 2025, Aug 2026).\nFixed before the run (2026-11-29):\n  BK long : a daily CHoCH or BOS up, and a daily close above an ACTIVE daily bearish FVG/OB (2x) on the same day or\n            within the 3 days before (the zone is flipped). Entry: the break-day close. Stop: a close below the lowest\n            low of the 10 days before the break (the base). Variant stop: a close below the bottom of the flipped zone.\n  BD short: mirror (CHoCH or BOS down + close below an active daily bullish zone; stop above the 10-day high).\n  One signal per side per 15 days. Factors reported: break-day volume 1.5x+ (20-day avg), new 20-day closing high/low.\nScored like everything else: next-day open, 0.1% fee each side, +10% before a close beyond the stop, 120 days,\nagainst random entries matched on side, half, halving phase and stop width. Then run through the trend + bias filter.",
+ "results": {
+  "base BK long": {
+   "2011-18": {
+    "n": 40,
+    "win": 80,
+    "exp": 71,
+    "edge": 9,
+    "z": 1.3,
+    "stop": 15.4
+   },
+   "2019-26": {
+    "n": 49,
+    "win": 63,
+    "exp": 69,
+    "edge": -6,
+    "z": -1.0,
+    "stop": 13.8
+   }
+  },
+  "base BK long vol": {
+   "2011-18": {
+    "n": 13,
+    "win": 62,
+    "exp": 70,
+    "edge": -8,
+    "z": -0.7,
+    "stop": 15.4
+   },
+   "2019-26": {
+    "n": 15,
+    "win": 67,
+    "exp": 69,
+    "edge": -2,
+    "z": -0.2,
+    "stop": 16.8
+   }
+  },
+  "base BK long novol": {
+   "2011-18": {
+    "n": 27,
+    "win": 89,
+    "exp": 71,
+    "edge": 18,
+    "z": 2.1,
+    "stop": 15.4
+   },
+   "2019-26": {
+    "n": 34,
+    "win": 62,
+    "exp": 70,
+    "edge": -8,
+    "z": -1.0,
+    "stop": 13.1
+   }
+  },
+  "base BK long new20": {
+   "2011-18": {
+    "n": 27,
+    "win": 85,
+    "exp": 73,
+    "edge": 12,
+    "z": 1.5,
+    "stop": 14.3
+   },
+   "2019-26": {
+    "n": 33,
+    "win": 64,
+    "exp": 72,
+    "edge": -9,
+    "z": -1.1,
+    "stop": 15.3
+   }
+  },
+  "base BD short": {
+   "2011-18": {
+    "n": 31,
+    "win": 58,
+    "exp": 53,
+    "edge": 5,
+    "z": 0.6,
+    "stop": 17.1
+   },
+   "2019-26": {
+    "n": 49,
+    "win": 53,
+    "exp": 51,
+    "edge": 2,
+    "z": 0.3,
+    "stop": 11.8
+   }
+  },
+  "base BD short vol": {
+   "2011-18": {
+    "n": 21,
+    "win": 62,
+    "exp": 53,
+    "edge": 9,
+    "z": 0.8,
+    "stop": 19.4
+   },
+   "2019-26": {
+    "n": 24,
+    "win": 54,
+    "exp": 56,
+    "edge": -2,
+    "z": -0.2,
+    "stop": 12.5
+   }
+  },
+  "base BD short novol": {
+   "2011-18": {
+    "n": 10,
+    "win": 50,
+    "exp": 53,
+    "edge": -3,
+    "z": -0.2,
+    "stop": 11.2
+   },
+   "2019-26": {
+    "n": 25,
+    "win": 52,
+    "exp": 47,
+    "edge": 5,
+    "z": 0.6,
+    "stop": 9.7
+   }
+  },
+  "base BD short new20": {
+   "2011-18": {
+    "n": 22,
+    "win": 59,
+    "exp": 54,
+    "edge": 5,
+    "z": 0.5,
+    "stop": 19.9
+   },
+   "2019-26": {
+    "n": 25,
+    "win": 60,
+    "exp": 54,
+    "edge": 6,
+    "z": 0.6,
+    "stop": 12.8
+   }
+  },
+  "zone BK long": {
+   "2011-18": {
+    "n": 40,
+    "win": 62,
+    "exp": 59,
+    "edge": 3,
+    "z": 0.4,
+    "stop": 5.7
+   },
+   "2019-26": {
+    "n": 49,
+    "win": 37,
+    "exp": 53,
+    "edge": -16,
+    "z": -2.4,
+    "stop": 7.1
+   }
+  },
+  "zone BK long vol": {
+   "2011-18": {
+    "n": 13,
+    "win": 54,
+    "exp": 61,
+    "edge": -7,
+    "z": -0.6,
+    "stop": 5.9
+   },
+   "2019-26": {
+    "n": 15,
+    "win": 53,
+    "exp": 58,
+    "edge": -5,
+    "z": -0.4,
+    "stop": 7.9
+   }
+  },
+  "zone BK long novol": {
+   "2011-18": {
+    "n": 27,
+    "win": 67,
+    "exp": 59,
+    "edge": 8,
+    "z": 0.9,
+    "stop": 5.2
+   },
+   "2019-26": {
+    "n": 34,
+    "win": 29,
+    "exp": 51,
+    "edge": -22,
+    "z": -2.6,
+    "stop": 5.0
+   }
+  },
+  "zone BK long new20": {
+   "2011-18": {
+    "n": 27,
+    "win": 74,
+    "exp": 62,
+    "edge": 12,
+    "z": 1.4,
+    "stop": 5.5
+   },
+   "2019-26": {
+    "n": 33,
+    "win": 42,
+    "exp": 57,
+    "edge": -15,
+    "z": -1.8,
+    "stop": 7.8
+   }
+  },
+  "zone BD short": {
+   "2011-18": {
+    "n": 31,
+    "win": 45,
+    "exp": 46,
+    "edge": -1,
+    "z": -0.1,
+    "stop": 8.5
+   },
+   "2019-26": {
+    "n": 49,
+    "win": 45,
+    "exp": 38,
+    "edge": 7,
+    "z": 1.1,
+    "stop": 6.1
+   }
+  },
+  "zone BD short vol": {
+   "2011-18": {
+    "n": 21,
+    "win": 43,
+    "exp": 46,
+    "edge": -3,
+    "z": -0.3,
+    "stop": 9.9
+   },
+   "2019-26": {
+    "n": 24,
+    "win": 50,
+    "exp": 43,
+    "edge": 7,
+    "z": 0.7,
+    "stop": 7.1
+   }
+  },
+  "zone BD short novol": {
+   "2011-18": {
+    "n": 10,
+    "win": 50,
+    "exp": 46,
+    "edge": 4,
+    "z": 0.3,
+    "stop": 5.3
+   },
+   "2019-26": {
+    "n": 25,
+    "win": 40,
+    "exp": 33,
+    "edge": 7,
+    "z": 0.8,
+    "stop": 4.9
+   }
+  },
+  "zone BD short new20": {
+   "2011-18": {
+    "n": 22,
+    "win": 50,
+    "exp": 48,
+    "edge": 2,
+    "z": 0.2,
+    "stop": 10.2
+   },
+   "2019-26": {
+    "n": 25,
+    "win": 44,
+    "exp": 40,
+    "edge": 4,
+    "z": 0.4,
+    "stop": 6.1
+   }
+  }
+ }
+}
