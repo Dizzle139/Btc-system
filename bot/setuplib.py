@@ -25,6 +25,10 @@ import turnlib
 
 D1, W1 = pd.Timedelta(days=1), pd.Timedelta(days=7)
 EPISODE = 15
+ZONE_X = 2.0          # displacement filter for FVG/OB zones
+VOL_X = 1.5           # S6 grade: confirmation-day volume vs its 20-day average
+PHASE = (548, 913)    # bear window on the halving clock, days after the halving
+EMA_LONG = 200        # weekly EMA used for the bias
 NAMES = {"S1": "Bull pullback", "S2": "Bear rally into resistance", "S4": "Sweep & reclaim", "S5": "Cycle top",
          "S6": "FVG/OB retest short", "WR": "Weekly zone repeat retest"}
 STATUS = {"S1": "approved, forward-test only", "S2": "approved, too few signals so far", "S4": "approved, mixed results",
@@ -45,10 +49,12 @@ class Market:
         W = turnlib.weekly(d)
         W["e50"] = W.close.ewm(span=50, adjust=False).mean()
         W["e200"] = W.close.ewm(span=200, adjust=False).mean()
+        W["elong"] = W.close.ewm(span=EMA_LONG, adjust=False).mean()
         self.W = W
         wk = np.searchsorted((W.time + W1).values, (d.time + D1).values, side="right") - 1
         self.we50 = np.where(wk >= 0, W.e50.values[np.clip(wk, 0, None)], np.nan)
         self.we200 = np.where(wk >= 0, W.e200.values[np.clip(wk, 0, None)], np.nan)
+        self.welong = np.where(wk >= 0, W.elong.values[np.clip(wk, 0, None)], np.nan)
         self.st_d, self.sw_d, self.ev_d = trend_state(d, 2)
         st_w, self.sw_w, self.ev_w = trend_state(W, 2)
         self.st_w = map_state(d, W, st_w, W1)
@@ -57,8 +63,8 @@ class Market:
         C = self.C
         self.hc = self.X.days_since_halving.values
         self.below_ath = self.X.below_ath_pct.values
-        self.bull_phase = (self.hc < 548) | (self.hc >= 913)
-        self.bear_phase = (self.hc >= 548) & (self.hc < 913)
+        self.bull_phase = (self.hc < PHASE[0]) | (self.hc >= PHASE[1])
+        self.bear_phase = (self.hc >= PHASE[0]) & (self.hc < PHASE[1])
         self.hi60 = pd.Series(C).rolling(60).max().values
         self.lo60 = pd.Series(C).rolling(60).min().values
         self.hi20 = pd.Series(C).rolling(20).max().values
@@ -79,7 +85,7 @@ class Market:
         d, W, n = self.d, self.W, self.n
         fr = d if tf == "D" else W
         dday = d.time.dt.tz_convert(None).dt.normalize().values
-        zs = dedupe(find_fvgs(fr, 2.0) + find_obs(fr, 2.0))
+        zs = dedupe(find_fvgs(fr, ZONE_X) + find_obs(fr, ZONE_X))
         rows = []
         for z in zs:
             k = z["known_idx"]
@@ -172,7 +178,7 @@ def s4(M):
     50%+ below the all-time high. Entry: the reclaim week's close. Stop: lowest low since the break."""
     W, d = M.W.reset_index(drop=True), M.d
     Wc, Wl, Wt = W.close.values, W.low.values, W.time
-    zs = [z for z in dedupe(find_fvgs(W, 2.0) + find_obs(W, 2.0)) if z["side"] == "bull"]
+    zs = [z for z in dedupe(find_fvgs(W, ZONE_X) + find_obs(W, ZONE_X)) if z["side"] == "bull"]
     dpos = {t: k for k, t in enumerate(d.time.dt.tz_convert(None).dt.normalize().values)}
     events = {}
     for z in zs:
@@ -235,7 +241,7 @@ def _retest(M, key, tf, side, repeat_only):
         g = ""
         if key == "S6":
             ph = bool(M.bear_phase[e])
-            vol = bool(M.V[e] >= 1.5 * M.va20[e]) if M.va20[e] == M.va20[e] else False
+            vol = bool(M.V[e] >= VOL_X * M.va20[e]) if M.va20[e] == M.va20[e] else False
             g = "A" if ph and vol else "B" if ph or vol else "no trade"
         out.append(_sig(M, key, side, i, e, far, zone=zone, grade=g))
     latest = {}
@@ -260,7 +266,7 @@ SETUPS = {"S1": s1, "S2": s2, "S4": s4, "S5": s5, "S6": s6, "WR": wr}
 # ---------------------------------------------------------------- context
 def _phase_text(hc):
     months = hc / 30.44
-    name = "bull" if (hc < 548 or hc >= 913) else "bear"
+    name = "bull" if (hc < PHASE[0] or hc >= PHASE[1]) else "bear"
     return name, f"{months:.0f} months after the halving ({name} phase on the halving clock)"
 
 
@@ -322,7 +328,7 @@ def context(M, sig):
         daily_structure=sd_, daily_last=None if ld is None else f"daily {ld['kind']} {ld['dir']} at {ld['level']:,.0f} ({M.dates[ld['idx']]})",
         weekly_ema=f"weekly EMA50 {M.we50[i]:,.0f} / EMA200 {M.we200[i]:,.0f} ({'50 above 200' if M.we50[i] > M.we200[i] else '50 below 200'})",
         trend=trend, trend_score=agree, targets=tg,
-        bias=BIAS_CELLS[(bool(M.bull_phase[i]), bool(M.C[i] < M.we200[i]))][0],
+        bias=BIAS_CELLS[(bool(M.bull_phase[i]), bool(M.C[i] < M.welong[i]))][0],
         bias_with=bias_dir(M, i) == side, bias_against=bias_dir(M, i) == -side,
         stop_pct=None if not sig["stop"] else round(abs(entry / sig["stop"] - 1) * 100, 1))
 
@@ -376,7 +382,7 @@ CLOCK = [(0, 182, "0-6 months after the halving", 87, 69), (182, 548, "6-18 mont
 
 
 def bias_dir(M, i):
-    bull, below = bool(M.bull_phase[i]), bool(M.C[i] < M.we200[i])
+    bull, below = bool(M.bull_phase[i]), bool(M.C[i] < M.welong[i])
     return 1 if (bull and below) else -1 if (not bull and not below) else 0
 
 
