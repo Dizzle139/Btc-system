@@ -370,27 +370,47 @@ def all_signals(d):
     return M, out
 
 
+STOP_CAP = 25.0   # user decision 2026-11-29: no trade if the stop is more than 25% from the entry
+TP1 = 0.10        # user decision 2026-11-29 (split exit): half off at +10% ...
+RUNNER_R = 3.0    # ... the other half at 3x the stop distance, its stop moved to the entry once +10% is hit
+
+
+def plan(s):
+    """Trade plan prices for a confirmed signal (split exit)."""
+    side, px, stop = s["side"], s["entry"], s["stop"]
+    risk = abs(px / stop - 1)
+    return dict(tp1=px * (1 + side * TP1), tp2=px * (1 + side * RUNNER_R * risk), risk_pct=round(risk * 100, 1))
+
+
 def outcome(M, s, horizon=120):
-    """Daily closes after the entry: +10% / +20% in the trade's direction before a close beyond the stop (120 days)."""
+    """Split-exit outcome (as tested in research/moves/exit_test.py): half at +10% (intraday), half at 3R with its stop
+    moved to the entry after +10%; otherwise a daily close beyond the stop ends the trade; 120 days max.
+    Measured from the signal close (the alert goes out at the close; the next open is in practice the same price).
+    WON = the first half (+10%) was taken before the stop."""
     if s["entry_i"] is None or not s["stop"]:
         return dict(status="pending")
-    e, side, stop, C = s["entry_i"], s["side"], s["stop"], M.C
-    best, hit10, hit20 = 0.0, None, None
+    e, side, stop, C, H, L = s["entry_i"], s["side"], s["stop"], M.C, M.H, M.L
+    px = C[e]; p = plan(s)
+    fav = lambda j: (H[j] / px - 1) if side > 0 else (1 - L[j] / px)
+    best, tp1_day, st = 0.0, None, stop
     for j in range(e + 1, min(M.n, e + 1 + horizon)):
-        if (side > 0 and C[j] < stop) or (side < 0 and C[j] > stop):
-            return dict(status="stopped", day=M.dates[j], best=round(best, 1), hit10=hit10, hit20=hit20)
-        g = (C[j] / C[e] - 1) * 100 * side
-        best = max(best, g)
-        if hit10 is None and g >= 10:
-            hit10 = M.dates[j]
-        if hit20 is None and g >= 20:
-            hit20 = M.dates[j]
-            return dict(status="+20% reached", day=hit20, best=round(best, 1), hit10=hit10, hit20=hit20)
-    status = "open" if e + horizon >= M.n - 1 else "time out"
-    if hit10 and status == "open":
-        status = "+10% reached, open"
-    return dict(status=status, day=None, best=round(best, 1), hit10=hit10, hit20=hit20,
-                now=round((C[-1] / C[e] - 1) * 100 * side, 1))
+        best = max(best, fav(j) * 100)
+        if (side > 0 and C[j] < st) or (side < 0 and C[j] > st):
+            if tp1_day is None:
+                return dict(status="FAILED - stopped", result="failed", day=M.dates[j], best=round(best, 1), hit10=None, hit20=None,
+                            ret=round(((C[j] / px - 1) * side) * 100, 1))
+            return dict(status="WON - +10% taken, runner stopped at entry", result="won", day=M.dates[j], best=round(best, 1),
+                        hit10=tp1_day, hit20=None, ret=round(TP1 * 50, 1))
+        if tp1_day is None and fav(j) >= TP1:
+            tp1_day = M.dates[j]; st = px
+        if tp1_day is not None and fav(j) >= RUNNER_R * p["risk_pct"] / 100:
+            return dict(status=f"WON - +10% and {RUNNER_R:.0f}R taken", result="won", day=M.dates[j], best=round(best, 1), hit10=tp1_day,
+                        hit20=M.dates[j], ret=round((TP1 + RUNNER_R * p["risk_pct"] / 100) * 50, 1))
+    if e + horizon >= M.n - 1:
+        return dict(status="open" if tp1_day is None else "WON - +10% taken, runner open", result="open" if tp1_day is None else "won",
+                    day=None, best=round(best, 1), hit10=tp1_day, hit20=None, now=round((C[-1] / px - 1) * side * 100, 1))
+    return dict(status="time out" + (" (+10% taken)" if tp1_day else ""), result="won" if tp1_day else "failed", day=M.dates[min(M.n - 1, e + horizon)],
+                best=round(best, 1), hit10=tp1_day, hit20=None)
 
 
 # ---------------------------------------------------------------- market bias (research/moves/bias_test.py, step 15)

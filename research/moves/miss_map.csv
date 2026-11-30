@@ -1,0 +1,280 @@
+start,dir,pct,days,half_days,grp,why,setups,half,bias,leg_of_20
+2011-08-20,down,-31.6,10,10,NO SIGNAL,,,2011-18,BEARISH,True
+2011-08-30,up,11.1,5,3,NO SIGNAL,,,2011-18,LEANING UP,False
+2011-09-04,down,-45.4,12,9,NO SIGNAL,,,2011-18,LEANING UP,True
+2011-09-16,up,24.7,9,4,NO SIGNAL,,,2011-18,LEANING UP,True
+2011-09-25,down,-35.7,14,1,LATE,,,2011-18,LEANING UP,True
+2011-10-09,up,15.9,1,1,NO SIGNAL,,,2011-18,LEANING UP,False
+2011-10-10,down,-50.3,10,10,CAUGHT,,S6,2011-18,LEANING UP,True
+2011-10-20,up,87.5,8,8,NO SIGNAL,,,2011-18,LEANING UP,True
+2011-10-28,down,-29.8,9,2,LATE,,,2011-18,LEANING UP,True
+2011-11-06,up,13.6,6,3,NO SIGNAL,,,2011-18,LEANING UP,False
+2011-11-12,down,-26.3,2,2,LATE,,,2011-18,LEANING UP,True
+2011-11-14,up,21.5,2,2,NO SIGNAL,,,2011-18,LEANING UP,True
+2011-11-16,down,-25.0,5,2,LATE,,,2011-18,LEANING UP,True
+2011-11-21,up,33.3,3,3,NO SIGNAL,,,2011-18,LEANING UP,True
+2011-11-24,down,-11.3,4,1,NO SIGNAL,,,2011-18,LEANING UP,False
+2011-11-28,up,28.6,3,2,NO SIGNAL,,,2011-18,LEANING UP,True
+2011-12-01,down,-14.3,2,1,NO SIGNAL,,,2011-18,LEANING UP,False
+2011-12-03,up,138.9,36,29,NO SIGNAL,,,2011-18,LEANING UP,True
+2012-01-08,down,-10.0,1,1,NO SIGNAL,,,2011-18,LEANING UP,False
+2012-01-09,up,13.3,1,1,NO SIGNAL,,,2011-18,LEANING UP,True
+2012-01-10,down,-11.8,4,2,NO SIGNAL,,,2011-18,LEANING UP,False
+2012-01-14,up,13.5,1,1,NO SIGNAL,,,2011-18,LEANING UP,True
+2012-01-15,down,-16.1,2,2,LATE,,,2011-18,LEANING UP,True
+2012-01-17,up,18.3,1,1,NO SIGNAL,,,2011-18,LEANING UP,False
+2012-01-18,down,-12.4,1,1,LATE,,,2011-18,LEANING UP,True
+2012-01-19,up,11.7,1,1,NO SIGNAL,,,2011-18,LEANING UP,False
+2012-01-20,down,-29.4,8,6,CAUGHT,,BD,2011-18,LEANING UP,True
+2012-01-28,up,28.3,6,4,NO SIGNAL,,,2011-18,LEANING UP,True
+2012-02-03,down,-32.9,15,11,LATE,,,2011-18,LEANING UP,True
+2012-02-18,up,23.4,5,5,NO SIGNAL,,,2011-18,LEANING UP,True
+2012-02-23,down,-10.9,9,5,NO SIGNAL,,,2011-18,LEANING UP,False
+2012-03-03,up,16.6,14,2,NO SIGNAL,,,2011-18,LEANING UP,True
+2012-03-17,down,-16.2,8,2,LATE,,,2011-18,LEANING UP,False
+2012-03-25,up,195.6,144,115,FILTERED,against the trend,S4,2011-18,LEANING UP,True
+2012-08-16,down,-39.9,3,3,LATE,,,2011-18,BEARISH,True
+2012-08-19,up,60.0,45,6,NO SIGNAL,,,2011-18,LEANING UP,True
+2012-10-03,down,-22.5,23,18,NO SIGNAL,,,2011-18,BEARISH,True
+2012-10-26,up,622.3,146,131,NO SIGNAL,,,2011-18,BEARISH,True
+2013-03-21,down,-11.5,2,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2013-03-23,up,258.4,17,15,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-04-09,down,-63.6,2,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-04-11,up,31.8,1,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-04-12,down,-38.0,4,3,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-04-16,up,118.8,8,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-04-24,down,-13.6,3,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-04-27,up,11.3,2,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2013-04-29,down,-31.6,4,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-05-03,up,32.9,26,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-05-29,down,-49.1,38,27,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2013-07-06,up,97.0,57,39,FILTERED,"stop 42.9% away, cap 25%",S4,2011-18,NEUTRAL (about the base rate),True
+2013-09-01,down,-20.5,31,31,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2013-10-02,up,96.4,21,17,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-10-23,down,-12.0,3,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2013-10-26,up,272.6,23,21,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-11-18,down,-19.9,1,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2013-11-19,up,111.2,10,7,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-11-29,down,-15.6,2,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2013-12-01,up,18.5,3,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-12-04,down,-38.8,3,2,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2013-12-07,up,41.2,3,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-12-10,down,-46.9,8,6,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2013-12-18,up,31.7,1,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2013-12-19,down,-13.1,2,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2013-12-21,up,54.5,16,12,FILTERED,"stop 55.6% away, cap 25%",WR,2011-18,NEUTRAL (about the base rate),True
+2014-01-06,down,-14.6,1,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2014-01-07,up,14.2,4,3,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2014-01-11,down,-32.6,33,27,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2014-02-13,up,10.7,1,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2014-02-14,down,-20.0,11,6,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2014-02-25,up,26.7,6,6,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2014-03-03,down,-46.4,38,24,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2014-04-10,up,46.0,6,4,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2014-04-16,down,-19.2,20,9,LATE,,,2011-18,NEUTRAL (about the base rate),False
+2014-05-06,up,56.6,28,19,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2014-06-03,down,-16.4,22,9,LATE,,,2011-18,BEARISH,True
+2014-06-25,up,16.1,7,5,NO SIGNAL,,,2011-18,BEARISH,False
+2014-07-02,down,-39.1,79,43,CAUGHT,,BD,2011-18,BEARISH,True
+2014-09-19,up,10.9,4,4,NO SIGNAL,,,2011-18,BEARISH,False
+2014-09-23,down,-26.3,12,5,LATE,,,2011-18,BEARISH,True
+2014-10-05,up,24.7,9,4,LATE,,,2011-18,BEARISH,True
+2014-10-14,down,-19.6,19,9,LATE,,,2011-18,BEARISH,False
+2014-11-02,up,31.5,10,10,FILTERED,against the trend,S4,2011-18,BEARISH,True
+2014-11-12,down,-38.1,53,28,CAUGHT,,"BD,S2,S6",2011-18,BEARISH,True
+2015-01-04,up,11.4,5,5,NO SIGNAL,,,2011-18,BEARISH,False
+2015-01-09,down,-41.7,5,4,NO SIGNAL,,,2011-18,BEARISH,True
+2015-01-14,up,60.3,12,7,NO SIGNAL,,,2011-18,LEANING UP,True
+2015-01-26,down,-21.1,10,2,NO SIGNAL,,,2011-18,BEARISH,True
+2015-02-05,up,36.8,34,9,NO SIGNAL,,,2011-18,LEANING UP,True
+2015-03-11,down,-27.2,34,13,CAUGHT,,"BD,S6",2011-18,BEARISH,True
+2015-04-14,up,43.9,89,82,NO SIGNAL,,,2011-18,LEANING UP,True
+2015-07-12,down,-32.5,43,35,FILTERED,against the trend; grade: neither bear phase nor 1.5x volume,"BD,S6",2011-18,NEUTRAL (about the base rate),True
+2015-08-24,up,94.5,72,66,CAUGHT,,WR,2011-18,BULLISH,True
+2015-11-04,down,-24.0,7,6,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2015-11-11,up,49.9,34,24,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2015-12-15,down,-22.5,31,31,FILTERED,against the trend,S6,2011-18,NEUTRAL (about the base rate),True
+2016-01-15,up,15.6,5,5,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2016-01-20,down,-11.5,14,2,LATE,,,2011-18,NEUTRAL (about the base rate),False
+2016-02-03,up,108.1,134,121,CAUGHT,,"S4,WR",2011-18,NEUTRAL (about the base rate),True
+2016-06-16,down,-21.6,6,5,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2016-06-22,up,16.8,10,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2016-07-02,down,-23.1,31,30,FILTERED,against the trend; grade: neither bear phase nor 1.5x volume,S6,2011-18,NEUTRAL (about the base rate),True
+2016-08-02,up,106.5,155,141,CAUGHT,,WR,2011-18,NEUTRAL (about the base rate),True
+2017-01-04,down,-30.2,7,2,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2017-01-11,up,65.1,51,24,CAUGHT,,WR,2011-18,NEUTRAL (about the base rate),True
+2017-03-03,down,-13.1,7,5,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-03-10,up,12.6,5,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2017-03-15,down,-22.9,3,2,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2017-03-18,up,15.0,3,3,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2017-03-21,down,-16.6,3,3,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2017-03-24,up,160.5,61,46,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-05-24,down,-15.6,3,3,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2017-05-27,up,44.7,15,7,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-06-11,down,-17.9,4,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-06-15,up,13.0,5,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2017-06-20,down,-30.0,26,20,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-07-16,up,49.9,4,4,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-07-20,down,-12.2,6,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2017-07-26,up,94.9,37,17,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-09-01,down,-34.4,13,12,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-09-14,up,27.1,4,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-09-18,down,-11.9,4,3,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2017-09-22,up,106.3,47,21,FILTERED,"stop 25.7% away, cap 25%",WR,2011-18,NEUTRAL (about the base rate),True
+2017-11-08,down,-21.2,4,2,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2017-11-12,up,182.8,25,21,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-12-07,down,-12.0,2,2,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2017-12-09,up,31.4,7,6,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-12-16,down,-27.5,9,4,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-12-25,up,13.3,1,1,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),False
+2017-12-26,down,-19.8,4,4,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2017-12-30,up,35.7,7,4,NO SIGNAL,,,2011-18,NEUTRAL (about the base rate),True
+2018-01-06,down,-34.7,11,5,LATE,,,2011-18,NEUTRAL (about the base rate),True
+2018-01-17,up,14.2,3,3,NO SIGNAL,,,2011-18,BEARISH,False
+2018-01-20,down,-46.2,16,12,FILTERED,"stop 25.8% away, cap 25%; stop 33.9% away, cap 25%","BD,S6",2011-18,BEARISH,True
+2018-02-05,up,63.4,15,9,NO SIGNAL,,,2011-18,BEARISH,True
+2018-02-20,down,-14.6,5,2,NO SIGNAL,,,2011-18,BEARISH,False
+2018-02-25,up,19.5,7,2,NO SIGNAL,,,2011-18,BEARISH,True
+2018-03-04,down,-31.4,13,4,LATE,,,2011-18,BEARISH,True
+2018-03-17,up,13.5,6,2,NO SIGNAL,,,2011-18,BEARISH,False
+2018-03-23,down,-25.8,14,6,CAUGHT,,S6,2011-18,BEARISH,True
+2018-04-06,up,48.4,29,9,FILTERED,"stop 35.0% away, cap 25%",WR,2011-18,BEARISH,True
+2018-05-05,down,-40.5,54,18,CAUGHT,,BD,2011-18,BEARISH,True
+2018-06-28,up,43.7,26,19,NO SIGNAL,,,2011-18,BEARISH,True
+2018-07-24,down,-26.9,17,11,CAUGHT,,BD,2011-18,BEARISH,True
+2018-08-10,up,19.9,25,17,NO SIGNAL,,,2011-18,BEARISH,False
+2018-09-04,down,-49.4,83,73,CAUGHT,,"BD,S6",2011-18,BEARISH,True
+2018-11-26,up,14.0,3,2,NO SIGNAL,,,2011-18,LEANING UP,False
+2018-11-29,down,-25.2,16,6,LATE,,,2011-18,BEARISH,True
+2018-12-15,up,28.1,5,3,LATE,,,2011-18,LEANING UP,True
+2018-12-20,down,-11.8,7,5,NO SIGNAL,,,2011-18,LEANING UP,False
+2018-12-27,up,12.5,10,1,LATE,,,2011-18,LEANING UP,True
+2019-01-06,down,-16.9,32,4,LATE,,,2019-26,LEANING UP,False
+2019-02-07,up,22.5,16,11,NO SIGNAL,,,2019-26,BULLISH,True
+2019-02-23,down,-10.1,9,1,NO SIGNAL,,,2019-26,BULLISH,False
+2019-03-04,up,121.9,72,66,NO SIGNAL,,,2019-26,BULLISH,True
+2019-05-15,down,-11.6,3,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2019-05-18,up,20.8,9,1,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2019-05-27,down,-13.0,13,7,LATE,,,2019-26,NEUTRAL (about the base rate),False
+2019-06-09,up,69.3,17,13,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2019-06-26,down,-13.7,1,1,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2019-06-27,up,10.8,1,1,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2019-06-28,down,-14.4,3,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2019-07-01,up,18.8,8,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2019-07-09,down,-25.1,7,5,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2019-07-16,up,14.2,4,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2019-07-20,down,-11.8,7,3,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2019-07-27,up,26.4,12,7,CAUGHT,,WR,2019-26,NEUTRAL (about the base rate),True
+2019-08-08,down,-20.8,21,6,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2019-08-29,up,11.9,5,4,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2019-09-03,down,-30.0,51,21,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2019-10-24,up,28.5,3,1,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2019-10-27,down,-27.7,28,22,CAUGHT,,"BD,S6",2019-26,NEUTRAL (about the base rate),True
+2019-11-24,up,12.2,5,3,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2019-11-29,down,-14.7,18,15,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2019-12-17,up,56.7,59,28,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2020-02-14,down,-53.3,27,27,CAUGHT,,"BD,S6",2019-26,NEUTRAL (about the base rate),True
+2020-03-12,up,16.1,1,1,NO SIGNAL,,,2019-26,BULLISH,True
+2020-03-13,down,-10.5,3,1,CAUGHT,,BD,2019-26,BULLISH,False
+2020-03-16,up,34.5,8,3,NO SIGNAL,,,2019-26,BULLISH,True
+2020-03-24,down,-13.3,5,4,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2020-03-29,up,25.5,10,3,FILTERED,"stop 52.5% away, cap 25%",S4,2019-26,BULLISH,True
+2020-04-08,down,-10.2,7,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2020-04-15,up,51.1,22,14,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2020-05-07,down,-14.3,4,3,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2020-05-11,up,14.3,3,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2020-05-14,down,-11.0,10,7,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2020-05-24,up,17.0,8,4,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2020-06-01,down,-11.7,26,1,LATE,,,2019-26,NEUTRAL (about the base rate),False
+2020-06-27,up,36.5,51,30,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2020-08-17,down,-17.7,22,17,FILTERED,grade: neither bear phase nor 1.5x volume,S6,2019-26,NEUTRAL (about the base rate),False
+2020-09-08,up,89.3,77,58,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2020-11-24,down,-10.5,3,2,LATE,,,2019-26,NEUTRAL (about the base rate),False
+2020-11-27,up,137.1,42,34,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-01-08,down,-16.3,4,3,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-01-12,up,15.0,2,1,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2021-01-14,down,-22.3,13,7,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2021-01-27,up,89.0,25,12,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-02-21,down,-21.3,7,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-02-28,up,35.2,13,9,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-03-13,down,-16.1,12,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2021-03-25,up,23.8,19,4,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-04-13,down,-22.7,12,5,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2021-04-25,up,20.1,13,1,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-05-08,down,-37.6,11,7,FILTERED,against the trend; grade: neither bear phase nor 1.5x volume,"BD,S6",2019-26,NEUTRAL (about the base rate),True
+2021-05-19,up,10.5,1,1,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2021-05-20,down,-14.6,3,1,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-05-23,up,13.3,3,1,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2021-05-26,down,-11.9,3,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-05-29,up,13.2,5,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2021-06-03,down,-14.8,5,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-06-08,up,21.3,6,1,CAUGHT,,S1,2019-26,NEUTRAL (about the base rate),True
+2021-06-14,down,-22.0,11,4,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2021-06-25,up,13.6,4,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2021-06-29,down,-17.0,21,14,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-07-20,up,77.0,48,10,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-09-06,down,-23.0,15,2,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2021-09-21,up,62.6,29,15,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-10-20,down,-11.4,7,1,LATE,,,2019-26,NEUTRAL (about the base rate),False
+2021-10-27,up,15.6,12,6,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2021-11-08,down,-31.6,39,14,CAUGHT,,"BD,S5",2019-26,NEUTRAL (about the base rate),True
+2021-12-17,up,10.0,6,4,LATE,,,2019-26,BEARISH,False
+2021-12-23,down,-31.0,30,15,CAUGHT,,"BD,S6",2019-26,BEARISH,True
+2022-01-22,up,27.0,24,13,NO SIGNAL,,,2019-26,BEARISH,True
+2022-02-15,down,-16.8,6,2,LATE,,,2019-26,BEARISH,False
+2022-02-21,up,19.9,8,7,NO SIGNAL,,,2019-26,BEARISH,True
+2022-03-01,down,-14.5,6,3,NO SIGNAL,,,2019-26,BEARISH,False
+2022-03-07,up,24.8,22,16,NO SIGNAL,,,2019-26,BEARISH,True
+2022-03-29,down,-39.8,59,32,CAUGHT,,"BD,S6",2019-26,BEARISH,True
+2022-05-27,up,11.1,4,3,NO SIGNAL,,,2019-26,BEARISH,False
+2022-05-31,down,-40.3,18,13,CAUGHT,,"BD,S6",2019-26,BEARISH,True
+2022-06-18,up,13.3,7,1,NO SIGNAL,,,2019-26,LEANING UP,True
+2022-06-25,down,-10.5,7,3,NO SIGNAL,,,2019-26,LEANING UP,False
+2022-07-02,up,12.6,5,4,NO SIGNAL,,,2019-26,LEANING UP,True
+2022-07-07,down,-10.7,5,4,NO SIGNAL,,,2019-26,LEANING UP,False
+2022-07-12,up,26.6,32,6,FILTERED,against the trend,S4,2019-26,LEANING UP,True
+2022-08-13,down,-23.2,24,6,LATE,,,2019-26,LEANING UP,True
+2022-09-06,up,19.2,6,3,NO SIGNAL,,,2019-26,LEANING UP,False
+2022-09-12,down,-17.6,9,1,LATE,,,2019-26,LEANING UP,True
+2022-09-21,up,15.4,45,13,FILTERED,against the trend,S4,2019-26,LEANING UP,False
+2022-11-05,down,-25.5,4,3,LATE,,,2019-26,LEANING UP,True
+2022-11-09,up,10.5,1,1,NO SIGNAL,,,2019-26,LEANING UP,False
+2022-11-10,down,-10.2,11,3,CAUGHT,,"BD,S6",2019-26,BULLISH,True
+2022-11-21,up,57.6,91,54,NO SIGNAL,,,2019-26,BULLISH,True
+2023-02-20,down,-18.6,18,11,LATE,,,2019-26,BULLISH,False
+2023-03-10,up,50.8,35,7,NO SIGNAL,,,2019-26,BULLISH,True
+2023-04-14,down,-17.6,61,7,LATE,,,2019-26,NEUTRAL (about the base rate),False
+2023-06-14,up,25.2,29,6,CAUGHT,,WR,2019-26,BULLISH,True
+2023-07-13,down,-20.1,60,35,FILTERED,against the trend; grade: neither bear phase nor 1.5x volume,"BD,S6",2019-26,NEUTRAL (about the base rate),True
+2023-09-11,up,86.8,119,59,CAUGHT,,"S4,WR",2019-26,BULLISH,True
+2024-01-08,down,-15.9,14,4,LATE,,,2019-26,NEUTRAL (about the base rate),False
+2024-01-22,up,85.0,51,36,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2024-03-13,down,-15.3,6,3,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2024-03-19,up,15.7,20,1,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2024-04-08,down,-18.7,23,5,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2024-05-01,up,22.6,19,14,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2024-05-20,down,-21.8,48,34,FILTERED,against the trend,"BD,S6",2019-26,NEUTRAL (about the base rate),True
+2024-07-07,up,22.3,21,8,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2024-07-28,down,-20.9,8,6,CAUGHT,,"BD,S6",2019-26,NEUTRAL (about the base rate),True
+2024-08-05,up,19.0,20,3,CAUGHT,,S1,2019-26,NEUTRAL (about the base rate),False
+2024-08-25,down,-16.0,12,3,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2024-09-06,up,96.8,102,65,CAUGHT,,"S1,WR",2019-26,NEUTRAL (about the base rate),True
+2024-12-17,down,-12.8,13,2,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2024-12-30,up,14.6,22,7,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2025-01-21,down,-20.8,36,34,FILTERED,against the trend; grade: neither bear phase nor 1.5x volume,"BD,S6",2019-26,NEUTRAL (about the base rate),True
+2025-02-26,up,12.1,4,4,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),False
+2025-03-02,down,-16.7,8,1,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2025-03-10,up,11.4,14,2,CAUGHT,,S1,2019-26,NEUTRAL (about the base rate),False
+2025-03-24,down,-12.9,15,13,LATE,,,2019-26,NEUTRAL (about the base rate),True
+2025-04-08,up,61.8,127,30,CAUGHT,,"S1,WR",2019-26,NEUTRAL (about the base rate),True
+2025-08-13,down,-12.2,18,6,FILTERED,against the trend,"BD,S5",2019-26,NEUTRAL (about the base rate),False
+2025-08-31,up,15.2,36,16,NO SIGNAL,,,2019-26,NEUTRAL (about the base rate),True
+2025-10-06,down,-32.1,47,29,CAUGHT,,"BD,S5",2019-26,NEUTRAL (about the base rate),True
+2025-11-22,up,14.5,53,5,NO SIGNAL,,,2019-26,BEARISH,False
+2026-01-14,down,-35.2,22,17,CAUGHT,,"BD,S2,S6",2019-26,BEARISH,True
+2026-02-05,up,19.2,39,1,NO SIGNAL,,,2019-26,LEANING UP,True
+2026-03-16,down,-11.9,13,3,NO SIGNAL,,,2019-26,BEARISH,False
+2026-03-29,up,24.6,42,15,NO SIGNAL,,,2019-26,LEANING UP,True
+2026-05-10,down,-28.8,51,23,CAUGHT,,"BD,S2,S6",2019-26,BEARISH,True
+2026-06-30,up,47.9,83,51,LATE,,,2019-26,LEANING UP,True
+2026-09-21,down,-32.1,60,52,CAUGHT,,"BD,S6",2019-26,BEARISH,True

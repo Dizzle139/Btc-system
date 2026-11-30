@@ -43,6 +43,8 @@ def verdict(s):
         return "NO TRADE (grade: neither bear phase nor 1.5x volume)"
     if c["trend_score"] == 0:
         return "NO TRADE (against the trend)"
+    if c["stop_pct"] is not None and c["stop_pct"] > setuplib.STOP_CAP:
+        return f"NO TRADE (stop {c['stop_pct']}% away, cap {setuplib.STOP_CAP:.0f}%)"
     if c["bias_against"]:
         return f"NO TRADE (against the bias: {c['bias']})"
     if c["bias_with"]:
@@ -70,7 +72,9 @@ def message(s, out):
                   "Confirmation needed: a daily CHoCH down within 15 days."]
     else:
         lines += [f"Entry: {s['entry_day']} close {fmt(s['entry'])}" + (f" (setup day {s['setup_day']})" if s["setup_day"] != s["entry_day"] else ""),
-                  f"Stop: a daily close {'below' if s['side'] > 0 else 'above'} {fmt(s['stop'])} ({c['stop_pct']}% away)"]
+                  f"Stop: a daily close {'below' if s['side'] > 0 else 'above'} {fmt(s['stop'])} ({c['stop_pct']}% away)",
+                  "Plan (split exit): take half at {tp1}, the other half at {tp2} (3x the stop distance); once the first half is taken, move the stop to the entry.".format(
+                      tp1=fmt(setuplib.plan(s)["tp1"]), tp2=fmt(setuplib.plan(s)["tp2"]))]
         if s["zone"]:
             lines.append(f"Zone: {s['zone']}")
     lines += ["", "CONTEXT",
