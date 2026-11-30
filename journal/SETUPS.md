@@ -33,12 +33,12 @@ Every approved setup signal since Sep 1, 2026, newest first, with its context an
 | live | S6 FVG/OB retest short | short | - | watching | (watching) | - | 61365.00 | pending |  |
 | backfill | WR Weekly zone repeat retest | long | - | watching | (watching) | - | 53015.00 | pending |  |
 | backfill | S6 FVG/OB retest short | short | - | watch ended | (watching) | - | 61365.00 | pending |  |
-| backfill | BD Breakdown short | short | - | NO TRADE (against the bias: BULLISH) | 2026-11-19 | 61914.05 | 75500.00 | open | 5.0 |
-| backfill | BD Breakdown short | short | - | NO TRADE (against the trend) | 2026-10-25 | 80048.21 | 84842.65 | +20% reached | 21.3 |
-| backfill | S6 FVG/OB retest short | short | no trade | NO TRADE (grade: neither bear phase nor 1.5x volume) | 2026-10-25 | 80048.21 | 85120.53 | +20% reached | 21.3 |
-| backfill | S6 FVG/OB retest short | short | A | VALID SETUP - with the bias (strongest group: 94% / 87% tested) | 2026-10-08 | 81676.02 | 88722.00 | +20% reached | 21.5 |
-| backfill | WR Weekly zone repeat retest | long | - | NO TRADE (against the bias: BEARISH) | 2026-09-18 | 80878.77 | 65333.41 | stopped | 7.1 |
-| backfill | S2 Bear rally into resistance | short | - | VALID SETUP - with the bias (strongest group: 94% / 87% tested) | 2026-09-15 | 75577.29 | 86000.00 | stopped | 0.0 |
+| backfill | BD Breakdown short | short | - | NO TRADE (against the bias: BULLISH) | 2026-11-19 | 61914.05 | 75500.00 | WON - +10% taken, runner open | 11.0 |
+| backfill | BD Breakdown short | short | - | NO TRADE (against the trend) | 2026-10-25 | 80048.21 | 84842.65 | WON - +10% and 3R taken | 20.9 |
+| backfill | S6 FVG/OB retest short | short | no trade | NO TRADE (grade: neither bear phase nor 1.5x volume) | 2026-10-25 | 80048.21 | 85120.53 | WON - +10% and 3R taken | 20.9 |
+| backfill | S6 FVG/OB retest short | short | A | VALID SETUP - with the bias (strongest group: 94% / 87% tested) | 2026-10-08 | 81676.02 | 88722.00 | WON - +10% and 3R taken | 24.2 |
+| backfill | WR Weekly zone repeat retest | long | - | NO TRADE (against the bias: BEARISH) | 2026-09-18 | 80878.77 | 65333.41 | FAILED - stopped | 8.0 |
+| backfill | S2 Bear rally into resistance | short | - | VALID SETUP - with the bias (strongest group: 94% / 87% tested) | 2026-09-15 | 75577.29 | 86000.00 | FAILED - stopped | 0.8 |
 
 ## Details
 
@@ -95,6 +95,7 @@ BD | 2026-11-19
 [SETUP BD] Breakdown short (SHORT)
 Entry: 2026-11-19 close 61,914
 Stop: a daily close above 75,500 (18.0% away)
+Plan (split exit): take half at 55,723, the other half at 28,490 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: broke below daily bullish FVG 63,310-63,982; daily bullish OB 62,257-63,744
 
 CONTEXT
@@ -113,7 +114,7 @@ Verdict: NO TRADE (against the bias: BULLISH)
 Setup status: approved 2026-11-29, passes both halves only through the trend + bias filter; tested through the filter: 75% (20) and 71% (24) vs matched random 60%/58%; with the bias 92% (12) and 100% (10).
 Trend record: all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; skipped by the rule 72% / 41%.
 Research, not financial advice.
-Outcome so far: open, best 5.0%
+Outcome so far: WON - +10% taken, runner open, best 11.0%
 ```
 
 ```
@@ -121,6 +122,7 @@ BD | 2026-10-25
 [SETUP BD] Breakdown short (SHORT)
 Entry: 2026-10-25 close 80,048
 Stop: a daily close above 84,843 (5.7% away)
+Plan (split exit): take half at 72,043, the other half at 66,478 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: broke below daily bullish OB 81,152-81,235
 
 CONTEXT
@@ -139,7 +141,7 @@ Verdict: NO TRADE (against the trend)
 Setup status: approved 2026-11-29, passes both halves only through the trend + bias filter; tested through the filter: 75% (20) and 71% (24) vs matched random 60%/58%; with the bias 92% (12) and 100% (10).
 Trend record: all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; skipped by the rule 72% / 41%.
 Research, not financial advice.
-Outcome so far: +20% reached, best 21.3%
+Outcome so far: WON - +10% and 3R taken, best 20.9%
 ```
 
 ```
@@ -147,6 +149,7 @@ S6 | 2026-10-11
 [SETUP S6] FVG/OB retest short (SHORT) - grade no trade
 Entry: 2026-10-25 close 80,048 (setup day 2026-10-11)
 Stop: a daily close above 85,121 (6.0% away)
+Plan (split exit): take half at 72,043, the other half at 65,738 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: daily bearish FVG+OB 83,462-85,121
 
 CONTEXT
@@ -165,7 +168,7 @@ Verdict: NO TRADE (grade: neither bear phase nor 1.5x volume)
 Setup status: approved, tested in both halves; tested: 65% (2011-18) and 53% (2019-26) vs matched random 45%/45%; grade A 9/9 and 10/11.
 Trend record: all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; skipped by the rule 72% / 41%.
 Research, not financial advice.
-Outcome so far: +20% reached, best 21.3%
+Outcome so far: WON - +10% and 3R taken, best 20.9%
 ```
 
 ```
@@ -173,6 +176,7 @@ S6 | 2026-09-27
 [SETUP S6] FVG/OB retest short (SHORT) - grade A
 Entry: 2026-10-08 close 81,676 (setup day 2026-09-27)
 Stop: a daily close above 88,722 (7.9% away)
+Plan (split exit): take half at 73,508, the other half at 62,217 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: daily bearish FVG 84,599-88,722
 
 CONTEXT
@@ -191,7 +195,7 @@ Verdict: VALID SETUP - with the bias (strongest group: 94% / 87% tested)
 Setup status: approved, tested in both halves; tested: 65% (2011-18) and 53% (2019-26) vs matched random 45%/45%; grade A 9/9 and 10/11.
 Trend record: all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; skipped by the rule 72% / 41%.
 Research, not financial advice.
-Outcome so far: +20% reached, best 21.5%
+Outcome so far: WON - +10% and 3R taken, best 24.2%
 ```
 
 ```
@@ -199,6 +203,7 @@ WR | 2026-09-10
 [SETUP WR] Weekly zone repeat retest (LONG)
 Entry: 2026-09-18 close 80,879 (setup day 2026-09-10)
 Stop: a daily close below 65,333 (23.8% away)
+Plan (split exit): take half at 88,967, the other half at 138,611 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: weekly bullish FVG 65,333-76,664
 
 CONTEXT
@@ -217,7 +222,7 @@ Verdict: NO TRADE (against the bias: BEARISH)
 Setup status: candidate, forward-test only; candidate: 89% (9) and 81% (16) vs matched random 75%/71%; not independent proof.
 Trend record: all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; skipped by the rule 72% / 41%.
 Research, not financial advice.
-Outcome so far: stopped, best 7.1%
+Outcome so far: FAILED - stopped, best 8.0%
 ```
 
 ```
@@ -225,6 +230,7 @@ S2 | 2026-09-04
 [SETUP S2] Bear rally into resistance (SHORT)
 Entry: 2026-09-15 close 75,577 (setup day 2026-09-04)
 Stop: a daily close above 86,000 (12.1% away)
+Plan (split exit): take half at 68,020, the other half at 48,099 (3x the stop distance); once the first half is taken, move the stop to the entry.
 
 CONTEXT
 Trend: MIXED (one of phase / weekly structure agrees)
@@ -242,5 +248,5 @@ Verdict: VALID SETUP - with the bias (strongest group: 94% / 87% tested)
 Setup status: approved, too few signals so far; tested: 2/2 (2011-18) and 4/5 (2019-26); too few to judge.
 Trend record: all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; skipped by the rule 72% / 41%.
 Research, not financial advice.
-Outcome so far: stopped, best 0.0%
+Outcome so far: FAILED - stopped, best 0.8%
 ```
