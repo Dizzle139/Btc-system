@@ -1,0 +1,461 @@
+{
+ "doc": "Step 2 (approved 2026-11-30): trend-continuation long in bull markets. Fixed before the run:\n  Regime   primary: halving bull phase AND close above the weekly EMA200 (the NEUTRAL bias cell = normal bull market)\n           variant: any bull phase\n  Setup    within the last 20 days the close was P% or more below the 60-day high close (P = 10 primary; 7, 15 variants)\n  Trigger  a daily CHoCH or BOS up (entry: that close). One signal per 15 days.\n  Stop     primary: a close below the lowest low of the 10 days before the trigger; variant: below the 20-day low (pullback low)\nScore: next-day open, 0.1% fee each side, +10% before a close beyond the stop, 120 days, against random longs matched on\nhalf, halving phase, side of the weekly EMA200 and stop width (stricter than before). Pass = 5+ points over random in both\nhalves, 8+ trades each. Then through the live filter (trend, bias, 25% stop cap).",
+ "results": {
+  "P7 bull+aboveEMA stop=base": {
+   "2011-18": {
+    "n": 48,
+    "win": 81,
+    "exp": 80,
+    "edge": 2,
+    "z": 0.3,
+    "stop": 21.0
+   },
+   "2019-26": {
+    "n": 63,
+    "win": 67,
+    "exp": 69,
+    "edge": -2,
+    "z": -0.4,
+    "stop": 12.2
+   },
+   "passes": false
+  },
+  "P7 bull+aboveEMA stop=base | filtered": {
+   "2011-18": {
+    "n": 26,
+    "win": 88,
+    "exp": 73,
+    "edge": 16,
+    "z": 1.8,
+    "stop": 13.4
+   },
+   "2019-26": {
+    "n": 53,
+    "win": 66,
+    "exp": 66,
+    "edge": 0,
+    "z": -0.1,
+    "stop": 10.8
+   },
+   "passes": false
+  },
+  "P7 bull+aboveEMA stop=pullback": {
+   "2011-18": {
+    "n": 48,
+    "win": 85,
+    "exp": 83,
+    "edge": 3,
+    "z": 0.5,
+    "stop": 32.2
+   },
+   "2019-26": {
+    "n": 63,
+    "win": 70,
+    "exp": 73,
+    "edge": -4,
+    "z": -0.7,
+    "stop": 16.4
+   },
+   "passes": false
+  },
+  "P7 bull+aboveEMA stop=pullback | filtered": {
+   "2011-18": {
+    "n": 21,
+    "win": 90,
+    "exp": 75,
+    "edge": 16,
+    "z": 1.7,
+    "stop": 15.4
+   },
+   "2019-26": {
+    "n": 45,
+    "win": 64,
+    "exp": 70,
+    "edge": -5,
+    "z": -0.8,
+    "stop": 13.4
+   },
+   "passes": false
+  },
+  "P7 any bull stop=base": {
+   "2011-18": {
+    "n": 51,
+    "win": 82,
+    "exp": 81,
+    "edge": 2,
+    "z": 0.3,
+    "stop": 20.2
+   },
+   "2019-26": {
+    "n": 68,
+    "win": 68,
+    "exp": 70,
+    "edge": -2,
+    "z": -0.4,
+    "stop": 11.9
+   },
+   "passes": false
+  },
+  "P7 any bull stop=base | filtered": {
+   "2011-18": {
+    "n": 29,
+    "win": 90,
+    "exp": 75,
+    "edge": 14,
+    "z": 1.8,
+    "stop": 9.6
+   },
+   "2019-26": {
+    "n": 59,
+    "win": 68,
+    "exp": 68,
+    "edge": 0,
+    "z": -0.0,
+    "stop": 10.8
+   },
+   "passes": false
+  },
+  "P7 any bull stop=pullback": {
+   "2011-18": {
+    "n": 51,
+    "win": 86,
+    "exp": 84,
+    "edge": 3,
+    "z": 0.5,
+    "stop": 29.6
+   },
+   "2019-26": {
+    "n": 68,
+    "win": 71,
+    "exp": 74,
+    "edge": -4,
+    "z": -0.7,
+    "stop": 15.5
+   },
+   "passes": false
+  },
+  "P7 any bull stop=pullback | filtered": {
+   "2011-18": {
+    "n": 24,
+    "win": 92,
+    "exp": 78,
+    "edge": 14,
+    "z": 1.7,
+    "stop": 14.0
+   },
+   "2019-26": {
+    "n": 51,
+    "win": 67,
+    "exp": 71,
+    "edge": -5,
+    "z": -0.8,
+    "stop": 12.8
+   },
+   "passes": false
+  },
+  "P10 bull+aboveEMA stop=base": {
+   "2011-18": {
+    "n": 44,
+    "win": 82,
+    "exp": 81,
+    "edge": 1,
+    "z": 0.1,
+    "stop": 26.3
+   },
+   "2019-26": {
+    "n": 57,
+    "win": 67,
+    "exp": 71,
+    "edge": -4,
+    "z": -0.7,
+    "stop": 13.5
+   },
+   "passes": false
+  },
+  "P10 bull+aboveEMA stop=base | filtered": {
+   "2011-18": {
+    "n": 22,
+    "win": 86,
+    "exp": 75,
+    "edge": 12,
+    "z": 1.3,
+    "stop": 14.9
+   },
+   "2019-26": {
+    "n": 46,
+    "win": 65,
+    "exp": 68,
+    "edge": -2,
+    "z": -0.4,
+    "stop": 11.9
+   },
+   "passes": false
+  },
+  "P10 bull+aboveEMA stop=pullback": {
+   "2011-18": {
+    "n": 44,
+    "win": 86,
+    "exp": 84,
+    "edge": 2,
+    "z": 0.4,
+    "stop": 37.3
+   },
+   "2019-26": {
+    "n": 57,
+    "win": 70,
+    "exp": 75,
+    "edge": -4,
+    "z": -0.8,
+    "stop": 17.8
+   },
+   "passes": false
+  },
+  "P10 bull+aboveEMA stop=pullback | filtered": {
+   "2011-18": {
+    "n": 16,
+    "win": 88,
+    "exp": 76,
+    "edge": 12,
+    "z": 1.1,
+    "stop": 17.2
+   },
+   "2019-26": {
+    "n": 37,
+    "win": 62,
+    "exp": 70,
+    "edge": -8,
+    "z": -1.1,
+    "stop": 15.0
+   },
+   "passes": false
+  },
+  "P10 any bull stop=base": {
+   "2011-18": {
+    "n": 46,
+    "win": 83,
+    "exp": 82,
+    "edge": 1,
+    "z": 0.1,
+    "stop": 24.0
+   },
+   "2019-26": {
+    "n": 61,
+    "win": 67,
+    "exp": 72,
+    "edge": -5,
+    "z": -0.8,
+    "stop": 13.4
+   },
+   "passes": false
+  },
+  "P10 any bull stop=base | filtered": {
+   "2011-18": {
+    "n": 24,
+    "win": 88,
+    "exp": 77,
+    "edge": 11,
+    "z": 1.3,
+    "stop": 14.2
+   },
+   "2019-26": {
+    "n": 51,
+    "win": 67,
+    "exp": 70,
+    "edge": -3,
+    "z": -0.5,
+    "stop": 11.8
+   },
+   "passes": false
+  },
+  "P10 any bull stop=pullback": {
+   "2011-18": {
+    "n": 46,
+    "win": 87,
+    "exp": 85,
+    "edge": 2,
+    "z": 0.4,
+    "stop": 32.7
+   },
+   "2019-26": {
+    "n": 61,
+    "win": 70,
+    "exp": 76,
+    "edge": -5,
+    "z": -1.0,
+    "stop": 17.2
+   },
+   "passes": false
+  },
+  "P10 any bull stop=pullback | filtered": {
+   "2011-18": {
+    "n": 18,
+    "win": 89,
+    "exp": 79,
+    "edge": 10,
+    "z": 1.0,
+    "stop": 16.8
+   },
+   "2019-26": {
+    "n": 42,
+    "win": 64,
+    "exp": 72,
+    "edge": -8,
+    "z": -1.2,
+    "stop": 13.8
+   },
+   "passes": false
+  },
+  "P15 bull+aboveEMA stop=base": {
+   "2011-18": {
+    "n": 40,
+    "win": 85,
+    "exp": 82,
+    "edge": 3,
+    "z": 0.5,
+    "stop": 27.2
+   },
+   "2019-26": {
+    "n": 42,
+    "win": 71,
+    "exp": 73,
+    "edge": -2,
+    "z": -0.3,
+    "stop": 18.0
+   },
+   "passes": false
+  },
+  "P15 bull+aboveEMA stop=base | filtered": {
+   "2011-18": {
+    "n": 18,
+    "win": 94,
+    "exp": 76,
+    "edge": 19,
+    "z": 1.9,
+    "stop": 17.3
+   },
+   "2019-26": {
+    "n": 30,
+    "win": 70,
+    "exp": 69,
+    "edge": 1,
+    "z": 0.1,
+    "stop": 13.8
+   },
+   "passes": false
+  },
+  "P15 bull+aboveEMA stop=pullback": {
+   "2011-18": {
+    "n": 40,
+    "win": 90,
+    "exp": 86,
+    "edge": 4,
+    "z": 0.8,
+    "stop": 42.7
+   },
+   "2019-26": {
+    "n": 42,
+    "win": 76,
+    "exp": 77,
+    "edge": -1,
+    "z": -0.2,
+    "stop": 24.2
+   },
+   "passes": false
+  },
+  "P15 bull+aboveEMA stop=pullback | filtered": {
+   "2011-18": {
+    "n": 11,
+    "win": 100,
+    "exp": 77,
+    "edge": 23,
+    "z": 1.8,
+    "stop": 19.7
+   },
+   "2019-26": {
+    "n": 21,
+    "win": 67,
+    "exp": 71,
+    "edge": -5,
+    "z": -0.5,
+    "stop": 15.2
+   },
+   "passes": false
+  },
+  "P15 any bull stop=base": {
+   "2011-18": {
+    "n": 42,
+    "win": 86,
+    "exp": 83,
+    "edge": 3,
+    "z": 0.5,
+    "stop": 27.1
+   },
+   "2019-26": {
+    "n": 44,
+    "win": 73,
+    "exp": 74,
+    "edge": -1,
+    "z": -0.2,
+    "stop": 16.4
+   },
+   "passes": false
+  },
+  "P15 any bull stop=base | filtered": {
+   "2011-18": {
+    "n": 20,
+    "win": 95,
+    "exp": 77,
+    "edge": 18,
+    "z": 1.9,
+    "stop": 16.1
+   },
+   "2019-26": {
+    "n": 33,
+    "win": 73,
+    "exp": 71,
+    "edge": 2,
+    "z": 0.2,
+    "stop": 13.4
+   },
+   "passes": false
+  },
+  "P15 any bull stop=pullback": {
+   "2011-18": {
+    "n": 42,
+    "win": 90,
+    "exp": 86,
+    "edge": 5,
+    "z": 0.9,
+    "stop": 40.8
+   },
+   "2019-26": {
+    "n": 44,
+    "win": 77,
+    "exp": 78,
+    "edge": -1,
+    "z": -0.1,
+    "stop": 22.3
+   },
+   "passes": false
+  },
+  "P15 any bull stop=pullback | filtered": {
+   "2011-18": {
+    "n": 13,
+    "win": 100,
+    "exp": 80,
+    "edge": 20,
+    "z": 1.8,
+    "stop": 19.7
+   },
+   "2019-26": {
+    "n": 24,
+    "win": 71,
+    "exp": 73,
+    "edge": -3,
+    "z": -0.3,
+    "stop": 15.1
+   },
+   "passes": false
+  }
+ }
+}
