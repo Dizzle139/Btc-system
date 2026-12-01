@@ -3,25 +3,25 @@
 ## Today's bias
 
 ```
-[BIAS 2026-11-29] BULLISH  (close 59,942)
+[BIAS 2026-11-30] BULLISH  (close 59,539)
 Up 10% before down 10% in this setting: 96% (2011-18) / 81% (2019-26).
 
 WHY
 - Halving clock: 31 months after the halving = bull phase. In 30+ months after the halving, price rose 10% before falling 10% 74% / 64% of the time (2011-18 / 2019-26; base rate 61% / 57%).
-- Close 59,942 is 13.8% below the weekly EMA200 (69,512). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.
+- Close 59,539 is 14.3% below the weekly EMA200 (69,512). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.
 - Together (bull phase, below the weekly EMA200): up 10% first 96% / 81% of the time.
-- 51.9% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split).
+- 52.3% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split).
 - Caution: past days in this setting were mostly 66-81% below the ATH; today is 52% (OUTSIDE that range, so history is a weaker guide here).
 - Weekly structure bear, daily structure bear, weekly EMA50 above EMA200. Context only: in testing, structure did not predict the next 10% move's direction (since 2019 a bearish weekly structure was followed by an up-move more often).
 
 Nearest levels above (resistance):
-- 60,883: daily bearish FVG 60,883-61,365, 1.6% away
-- 62,125: daily swing high 62,125 (2026-11-27), 3.6% away
-- 64,197: daily swing high 64,197 (2026-06-07), 7.1% away
+- 60,883: daily bearish FVG 60,883-61,365, 2.3% away
+- 62,125: daily swing high 62,125 (2026-11-27), 4.3% away
+- 64,197: daily swing high 64,197 (2026-06-07), 7.8% away
 Nearest levels below (support):
-- 59,930: daily swing low 59,930 (2026-02-06), 0.0% away
-- 59,313: weekly bullish FVG 53,015-59,313, 1.0% away
-- 59,100: daily swing low 59,100 (2026-06-05), 1.4% away
+- 59,313: weekly bullish FVG 53,015-59,313, 0.4% away
+- 59,100: daily swing low 59,100 (2026-06-05), 0.7% away
+- 58,035: daily swing low 58,035 (2026-06-25), 2.5% away
 
 A bias is a probability from history, not a forecast. Research, not financial advice.
 ```
