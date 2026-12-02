@@ -2,7 +2,7 @@
 
 Every alert, what was behind it, and what happened next. Turn = close moved 10% (or 20%) off the most extreme close since the alert, within 30 days. Research, not financial advice.
 
-Last daily close logged: 2026-11-30, 59,539. Setup items today: bottom side 2 of 4 (new 10-day low: False), top side 0 of 4 (new 10-day high: False).
+Last daily close logged: 2026-12-01, 59,625. Setup items today: bottom side 2 of 4 (new 10-day low: False), top side 0 of 4 (new 10-day high: False).
 
 | Date | Side | Alert | Close | Items | Warnings | Phase | +7d | +14d | +30d | 10% turn | 20% turn | Source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
