@@ -3,25 +3,25 @@
 ## Today's bias
 
 ```
-[BIAS 2026-12-01] BULLISH  (close 59,625)
+[BIAS 2026-12-02] BULLISH  (close 58,863)
 Up 10% before down 10% in this setting: 96% (2011-18) / 81% (2019-26).
 
 WHY
 - Halving clock: 31 months after the halving = bull phase. In 30+ months after the halving, price rose 10% before falling 10% 74% / 64% of the time (2011-18 / 2019-26; base rate 61% / 57%).
-- Close 59,625 is 14.2% below the weekly EMA200 (69,512). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.
+- Close 58,863 is 15.3% below the weekly EMA200 (69,512). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.
 - Together (bull phase, below the weekly EMA200): up 10% first 96% / 81% of the time.
-- 52.2% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split).
-- Caution: past days in this setting were mostly 66-81% below the ATH; today is 52% (OUTSIDE that range, so history is a weaker guide here).
+- 52.8% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split).
+- Caution: past days in this setting were mostly 66-81% below the ATH; today is 53% (OUTSIDE that range, so history is a weaker guide here).
 - Weekly structure bear, daily structure bear, weekly EMA50 above EMA200. Context only: in testing, structure did not predict the next 10% move's direction (since 2019 a bearish weekly structure was followed by an up-move more often).
 
 Nearest levels above (resistance):
-- 60,883: daily bearish FVG 60,883-61,365, 2.1% away
-- 62,125: daily swing high 62,125 (2026-11-27), 4.2% away
-- 64,197: daily swing high 64,197 (2026-06-07), 7.7% away
+- 60,883: daily bearish FVG 60,883-61,365, 3.4% away
+- 62,125: daily swing high 62,125 (2026-11-27), 5.5% away
+- 64,197: daily swing high 64,197 (2026-06-07), 9.1% away
 Nearest levels below (support):
-- 59,313: weekly bullish FVG 53,015-59,313, 0.5% away
-- 59,100: daily swing low 59,100 (2026-06-05), 0.9% away
-- 58,035: daily swing low 58,035 (2026-06-25), 2.7% away
+- 58,035: daily swing low 58,035 (2026-06-25), 1.4% away
+- 57,794: daily swing low 57,794 (2026-11-30), 1.8% away
+- 57,735: daily swing low 57,735 (2026-07-01), 1.9% away
 
 A bias is a probability from history, not a forecast. Research, not financial advice.
 ```
@@ -34,7 +34,7 @@ Every approved setup signal since Sep 1, 2026, newest first, with its context an
 | live | S6 FVG/OB retest short | short | - | watch ended | (watching) | - | 61365.00 | pending |  |
 | backfill | WR Weekly zone repeat retest | long | - | watching | (watching) | - | 53015.00 | pending |  |
 | backfill | S6 FVG/OB retest short | short | - | watch ended | (watching) | - | 61365.00 | pending |  |
-| backfill | BD Breakdown short | short | - | NO TRADE (against the bias: BULLISH) | 2026-11-19 | 61914.05 | 75500.00 | WON - +10% taken, runner open | 11.0 |
+| backfill | BD Breakdown short | short | - | NO TRADE (BD only in the bear phase) | 2026-11-19 | 61914.05 | 75500.00 | WON - +10% taken, runner open | 11.0 |
 | backfill | BD Breakdown short | short | - | NO TRADE (against the trend) | 2026-10-25 | 80048.21 | 84842.65 | WON - +10% and 3R taken | 20.9 |
 | backfill | S6 FVG/OB retest short | short | no trade | NO TRADE (grade: neither bear phase nor 1.5x volume) | 2026-10-25 | 80048.21 | 85120.53 | WON - +10% and 3R taken | 20.9 |
 | backfill | S6 FVG/OB retest short | short | A | VALID SETUP - with the bias (strongest group: 94% / 87% tested) | 2026-10-08 | 81676.02 | 88722.00 | WON - +10% and 3R taken | 24.2 |
@@ -111,8 +111,8 @@ Where price is likely to meet support next (nearest levels in the trade's direct
 - 61,246: daily swing low 61,246 (2026-07-06), 1.1% away (0.1x the stop distance)
 - 60,679: daily swing low 60,679 (2026-06-10), 2.0% away (0.1x the stop distance)
 
-Verdict: NO TRADE (against the bias: BULLISH)
-Setup status: approved 2026-11-29, passes both halves only through the trend + bias filter; tested through the filter: 75% (20) and 71% (24) vs matched random 60%/58%; with the bias 92% (12) and 100% (10).
+Verdict: NO TRADE (BD only in the bear phase)
+Setup status: approved 2026-11-29, passes both halves only through the trend + bias filter; tested through the filter: 80% (15) and 100% (12) vs matched random 54%/77% in the bear phase; bull-phase BD won 5 of 12 (LESS PROVEN: the bear-phase rule rests on 2019-26 only).
 Trend record: all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; skipped by the rule 72% / 41%.
 Research, not financial advice.
 Outcome so far: WON - +10% taken, runner open, best 11.0%
@@ -139,7 +139,7 @@ Where price is likely to meet support next (nearest levels in the trade's direct
 - 78,185: daily bullish OB+FVG 75,577-78,185, 2.3% away (0.4x the stop distance)
 
 Verdict: NO TRADE (against the trend)
-Setup status: approved 2026-11-29, passes both halves only through the trend + bias filter; tested through the filter: 75% (20) and 71% (24) vs matched random 60%/58%; with the bias 92% (12) and 100% (10).
+Setup status: approved 2026-11-29, passes both halves only through the trend + bias filter; tested through the filter: 80% (15) and 100% (12) vs matched random 54%/77% in the bear phase; bull-phase BD won 5 of 12 (LESS PROVEN: the bear-phase rule rests on 2019-26 only).
 Trend record: all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; skipped by the rule 72% / 41%.
 Research, not financial advice.
 Outcome so far: WON - +10% and 3R taken, best 20.9%
