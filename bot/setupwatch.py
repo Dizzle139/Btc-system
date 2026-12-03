@@ -168,6 +168,20 @@ def process(d, days, source, send=None, since="2026-09-01"):
         BL.to_csv(bp, index=False)
         if B["date"] in days and (prev_bias != B["label"] or pd.Timestamp(B["date"]).weekday() == 6):
             msgs.insert(0, ("BIAS CHANGED\n" if prev_bias and prev_bias != B["label"] else "") + setuplib.bias_text(B))
+    # context alerts (not trades)
+    cp = JDIR / "context.csv"
+    CX = pd.read_csv(cp, dtype=str).fillna("") if cp.exists() else pd.DataFrame(columns=["day", "kind", "close", "note"])
+    for t in setuplib.trend_resume(M):
+        if t["day"] < since or t["day"] in set(CX.day):
+            continue
+        note = (f"Bull market (bull phase, above the weekly EMA200): pullback of {t['pullback']}% from the 60-day high {t['hi60']:,.0f} "
+                f"is over - daily structure turned up. Base low {t['base_low']:,.0f}.")
+        CX = pd.concat([CX, pd.DataFrame([dict(day=t["day"], kind="trend resumes", close=f"{t['close']:.2f}", note=note)])], ignore_index=True)
+        if t["day"] in days:
+            msgs.append(f"[CONTEXT {t['day']}] Bull-market trend resumes (NOT a trade signal)\n{note}\n"
+                        "Tested: no edge over simply being long in a bull market (random longs win about as often), so it is context, not a setup. "
+                        "Research, not financial advice.")
+    CX.to_csv(cp, index=False)
     write_md(N, details, B)
     if send:
         for m in msgs:

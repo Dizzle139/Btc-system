@@ -467,3 +467,22 @@ def bias_text(B):
         lines += ["Nearest levels below (support):"] + [f"- {t['price']:,.0f}: {t['what']}, {t['dist_pct']}% away" for t in B["support"]]
     lines += ["", "A bias is a probability from history, not a forecast. Research, not financial advice."]
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- context alerts (not trades)
+def trend_resume(M, P=10):
+    """CONTEXT ONLY (user decision 2026-12-02, option B; research/moves/tc_test.py): in a normal bull market (halving bull
+    phase, close above the weekly EMA200), after a pullback of 10%+ from the 60-day high close within the last 20 days,
+    the first daily CHoCH or BOS up. No edge over simply being long in a bull market, so it is never counted as a trade."""
+    C, L = M.C, M.L
+    lo20c = pd.Series(C).rolling(20).min().values
+    out, last = [], -10 ** 9
+    for e in M.ev["any"][1]:
+        if e <= last or e < 200 or not M.bull_phase[e] or C[e] < M.welong[e]:
+            continue
+        if not (lo20c[e] <= (1 - P / 100) * M.hi60[e]):
+            continue
+        last = e + EPISODE
+        out.append(dict(day=M.dates[e], i=int(e), close=float(C[e]), pullback=round((1 - lo20c[e] / M.hi60[e]) * 100, 1),
+                        base_low=float(L[e - 10:e].min()), hi60=float(M.hi60[e])))
+    return out
