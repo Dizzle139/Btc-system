@@ -25,11 +25,11 @@ COLS = ["key", "setup", "name", "side", "grade", "verdict", "trend", "setup_day"
 RECORD = {  # tested record, research/moves strict_test.py / confirm_test.py / trend_test.py (+10% before the stop)
     "S1": "tested: 5/5 since 2019 (random in the same phase 52%); no signals before 2019, so forward proof needed",
     "S2": "tested: 2/2 (2011-18) and 4/5 (2019-26); too few to judge",
-    "S4": "tested: 12/12 (2011-18, random 72%) but 3/6 since 2019 (random 57%); mixed",
+    "S4": "tested: 12/12 (2011-18, random 72%) but 3/6 since 2019 (random 57%); mixed. v4 filter = bias only: 8 of 9 won (LESS PROVEN: few trades)",
     "S5": "tested: 2/2 and 2/5; too few to judge",
     "S6": "tested: 65% (2011-18) and 53% (2019-26) vs matched random 45%/45%; grade A 9/9 and 10/11",
     "WR": "candidate: 89% (9) and 81% (16) vs matched random 75%/71%; not independent proof",
-    "BD": "tested through the filter: 75% (20) and 71% (24) vs matched random 60%/58%; with the bias 92% (12) and 100% (10)",
+    "BD": "tested through the filter: 80% (15) and 100% (12) vs matched random 54%/77% in the bear phase; bull-phase BD won 5 of 12 (LESS PROVEN: the bear-phase rule rests on 2019-26 only)",
 }
 TREND_RECORD = ("all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; "
                 "skipped by the rule 72% / 41%")
@@ -41,8 +41,10 @@ def verdict(s):
     c = s["ctx"]
     if s["setup"] == "S6" and s["grade"] == "no trade":
         return "NO TRADE (grade: neither bear phase nor 1.5x volume)"
-    if c["trend_score"] == 0:
+    if c["trend_score"] == 0 and s["setup"] != "S4":     # v4: S4 (cycle bottoms) is judged by the bias only
         return "NO TRADE (against the trend)"
+    if s["setup"] == "BD" and c["phase"] != "bear":     # v4: breakdown shorts only in the bear phase
+        return "NO TRADE (BD only in the bear phase)"
     if c["stop_pct"] is not None and c["stop_pct"] > setuplib.STOP_CAP:
         return f"NO TRADE (stop {c['stop_pct']}% away, cap {setuplib.STOP_CAP:.0f}%)"
     if c["bias_against"]:
@@ -104,6 +106,56 @@ def row(s, out, source, logged):
                 daily_structure=c["daily_structure"], targets=" ; ".join(f"{fmt(t['price'])} {t['what']} ({t['dist_pct']}%)" for t in c["targets"]),
                 status=out.get("status", ""), best_pct=out.get("best", ""), hit10=out.get("hit10") or "", hit20=out.get("hit20") or "",
                 closed_day=out.get("day") or "", source=source, logged=logged)
+
+
+VERSIONS = [  # version log (research/moves/system_score.py; whole history 2011-2026)
+    ("v1", "2026-11-29", "S1, S2, S4, S5, S6, WR + trend/bias filter", 26, 88, 11, 5.0, 2.0),
+    ("v2", "2026-11-29", "+ BD breakdown short", 31, 83, 14, 7.9, 3.5),
+    ("v3", "2026-11-29", "+ 25% stop cap, split exit (half at +10%, rest at 3R, stop to entry)", 27, 83, 12, 7.1, 3.2),
+    ("v3+", "2026-12-02", "+ bull-market trend-resume context alert (not a trade)", 27, 83, 12, 7.1, 3.2),
+    ("v4", "2026-12-03", "S4 filter = bias only; BD only in the bear phase", 28, 88, 12, 6.7, 3.2),
+]
+GO_LIVE = "2026-12-03"   # v4 live: forward record starts here
+
+
+def scoreboard(M, S, J):
+    """Reference metric: spotted / passed / won / failed, whole history (as tested: next-day open, +10% before the stop)
+    and live since GO_LIVE (journal rows, split-exit outcome). Written to journal/SCOREBOARD.md and scoreboard.csv."""
+    import contextlib, io, sys
+    sys.path.insert(0, str(ROOT / "research" / "moves"))
+    import system_score
+    with contextlib.redirect_stdout(io.StringIO()):
+        sc = system_score.score(M, S)
+    sig = [s for s in S if s["entry_i"] is not None and s.get("_hit") is not None]
+    def counts(x):
+        k = [s for s in x if s["_keep"]]; sk = [s for s in x if not s["_keep"]]; hg = [s for s in k if s["ctx"]["bias_with"]]
+        return dict(spotted=len(x), passed=len(k), won=sum(s["_hit"] for s in k), failed=len(k) - sum(s["_hit"] for s in k),
+                    filtered=len(sk), filtered_would_win=sum(s["_hit"] for s in sk), high_grade=len(hg), high_grade_won=sum(s["_hit"] for s in hg))
+    allc = counts(sig)
+    per = {k: counts([s for s in sig if s["setup"] == k]) for k in setuplib.SETUPS}
+    live = J[(J.entry_day >= GO_LIVE) & (J.entry_day != "")]
+    lp = live[live.verdict.str.startswith("VALID")]
+    res = lp.status.str.startswith("WON").sum(), lp.status.str.startswith("FAILED").sum() + lp.status.str.startswith("time out").sum() - lp.status.str.contains("10% taken").sum()
+    lines = ["# Scoreboard", "", f"_Updated {M.dates[-1]}. Reference metric for our progress. A trade WINS if it reaches +10% before a daily close beyond the stop._", "",
+             f"## Live (since v4 went live, {GO_LIVE})", "", "| Spotted | Passed (traded) | Won | Failed | Open | Filtered out |", "|---|---|---|---|---|---|",
+             f"| {len(live)} | {len(lp)} | {int(res[0])} | {int(res[1])} | {len(lp) - int(res[0]) - int(res[1])} | {len(live) - len(lp)} |", "",
+             "## Whole history 2011-2026 (current rules, as tested)", "",
+             f"**System Score {sc['all']['score']}** (accuracy {sc['all']['accuracy']}%, capture {sc['all']['capture']}% = {sc['all']['caught']} of {sc['all']['moves']} moves of 10%+, filter {sc['all']['filter']}%). "
+             f"Trades {sc['all']['trades_per_year']} a year; high grade {sc['all']['high_grade_per_year']} a year at {sc['all']['high_grade_acc']}%.", "",
+             "| | Spotted | Passed | Won | Failed | Win rate | Filtered out | ...would have won | High grade | ...won |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for name, c in [("ALL", allc)] + list(per.items()):
+        wr = f"{round(100 * c['won'] / c['passed'])}%" if c["passed"] else "-"
+        lines.append(f"| {name} | {c['spotted']} | {c['passed']} | {c['won']} | {c['failed']} | {wr} | {c['filtered']} | {c['filtered_would_win']} | {c['high_grade']} | {c['high_grade_won']} |")
+    lines += ["", "## Version log", "", "| Version | Date | Change | Score | Accuracy | Capture | Trades/yr | High grade/yr |", "|---|---|---|---|---|---|---|---|"]
+    lines += [f"| {v} | {dt} | {ch} | {s_} | {a}% | {cp}% | {t} | {h} |" for v, dt, ch, s_, a, cp, t, h in VERSIONS]
+    (JDIR / "SCOREBOARD.md").write_text("\n".join(lines))
+    row = dict(date=M.dates[-1], score=sc["all"]["score"], accuracy=sc["all"]["accuracy"], capture=sc["all"]["capture"], filter=sc["all"]["filter"],
+               **{f"all_{k}": v for k, v in allc.items()}, live_spotted=len(live), live_passed=len(lp), live_won=int(res[0]), live_failed=int(res[1]))
+    p = JDIR / "scoreboard.csv"
+    old = pd.read_csv(p) if p.exists() else pd.DataFrame()
+    old = old[old.date != row["date"]] if len(old) else old
+    pd.concat([old, pd.DataFrame([row])], ignore_index=True).to_csv(p, index=False)
+    return sc, allc
 
 
 def write_md(J, details, B=None):
@@ -183,6 +235,10 @@ def process(d, days, source, send=None, since="2026-09-01"):
                         "Research, not financial advice.")
     CX.to_csv(cp, index=False)
     write_md(N, details, B)
+    try:
+        scoreboard(M, S, N)
+    except Exception as ex:          # the scoreboard must never stop the alerts
+        print("scoreboard failed:", ex)
     if send:
         for m in msgs:
             send(m)
