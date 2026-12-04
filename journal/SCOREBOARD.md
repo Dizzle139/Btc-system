@@ -1,12 +1,12 @@
 # Scoreboard
 
-_Updated 2026-12-02. Reference metric for our progress. A trade WINS if it reaches +10% before a daily close beyond the stop._
+_Updated 2026-12-03. Reference metric for our progress. A trade WINS if it reaches +10% before a daily close beyond the stop._
 
 ## Live (since v4 went live, 2026-12-03)
 
 | Spotted | Passed (traded) | Won | Failed | Open | Filtered out |
 |---|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 0 | 1 |
 
 ## Whole history 2011-2026 (current rules, as tested)
 
