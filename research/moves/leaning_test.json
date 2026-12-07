@@ -1,0 +1,152 @@
+{
+ "v6 now": {
+  "score": {
+   "2011-18": {
+    "score": 23,
+    "accuracy": 86,
+    "capture": 10,
+    "filter": 60,
+    "kept": 36,
+    "raw": 73,
+    "moves": 150,
+    "caught": 15,
+    "trades_per_year": 4.9,
+    "high_grade": 7,
+    "high_grade_per_year": 0.9,
+    "high_grade_acc": 86
+   },
+   "2019-26": {
+    "score": 32,
+    "accuracy": 88,
+    "capture": 15,
+    "filter": 69,
+    "kept": 42,
+    "raw": 104,
+    "moves": 129,
+    "caught": 19,
+    "trades_per_year": 5.3,
+    "high_grade": 12,
+    "high_grade_per_year": 1.5,
+    "high_grade_acc": 100
+   },
+   "all": {
+    "score": 28,
+    "accuracy": 87,
+    "capture": 12,
+    "filter": 66,
+    "kept": 78,
+    "raw": 177,
+    "moves": 279,
+    "caught": 34,
+    "trades_per_year": 5.1,
+    "high_grade": 19,
+    "high_grade_per_year": 1.2,
+    "high_grade_acc": 95
+   }
+  },
+  "traded": 78,
+  "won": 68,
+  "blocked": 0,
+  "blocked_won": 0
+ },
+ "1 block all leaning-up shorts": {
+  "score": {
+   "2011-18": {
+    "score": 22,
+    "accuracy": 88,
+    "capture": 9,
+    "filter": 59,
+    "kept": 33,
+    "raw": 73,
+    "moves": 150,
+    "caught": 14,
+    "trades_per_year": 4.5,
+    "high_grade": 7,
+    "high_grade_per_year": 0.9,
+    "high_grade_acc": 86
+   },
+   "2019-26": {
+    "score": 31,
+    "accuracy": 92,
+    "capture": 14,
+    "filter": 69,
+    "kept": 38,
+    "raw": 104,
+    "moves": 129,
+    "caught": 18,
+    "trades_per_year": 4.8,
+    "high_grade": 12,
+    "high_grade_per_year": 1.5,
+    "high_grade_acc": 100
+   },
+   "all": {
+    "score": 26,
+    "accuracy": 90,
+    "capture": 11,
+    "filter": 65,
+    "kept": 71,
+    "raw": 177,
+    "moves": 279,
+    "caught": 32,
+    "trades_per_year": 4.6,
+    "high_grade": 19,
+    "high_grade_per_year": 1.2,
+    "high_grade_acc": 95
+   }
+  },
+  "traded": 71,
+  "won": 64,
+  "blocked": 7,
+  "blocked_won": 4
+ },
+ "2 block only with precedent": {
+  "score": {
+   "2011-18": {
+    "score": 23,
+    "accuracy": 86,
+    "capture": 10,
+    "filter": 60,
+    "kept": 36,
+    "raw": 73,
+    "moves": 150,
+    "caught": 15,
+    "trades_per_year": 4.9,
+    "high_grade": 7,
+    "high_grade_per_year": 0.9,
+    "high_grade_acc": 86
+   },
+   "2019-26": {
+    "score": 31,
+    "accuracy": 92,
+    "capture": 14,
+    "filter": 69,
+    "kept": 38,
+    "raw": 104,
+    "moves": 129,
+    "caught": 18,
+    "trades_per_year": 4.8,
+    "high_grade": 12,
+    "high_grade_per_year": 1.5,
+    "high_grade_acc": 100
+   },
+   "all": {
+    "score": 27,
+    "accuracy": 89,
+    "capture": 12,
+    "filter": 66,
+    "kept": 74,
+    "raw": 177,
+    "moves": 279,
+    "caught": 33,
+    "trades_per_year": 4.8,
+    "high_grade": 19,
+    "high_grade_per_year": 1.2,
+    "high_grade_acc": 95
+   }
+  },
+  "traded": 74,
+  "won": 66,
+  "blocked": 4,
+  "blocked_won": 2
+ }
+}

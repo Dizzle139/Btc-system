@@ -1,0 +1,126 @@
+{
+ "regime": {
+  "LEANING short": [
+   12,
+   8
+  ],
+  "LEANING long": [
+   6,
+   5
+  ],
+  "BEARISH short": [
+   30,
+   28
+  ],
+  "BEARISH long": [
+   1,
+   1
+  ],
+  "BULLISH long": [
+   1,
+   1
+  ],
+  "NEUTRAL long": [
+   25,
+   23
+  ],
+  "NEUTRAL short": [
+   3,
+   2
+  ]
+ },
+ "failures": [
+  {
+   "day": "2012-03-19",
+   "setup": "BD",
+   "cell": "LEANING",
+   "best": 5.8
+  },
+  {
+   "day": "2014-06-24",
+   "setup": "S6",
+   "cell": "BEARISH",
+   "best": 3.4
+  },
+  {
+   "day": "2016-01-07",
+   "setup": "WR",
+   "cell": "NEUTRAL",
+   "best": 1.8
+  },
+  {
+   "day": "2018-10-29",
+   "setup": "BD",
+   "cell": "BEARISH",
+   "best": 1.1
+  },
+  {
+   "day": "2018-12-06",
+   "setup": "BD",
+   "cell": "LEANING",
+   "best": 9.2
+  },
+  {
+   "day": "2020-06-11",
+   "setup": "S6",
+   "cell": "NEUTRAL",
+   "best": 4.7
+  },
+  {
+   "day": "2021-06-13",
+   "setup": "WR",
+   "cell": "NEUTRAL",
+   "best": 5.9
+  },
+  {
+   "day": "2022-09-06",
+   "setup": "S6",
+   "cell": "LEANING",
+   "best": 1.4
+  },
+  {
+   "day": "2022-10-23",
+   "setup": "S4",
+   "cell": "LEANING",
+   "best": 9.7
+  },
+  {
+   "day": "2026-02-23",
+   "setup": "S6",
+   "cell": "LEANING",
+   "best": 3.3
+  }
+ ],
+ "friction": {
+  "stop more than 25% away (stop cap)": [
+   17,
+   14
+  ],
+  "S6 grade (no bear phase, no volume)": [
+   23,
+   11
+  ],
+  "against the trend": [
+   44,
+   20
+  ],
+  "BD only in the bear phase": [
+   11,
+   5
+  ],
+  "against the bias": [
+   2,
+   0
+  ],
+  "log-only setup (S2/S5)": [
+   2,
+   1
+  ]
+ },
+ "blind": {
+  "no signal": 168,
+  "late": 58,
+  "caught": 34,
+  "filtered": 19
+ }
+}
