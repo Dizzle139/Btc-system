@@ -48,7 +48,7 @@ canvas{display:block;width:100%;height:380px;touch-action:pan-y}
 <body>
 <header>
   <h1>BTC Setup Gallery</h1>
-  <div class="sub">Every setup the system trades, drawn on real BITSTAMP:BTCUSD daily candles, with recent winners, a failure and one the filter turned down. System v6, data to Dec 6 2026. Research, not financial advice.</div>
+  <div class="sub">Every setup the system trades, drawn on real BITSTAMP:BTCUSD daily candles, with recent winners, a failure and one the filter turned down. Zones are drawn from the candle that formed them; each card shows how close price came to the stop. System v7, data to Dec 6 2026. Research, not financial advice.</div>
 </header>
 <nav id="tabs" aria-label="Setups"></nav>
 <main id="main"></main>
@@ -85,7 +85,7 @@ function render(){
     el.innerHTML=`<div class="top"><span class="tag ${tagClass(c.tag)}">${c.tag}</span><span class="title">${c.entry_day} · ${c.side} at ${fmt(c.entry)}</span><span class="res">${c.result}</span></div>
     <div class="body"><div class="chartwrap"><canvas></canvas><div class="read" hidden></div></div>
     <div class="info"><ul class="story">${c.story.map(s=>`<li>${s}</li>`).join("")}</ul>
-    <dl><dt>Entry</dt><dd>${fmt(c.entry)} (${c.entry_day})</dd><dt>Stop</dt><dd>${fmt(c.stop)} (${c.stop_pct}% away)</dd><dt>Targets</dt><dd>${fmt(c.tp1)} (+10%) · ${fmt(c.tp2)} (3R)</dd>${c.zone?`<dt>Zone</dt><dd>${fmt(c.zone[0])}–${fmt(c.zone[1])}</dd>`:""}<dt>Trend</dt><dd>${c.trend}</dd><dt>Bias</dt><dd>${c.bias}</dd><dt>Cycle</dt><dd>${c.phase}; ${c.below_ath}% below the high</dd><dt>Structure</dt><dd>weekly ${c.wstruct}, daily ${c.dstruct}</dd>${c.grade?`<dt>Grade</dt><dd>${c.grade}</dd>`:""}</dl>
+    <dl><dt>Entry</dt><dd>${fmt(c.entry)} (${c.entry_day})</dd><dt>Stop</dt><dd>${fmt(c.stop)} (${c.stop_pct}% away)</dd><dt>Targets</dt><dd>${fmt(c.tp1)} (+10%) · ${fmt(c.tp2)} (3R)</dd>${c.nearest_stop?`<dt>Closest to stop</dt><dd>${c.nearest_stop[0]<=0?`<b style="color:#ff9b98">a wick touched the stop on ${c.wick_touch}</b> (a real stop order would have closed the trade; the close-based rule kept it)`:`${c.nearest_stop[0]}% away (${c.nearest_stop[1]})`}</dd>`:""}${c.zone?`<dt>Zone</dt><dd>${fmt(c.zone[0])}–${fmt(c.zone[1])}${c.zone_formed?` (formed ${c.zone_formed})`:""}</dd>`:""}<dt>Trend</dt><dd>${c.trend}</dd><dt>Bias</dt><dd>${c.bias}</dd><dt>Cycle</dt><dd>${c.phase}; ${c.below_ath}% below the high</dd><dt>Structure</dt><dd>weekly ${c.wstruct}, daily ${c.dstruct}</dd>${c.grade?`<dt>Grade</dt><dd>${c.grade}</dd>`:""}</dl>
     <div class="verdict"><b>System verdict:</b> ${c.verdict}</div></div></div>
     <div class="legend"><span><i style="background:var(--amber)"></i>entry</span><span><i style="background:var(--dn)"></i>stop</span><span><i style="background:var(--up)"></i>targets (+10%, 3R)</span><span><i style="background:${c.side==="short"?"rgba(239,83,80,.5)":"rgba(38,166,154,.5)"}"></i>zone</span><span><i style="background:var(--blue)"></i>weekly EMA50</span><span><i style="background:var(--violet)"></i>weekly EMA200</span><span>▲▼ CHoCH / BOS (daily structure breaks)</span></div>`;
     main.append(el);draw(el.querySelector("canvas"),c,el.querySelector(".read"));
@@ -103,7 +103,8 @@ function draw(cv,c,read){
   g.strokeStyle="#20252e";g.lineWidth=1;g.font="11px system-ui";g.fillStyle="#8a93a3";
   for(let k=0;k<=5;k++){const v=Math.exp(lo+(hi-lo)*k/5),y=Y(v);g.beginPath();g.moveTo(P.l,y);g.lineTo(W-P.r,y);g.stroke();g.fillText(fmt(v),W-P.r+6,y+4)}
   const step=Math.max(1,Math.round(n/6));for(let i=0;i<n;i+=step){g.fillText(c.candles[i][0].slice(2),X(i)-20,H-7)}
-  if(c.zone){const s=c.side==="short";g.fillStyle=s?"rgba(239,83,80,.16)":"rgba(38,166,154,.16)";const x0=X(Math.max(0,c.i_setup-25))-bw/2;g.fillRect(x0,Y(c.zone[1]),W-P.r-x0,Y(c.zone[0])-Y(c.zone[1]));g.strokeStyle=s?"rgba(239,83,80,.55)":"rgba(38,166,154,.55)";g.strokeRect(x0,Y(c.zone[1]),W-P.r-x0,Y(c.zone[0])-Y(c.zone[1]))}
+  if(c.zone){const s=c.side==="short";g.fillStyle=s?"rgba(239,83,80,.16)":"rgba(38,166,154,.16)";const zi=c.i_zone==null?0:c.i_zone;const x0=X(Math.max(0,zi))-bw/2;
+    g.font="10px system-ui";g.fillStyle=s?"#ef9a9a":"#80cbc4";g.fillText(zi<0?`zone formed ${c.zone_formed} (off chart)`:`zone formed ${c.zone_formed}`,Math.max(P.l+2,x0+2),Y(c.zone[1])-4);g.fillStyle=s?"rgba(239,83,80,.16)":"rgba(38,166,154,.16)";g.fillRect(x0,Y(c.zone[1]),W-P.r-x0,Y(c.zone[0])-Y(c.zone[1]));g.strokeStyle=s?"rgba(239,83,80,.55)":"rgba(38,166,154,.55)";g.strokeRect(x0,Y(c.zone[1]),W-P.r-x0,Y(c.zone[0])-Y(c.zone[1]))}
   const line=(arr,col)=>{g.strokeStyle=col;g.lineWidth=1.3;g.beginPath();arr.forEach((v,i)=>{if(!v)return;const y=Y(v);if(y<P.t||y>P.t+ph)return;i?g.lineTo(X(i),y):g.moveTo(X(i),y)});g.stroke()};
   line(c.e50,"#5b9cf5");line(c.e200,"#b48cf2");
   for(let i=0;i<n;i++){const[d,o,h,l,cl]=c.candles[i];const up=cl>=o;g.strokeStyle=g.fillStyle=up?"#26a69a":"#ef5350";g.beginPath();g.moveTo(X(i),Y(h));g.lineTo(X(i),Y(l));g.stroke();const y1=Y(Math.max(o,cl)),y2=Y(Math.min(o,cl));g.fillRect(X(i)-Math.max(1,bw*.35),y1,Math.max(2,bw*.7),Math.max(1,y2-y1))}

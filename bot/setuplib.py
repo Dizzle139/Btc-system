@@ -29,6 +29,8 @@ ZONE_X = 2.0          # displacement filter for FVG/OB zones
 VOL_X = 1.5           # S6 grade: confirmation-day volume vs its 20-day average
 PHASE = (548, 913)    # bear window on the halving clock, days after the halving
 EMA_LONG = 200        # weekly EMA used for the bias
+CLOCK_START = None    # before the first halving (2012-11-28) the clock has no phase; set "2009-01-03" to start it at launch
+STOP_ON = "close"     # "close": a daily close beyond the stop ends the trade; "wick": any touch does (a real stop order)
 NAMES = {"S1": "Bull pullback", "S2": "Bear rally into resistance", "S4": "Sweep & reclaim", "S5": "Cycle top",
          "S6": "FVG/OB retest short", "WR": "Weekly zone repeat retest", "BD": "Breakdown short"}
 STATUS = {"S1": "approved, forward-test only", "S2": "approved, too few signals so far", "S4": "approved, mixed results",
@@ -62,7 +64,10 @@ class Market:
         self.ev = {k: {s: np.array(sorted(e["idx"] for e in self.ev_d if (k == "any" or e["kind"] == k) and e["dir"] == ("up" if s > 0 else "down")), dtype=int)
                        for s in (1, -1)} for k in ("CHoCH", "BOS", "any")}
         C = self.C
-        self.hc = self.X.days_since_halving.values
+        self.hc = self.X.days_since_halving.values.astype(float)
+        if CLOCK_START:
+            launch = (d.time.dt.tz_convert(None) - pd.Timestamp(CLOCK_START)).dt.days.values.astype(float)
+            self.hc = np.where(np.isnan(self.hc), launch, self.hc)
         self.below_ath = self.X.below_ath_pct.values
         self.bull_phase = (self.hc < PHASE[0]) | (self.hc >= PHASE[1])
         self.bear_phase = (self.hc >= PHASE[0]) & (self.hc < PHASE[1])
@@ -291,6 +296,8 @@ SETUPS = {"S1": s1, "S2": s2, "S4": s4, "S5": s5, "S6": s6, "WR": wr, "BD": bd}
 
 # ---------------------------------------------------------------- context
 def _phase_text(hc):
+    if hc != hc:
+        return "none", "before the first halving (Nov 2012): the halving clock has no phase"
     months = hc / 30.44
     name = "bull" if (hc < PHASE[0] or hc >= PHASE[1]) else "bear"
     return name, f"{months:.0f} months after the halving ({name} phase on the halving clock)"
@@ -445,7 +452,7 @@ def no_precedent(M, i):
 
 
 def bias_dir(M, i):
-    if no_precedent(M, i):
+    if M.hc[i] != M.hc[i] or no_precedent(M, i):      # no phase (before the first halving) or no precedent -> neutral
         return 0
     bull, below = bool(M.bull_phase[i]), bool(M.C[i] < M.welong[i])
     return 1 if (bull and below) else -1 if (not bull and not below) else 0

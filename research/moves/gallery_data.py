@@ -5,11 +5,21 @@ import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent)); sys.path.insert(0, str(HERE.parent.parent / "bot"))
 from btcdata import load
 import setuplib, setupwatch, system_score
+from zones import find_fvgs, find_obs, dedupe
 d = load(utc=True); d = d[d.time < pd.Timestamp("2026-11-30", tz="UTC")]
 tv = pd.read_csv(HERE.parent.parent / "data/tradingview/btc_1d.csv"); tv["time"] = pd.to_datetime(tv.time, utc=True)
 ex = tv[(tv.time >= pd.Timestamp("2026-11-30", tz="UTC")) & (tv.time < pd.Timestamp("2026-12-07", tz="UTC"))].copy(); ex["ts"] = (ex.time.astype("int64") // 10**12).astype(int)
 d = pd.concat([d, ex[d.columns]], ignore_index=True)
 M, S = setuplib.all_signals(d)
+ZD = dedupe(find_fvgs(d, 2.0) + find_obs(d, 2.0)); WW = M.W.reset_index(drop=True); ZW = dedupe(find_fvgs(WW, 2.0) + find_obs(WW, 2.0))
+def zone_form(s, z):
+    """day index the zone formed (daily zones) or the first day of the week it formed (weekly zones)"""
+    if not z: return None
+    for zs, tf in ((ZD, "D"), (ZW, "W")):
+        for q in zs:
+            if abs(q["bottom"] - z[0]) <= 1 and abs(q["top"] - z[1]) <= 1:
+                return q["form_idx"] if tf == "D" else M.pos.get(str(WW.time[q["form_idx"]].date()))
+    return None
 with contextlib.redirect_stdout(io.StringIO()): system_score.score(M, S)
 num = lambda x: float(x.replace(",", ""))
 def zone_of(s):
@@ -26,6 +36,15 @@ def outcome(s):
     return dict(tp1=tp1, tp2=tp2, t1=t1, t2=t2, st=st)
 def card(s, tag):
     e, i0 = s["entry_i"], s["setup_i"]; o = outcome(s); c = s["ctx"]
+    zf = zone_form(s, zone_of(s))
+    # closest approach to the stop before the trade ended (wick), and whether a wick touched it
+    endj = o["t1"] or o["st"] or min(M.n - 1, e + 120); near = None; touched = None
+    for j in range(e + 1, endj + 1):
+        g = (s["stop"] / M.L[j] - 1) * 100 if s["side"] > 0 else (1 - M.H[j] / s["stop"]) * 100
+        g = -g if s["side"] > 0 else g
+        dist = (M.L[j] / s["stop"] - 1) * 100 if s["side"] > 0 else (s["stop"] / M.H[j] - 1) * 100
+        if near is None or dist < near[0]: near = (dist, M.dates[j])
+        if dist <= 0 and touched is None: touched = M.dates[j]
     a = max(0, min(i0, e) - 45); end_ = [x for x in (o["t2"], o["st"], o["t1"]) if x]; b = min(M.n - 1, max(end_ + [e]) + 15)
     b = min(b, e + 75)
     cand = [[M.dates[j], round(M.O[j], 2), round(M.H[j], 2), round(M.L[j], 2), round(M.C[j], 2)] for j in range(a, b + 1)]
@@ -58,7 +77,9 @@ def card(s, tag):
                 i_setup=i0 - a, i_entry=e - a, i_t1=(o["t1"] - a) if o["t1"] else None, i_t2=(o["t2"] - a) if o["t2"] else None, i_st=(o["st"] - a) if o["st"] else None,
                 result=res, won=bool(o["t1"]), verdict=setupwatch.verdict(s), grade=s["grade"], tier=setupwatch.TIER[s["setup"]],
                 trend=c["trend"], bias=c["bias"], phase=c["phase_text"], below_ath=c["below_ath"], wstruct=c["weekly_structure"], dstruct=c["daily_structure"],
-                stop_pct=c["stop_pct"], story=story, candles=cand, events=ev,
+                stop_pct=c["stop_pct"], story=story,
+                i_zone=(zf - a) if zf is not None else None, zone_formed=M.dates[zf] if zf is not None else None,
+                nearest_stop=None if near is None else [round(near[0], 2), near[1]], wick_touch=touched, candles=cand, events=ev,
                 e50=[round(M.we50[j], 2) for j in range(a, b + 1)], e200=[round(M.we200[j], 2) for j in range(a, b + 1)])
 sig = [s for s in S if s["entry_i"] is not None and not s.get("dup_of")]
 OUT = {}

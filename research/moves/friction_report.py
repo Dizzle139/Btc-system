@@ -22,7 +22,7 @@ def build(d=None):
         sc = system_score.score(M, S)
     sig = [s for s in S if s["entry_i"] is not None and s.get("_hit") is not None and not s.get("dup_of")]
     for s in sig:
-        e = s["entry_i"]; px = M.O[e + 1] if e + 1 < M.n else M.C[e]
+        e = s["entry_i"]; px = M.C[e]
         fav = []
         for j in range(e + 1, min(M.n, e + 121)):          # best move BEFORE the stop was hit
             fav.append((M.H[j] / px - 1) if s["side"] > 0 else (1 - M.L[j] / px))

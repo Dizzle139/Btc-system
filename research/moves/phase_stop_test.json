@@ -1,0 +1,178 @@
+{
+ "clock no phase | stops close": {
+  "2011-18": {
+   "score": 20,
+   "accuracy": 90,
+   "capture": 8,
+   "filter": 58,
+   "kept": 29,
+   "raw": 73,
+   "moves": 150,
+   "caught": 12,
+   "trades_per_year": 3.9,
+   "high_grade": 6,
+   "high_grade_per_year": 0.8,
+   "high_grade_acc": 83
+  },
+  "2019-26": {
+   "score": 31,
+   "accuracy": 90,
+   "capture": 14,
+   "filter": 68,
+   "kept": 39,
+   "raw": 104,
+   "moves": 129,
+   "caught": 18,
+   "trades_per_year": 4.9,
+   "high_grade": 11,
+   "high_grade_per_year": 1.4,
+   "high_grade_acc": 100
+  },
+  "all": {
+   "score": 25,
+   "accuracy": 90,
+   "capture": 11,
+   "filter": 64,
+   "kept": 68,
+   "raw": 177,
+   "moves": 279,
+   "caught": 30,
+   "trades_per_year": 4.4,
+   "high_grade": 17,
+   "high_grade_per_year": 1.1,
+   "high_grade_acc": 94
+  }
+ },
+ "clock no phase | stops wick": {
+  "2011-18": {
+   "score": 19,
+   "accuracy": 86,
+   "capture": 8,
+   "filter": 58,
+   "kept": 29,
+   "raw": 73,
+   "moves": 150,
+   "caught": 12,
+   "trades_per_year": 3.9,
+   "high_grade": 6,
+   "high_grade_per_year": 0.8,
+   "high_grade_acc": 67
+  },
+  "2019-26": {
+   "score": 30,
+   "accuracy": 79,
+   "capture": 14,
+   "filter": 64,
+   "kept": 39,
+   "raw": 104,
+   "moves": 129,
+   "caught": 18,
+   "trades_per_year": 4.9,
+   "high_grade": 11,
+   "high_grade_per_year": 1.4,
+   "high_grade_acc": 100
+  },
+  "all": {
+   "score": 25,
+   "accuracy": 82,
+   "capture": 11,
+   "filter": 62,
+   "kept": 68,
+   "raw": 177,
+   "moves": 279,
+   "caught": 30,
+   "trades_per_year": 4.4,
+   "high_grade": 17,
+   "high_grade_per_year": 1.1,
+   "high_grade_acc": 88
+  }
+ },
+ "clock launch | stops close": {
+  "2011-18": {
+   "score": 20,
+   "accuracy": 90,
+   "capture": 8,
+   "filter": 58,
+   "kept": 29,
+   "raw": 73,
+   "moves": 150,
+   "caught": 12,
+   "trades_per_year": 3.9,
+   "high_grade": 6,
+   "high_grade_per_year": 0.8,
+   "high_grade_acc": 83
+  },
+  "2019-26": {
+   "score": 31,
+   "accuracy": 88,
+   "capture": 14,
+   "filter": 67,
+   "kept": 40,
+   "raw": 104,
+   "moves": 129,
+   "caught": 18,
+   "trades_per_year": 5.1,
+   "high_grade": 5,
+   "high_grade_per_year": 0.6,
+   "high_grade_acc": 100
+  },
+  "all": {
+   "score": 25,
+   "accuracy": 88,
+   "capture": 11,
+   "filter": 63,
+   "kept": 69,
+   "raw": 177,
+   "moves": 279,
+   "caught": 30,
+   "trades_per_year": 4.5,
+   "high_grade": 11,
+   "high_grade_per_year": 0.7,
+   "high_grade_acc": 91
+  }
+ },
+ "clock launch | stops wick": {
+  "2011-18": {
+   "score": 19,
+   "accuracy": 86,
+   "capture": 8,
+   "filter": 58,
+   "kept": 29,
+   "raw": 73,
+   "moves": 150,
+   "caught": 12,
+   "trades_per_year": 3.9,
+   "high_grade": 6,
+   "high_grade_per_year": 0.8,
+   "high_grade_acc": 67
+  },
+  "2019-26": {
+   "score": 30,
+   "accuracy": 78,
+   "capture": 14,
+   "filter": 63,
+   "kept": 40,
+   "raw": 104,
+   "moves": 129,
+   "caught": 18,
+   "trades_per_year": 5.1,
+   "high_grade": 5,
+   "high_grade_per_year": 0.6,
+   "high_grade_acc": 100
+  },
+  "all": {
+   "score": 25,
+   "accuracy": 81,
+   "capture": 11,
+   "filter": 61,
+   "kept": 69,
+   "raw": 177,
+   "moves": 279,
+   "caught": 30,
+   "trades_per_year": 4.5,
+   "high_grade": 11,
+   "high_grade_per_year": 0.7,
+   "high_grade_acc": 82
+  }
+ }
+}

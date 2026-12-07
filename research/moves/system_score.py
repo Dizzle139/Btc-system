@@ -15,9 +15,11 @@ import setuplib, setupwatch
 def trade_hit(M, s, target=0.10, horizon=120):
     e, side, stop = s["entry_i"], s["side"], s["stop"]
     if e + 1 >= M.n: return None
-    px = M.O[e + 1]
+    px = M.C[e]                     # measured from the signal close, like the alert and the journal
     for j in range(e + 1, min(M.n, e + 1 + horizon)):
-        if (side > 0 and M.C[j] < stop) or (side < 0 and M.C[j] > stop): return False
+        if setuplib.STOP_ON == "wick":         # a real stop order: any touch ends it; same-day touch of both counts as a loss
+            if (side > 0 and M.L[j] <= stop) or (side < 0 and M.H[j] >= stop): return False
+        elif (side > 0 and M.C[j] < stop) or (side < 0 and M.C[j] > stop): return False
         if ((M.H[j] / px - 1) if side > 0 else (1 - M.L[j] / px)) >= target: return True
     return None if e + horizon >= M.n - 1 else False
 def score(M, S, label=""):

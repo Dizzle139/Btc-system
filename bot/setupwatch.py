@@ -67,12 +67,21 @@ def verdict(s):
     return v
 
 
+def zone_bounds(s):
+    import re
+    m = re.search(r"([\d,]+)-([\d,]+)", s.get("zone") or "")
+    return (float(m.group(1).replace(",", "")), float(m.group(2).replace(",", ""))) if m else None
+
+
 def _verdict(s):
     """Step 15 (option C): skip if against the trend (phase + weekly structure) OR against the bias (phase + weekly EMA200).
     Tested: kept signals 82% / 74% (2011-18 / 2019-26); kept AND with the bias 94% / 87%."""
     c = s["ctx"]
     if s.get("dup_of"):
         return f"DUPLICATE (same day as {s['dup_of']}; counted once)"
+    zb = zone_bounds(s)
+    if s["setup"] in ("S6", "WR") and zb and (zb[1] - zb[0]) / zb[1] < 0.005:      # v7 Q1 (qc_audit.py)
+        return "NO TRADE (zone thinner than 0.5% - not a real zone)"
     if s["setup"] == "S6" and s["grade"] == "no trade":
         return "NO TRADE (grade: neither bear phase nor 1.5x volume)"
     if c["trend_score"] == 0 and s["setup"] != "S4":     # v4: S4 (cycle bottoms) is judged by the bias only
@@ -113,6 +122,11 @@ def message(s, out):
                       tp1=fmt(setuplib.plan(s)["tp1"]), tp2=fmt(setuplib.plan(s)["tp2"]))]
         if s["zone"]:
             lines.append(f"Zone: {s['zone']}")
+    zb = zone_bounds(s)
+    if zb and not s["pending"] and s["setup"] in ("S6", "WR"):
+        dist = (zb[0] / s["entry"] - 1) * 100 if s["side"] < 0 else (s["entry"] / zb[1] - 1) * 100
+        if dist > 8:
+            lines.append(f"CAUTION: entry is {dist:.1f}% away from the zone (chasing). Such trades won 80% in testing vs 90% for entries near the zone.")
     lines += ["", "CONTEXT",
               f"Trend: {c['trend']}",
               f"Bias: {c['bias']}" + (" - this trade goes WITH it" if c["bias_with"] else " - this trade goes AGAINST it" if c["bias_against"] else ""),
@@ -151,6 +165,7 @@ VERSIONS = [  # version log (research/moves/system_score.py; whole history 2011-
     ("v4", "2026-12-03", "S4 filter = bias only; BD only in the bear phase", 28, 88, 12, 6.7, 3.2),
     ("v5", "2026-12-07", "bias steps aside when today has no precedent (no-precedent guard)", 28, 88, 13, 6.8, 2.1),
     ("v6", "2026-12-07", "tiers (S2, S5 log only); one trade per day per direction (48 duplicates merged)", 28, 87, 12, 5.1, 1.2),
+    ("v7", "2026-12-07", "QC: no halving phase before Nov 2012; zones under 0.5% not traded; chasing warning; all results measured from the signal close", 25, 90, 11, 4.4, 1.1),
 ]
 GO_LIVE = "2026-12-03"   # v4 live: forward record starts here
 
