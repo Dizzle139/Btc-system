@@ -354,7 +354,7 @@ def context(M, sig):
         daily_structure=sd_, daily_last=None if ld is None else f"daily {ld['kind']} {ld['dir']} at {ld['level']:,.0f} ({M.dates[ld['idx']]})",
         weekly_ema=f"weekly EMA50 {M.we50[i]:,.0f} / EMA200 {M.we200[i]:,.0f} ({'50 above 200' if M.we50[i] > M.we200[i] else '50 below 200'})",
         trend=trend, trend_score=agree, targets=tg,
-        bias=BIAS_CELLS[(bool(M.bull_phase[i]), bool(M.C[i] < M.welong[i]))][0],
+        bias=BIAS_CELLS[(bool(M.bull_phase[i]), bool(M.C[i] < M.welong[i]))][0] + (" - NO PRECEDENT, so it steps aside" if no_precedent(M, i) else ""),
         bias_with=bias_dir(M, i) == side, bias_against=bias_dir(M, i) == -side,
         stop_pct=None if not sig["stop"] else round(abs(entry / sig["stop"] - 1) * 100, 1))
 
@@ -427,7 +427,26 @@ CLOCK = [(0, 182, "0-6 months after the halving", 87, 69), (182, 548, "6-18 mont
          (548, 913, "18-30 months after the halving (bear window)", 36, 40), (913, 99999, "30+ months after the halving", 74, 64)]
 
 
+def no_precedent(M, i):
+    """v5 (user 2026-12-06; research/moves/bias_guard_test.py): True when today's distance below the all-time high is
+    outside the 10th-90th percentile of past days (known 120+ days earlier) in the same bias setting. Then history
+    cannot speak to today, so the bias steps aside (neutral) instead of blocking or upgrading a trade."""
+    cache = M.__dict__.setdefault("_noprec", {})
+    if i not in cache:
+        bull, below = bool(M.bull_phase[i]), bool(M.C[i] < M.welong[i])
+        idx = np.arange(M.n)
+        same = np.flatnonzero((M.bull_phase == bull) & ((M.C < M.welong) == below) & (idx >= 200) & (idx < i - 120))
+        if len(same) < 20:
+            cache[i] = True
+        else:
+            lo, hi = np.percentile(M.below_ath[same], [10, 90])
+            cache[i] = not (lo <= M.below_ath[i] <= hi)
+    return cache[i]
+
+
 def bias_dir(M, i):
+    if no_precedent(M, i):
+        return 0
     bull, below = bool(M.bull_phase[i]), bool(M.C[i] < M.welong[i])
     return 1 if (bull and below) else -1 if (not bull and not below) else 0
 
@@ -453,6 +472,8 @@ def bias(M, i=None):
                    + (", so history is a weaker guide here)." if fit == "OUTSIDE" else ")."))
     up = targets(M, i, 1, C, None, k=3)
     dn = targets(M, i, -1, C, None, k=3)
+    if no_precedent(M, i):
+        label = label + " - NO PRECEDENT (today is outside the range of past cases, so the bias does not block or upgrade trades)"
     return dict(date=M.dates[i], close=C, label=label, dir=bias_dir(M, i), up_first=(a, b), why=why, structure=struct,
                 resistance=up, support=dn)
 

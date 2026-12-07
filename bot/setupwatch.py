@@ -114,6 +114,7 @@ VERSIONS = [  # version log (research/moves/system_score.py; whole history 2011-
     ("v3", "2026-11-29", "+ 25% stop cap, split exit (half at +10%, rest at 3R, stop to entry)", 27, 83, 12, 7.1, 3.2),
     ("v3+", "2026-12-02", "+ bull-market trend-resume context alert (not a trade)", 27, 83, 12, 7.1, 3.2),
     ("v4", "2026-12-03", "S4 filter = bias only; BD only in the bear phase", 28, 88, 12, 6.7, 3.2),
+    ("v5", "2026-12-07", "bias steps aside when today has no precedent (no-precedent guard)", 28, 88, 13, 6.8, 2.1),
 ]
 GO_LIVE = "2026-12-03"   # v4 live: forward record starts here
 
