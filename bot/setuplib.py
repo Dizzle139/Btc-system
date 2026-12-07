@@ -377,7 +377,8 @@ def all_signals(d):
     return M, out
 
 
-STOP_CAP = 25.0   # user decision 2026-11-29: no trade if the stop is more than 25% from the entry
+STOP_CAP = 30.0   # v9 (2026-12-07, cap review): no trade if the stop is more than 30% away (was 25%; the 5 trades at 25-30% all won)
+SIZE_REF = 10.0   # v9: position size = 10% / stop distance (max 1x), so a wide stop risks the same as a 10% stop
 TP1 = 0.10        # user decision 2026-11-29 (split exit): half off at +10% ...
 RUNNER_R = 3.0    # ... the other half at 3x the stop distance, its stop moved to the entry once +10% is hit
 SAFETY = 0.08     # v8 (user 2026-12-07): exit on a daily CLOSE beyond the stop, plus a real safety stop order 8% beyond it
@@ -388,7 +389,7 @@ def plan(s):
     side, px, stop = s["side"], s["entry"], s["stop"]
     risk = abs(px / stop - 1)
     return dict(tp1=px * (1 + side * TP1), tp2=px * (1 + side * RUNNER_R * risk), risk_pct=round(risk * 100, 1),
-                safety=stop * (1 - side * SAFETY))
+                safety=stop * (1 - side * SAFETY), size=round(min(1.0, SIZE_REF / (risk * 100)), 2) if risk else 1.0)
 
 
 def outcome(M, s, horizon=120):

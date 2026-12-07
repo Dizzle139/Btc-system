@@ -1,22 +1,21 @@
 # Friction report — live system
 
-_Data to 2026-12-06. Regenerate: `python research/moves/friction_report.py`._
+_Data to 2026-11-30. Regenerate: `python research/moves/friction_report.py`._
 
 ## 1. Summary
 
-System Score **25** (2011–18: 20, 2019–26: 31) · accuracy 90% · capture 11% (30 of 279 moves) · filter 64% · 4.5 trades/yr · high grade 17 (94%)
+System Score **26** (2011–18: 22, 2019–26: 31) · accuracy 90% · capture 11% (32 of 279 moves) · filter 66% · 4.7 trades/yr · high grade 18 (94%)
 
 ## 2. Where it works — by market setting (traded signals)
 
 | Bias setting | Side | Traded | Won | Win rate |
 |---|---|---|---|---|
 | BEARISH | long | 1 | 1 | 100% |
-| BEARISH | short | 27 | 26 | 96% |
+| BEARISH | short | 28 | 27 | 96% |
 | BULLISH | long | 1 | 1 | 100% |
-| BULLISH | short | 1 | 1 | 100% |
-| LEANING | long | 6 | 5 | 83% |
+| LEANING | long | 8 | 7 | 88% |
 | LEANING | short | 6 | 4 | 67% |
-| NEUTRAL | long | 25 | 23 | 92% |
+| NEUTRAL | long | 26 | 24 | 92% |
 | NEUTRAL | short | 2 | 1 | 50% |
 
 ## 3. By year
@@ -24,13 +23,13 @@ System Score **25** (2011–18: 20, 2019–26: 31) · accuracy 90% · capture 11
 | Year | Traded | Won | Failed | 10%+ moves | Caught |
 |---|---|---|---|---|---|
 | 2011 | 0 | 0 | 0 | 18 | 0 |
-| 2012 | 3 | 3 | 0 | 20 | 1 |
+| 2012 | 4 | 4 | 0 | 20 | 1 |
 | 2013 | 0 | 0 | 0 | 26 | 0 |
 | 2014 | 8 | 8 | 0 | 19 | 3 |
 | 2015 | 4 | 4 | 0 | 12 | 2 |
 | 2016 | 5 | 4 | 1 | 7 | 2 |
-| 2017 | 1 | 1 | 0 | 28 | 1 |
-| 2018 | 8 | 6 | 2 | 20 | 3 |
+| 2017 | 2 | 2 | 0 | 28 | 2 |
+| 2018 | 10 | 8 | 2 | 20 | 4 |
 | 2019 | 2 | 2 | 0 | 24 | 1 |
 | 2020 | 1 | 0 | 1 | 18 | 0 |
 | 2021 | 4 | 3 | 1 | 29 | 3 |
@@ -38,7 +37,7 @@ System Score **25** (2011–18: 20, 2019–26: 31) · accuracy 90% · capture 11
 | 2023 | 5 | 5 | 0 | 6 | 2 |
 | 2024 | 6 | 6 | 0 | 14 | 2 |
 | 2025 | 6 | 6 | 0 | 10 | 2 |
-| 2026 | 4 | 4 | 0 | 7 | 3 |
+| 2026 | 3 | 3 | 0 | 7 | 3 |
 
 ## 4. Every failed trade
 
@@ -63,20 +62,20 @@ Signals the filter turned down, grouped by the rule that said no.
 | against the trend | 45 | 20 | 25 | 44% |
 | S6 grade (no bear phase, no volume) | 20 | 10 | 10 | 50% |
 | BD only in the bear phase | 16 | 7 | 9 | 44% |
-| stop more than 25% away (stop cap) | 14 | 13 | 1 | 93% |
 | zone thinner than 0.5% - not a real zone | 10 | 6 | 4 | 60% |
-| against the bias | 2 | 0 | 2 | 0% |
-| log-only setup (S2/S5) | 2 | 1 | 1 | 50% |
+| stop more than 25% away (stop cap) | 8 | 7 | 1 | 88% |
+| against the bias | 3 | 1 | 2 | 33% |
+| log-only setup (S2/S5) | 3 | 2 | 1 | 67% |
 
-Overall: the filter turned down 109 signals; 57 would have won (52%). Traded signals won 90%.
+Overall: the filter turned down 105 signals; 53 would have won (50%). Traded signals won 90%.
 A rule whose blocked signals win close to the traded rate is costing us winners; one near 50% or below is doing its job.
 
 ## 6. Blind spots — moves of 10%+ we did not catch
 
 | | Up-moves | Down-moves |
 |---|---|---|
-| caught | 16 | 14 |
-| filtered | 5 | 18 |
+| caught | 17 | 15 |
+| filtered | 4 | 17 |
 | late | 7 | 51 |
 | no signal | 111 | 57 |
 | too fast for a daily-close system (halfway within 3 days) | 57 | 64 |
@@ -90,7 +89,7 @@ Catchable moves with NO signal, by setting at the move's start:
 | LEANING | 11 | 4 |
 | NEUTRAL | 35 | 11 |
 
-Biggest misses (30%+), 75 moves:
+Biggest misses (30%+), 73 moves:
 
 | Start | Direction | Size | Why missed | Setting |
 |---|---|---|---|---|
@@ -139,12 +138,10 @@ Biggest misses (30%+), 75 moves:
 | 2017-07-16 | up | 49.9% | no signal | NEUTRAL |
 | 2017-07-26 | up | 94.9% | no signal | NEUTRAL |
 | 2017-09-01 | down | -34.4% | no signal | NEUTRAL |
-| 2017-09-22 | up | 106.3% | filtered | NEUTRAL |
 | 2017-11-12 | up | 182.8% | no signal | NEUTRAL |
 | 2017-12-09 | up | 31.4% | no signal | NEUTRAL |
 | 2017-12-30 | up | 35.7% | no signal | NEUTRAL |
 | 2018-01-06 | down | -34.7% | late | NEUTRAL |
-| 2018-01-20 | down | -46.2% | filtered | BEARISH |
 | 2018-02-05 | up | 63.4% | no signal | BEARISH |
 | 2018-03-04 | down | -31.4% | late | BEARISH |
 | 2018-04-06 | up | 48.4% | filtered | BEARISH |

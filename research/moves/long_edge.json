@@ -1,0 +1,2457 @@
+{
+ "doc": "(2026-12-07, user approved: \"let's create an edge\") Long setups for normal bull markets, our biggest blind spot.\nAlready tried and rejected: FVG/OB retest longs (step 13), zone-flip breakout (16), weekly sweep-reclaim, 10% pullback +\nCHoCH/BOS (tc_test). Four NEW ideas, fixed before the run:\n  L1 BAND   bull-market support band: the last closed week's low touched the band (21-week EMA / 20-week SMA, the higher one)\n            and the week closed at or above the lower one (the band held). Trigger: the first daily CHoCH/BOS up within\n            10 days after that week, closing above the band. Stop: a close below that week's low.\n  L2 SQUEEZE volatility squeeze breakout: yesterday's 20-day Bollinger width was in the lowest 15% of the past 365 days;\n            today closes above the highest close of the prior 20 days. Stop: a close below the prior 20-day low.\n  L3 FLUSH  bull flush and reclaim: within the last 10 days a close 15%+ below the 60-day high close with RSI(14) under 35;\n            trigger: a daily CHoCH/BOS up. Stop: a close below the lowest low of the last 15 days.\n  L4 THRUST volume thrust: a close up 5%+ on the day, on 2x+ the prior 20-day average volume, at a new 20-day closing high.\n            Stop: a close below the thrust day's low.\nRegimes: (a) NEUTRAL cell (bull phase, above the weekly EMA200) = normal bull market; (b) any bull phase.\nOne signal per setup per 15 days. Scored as v8: from the signal close, +10% before a close below the stop (or the safety\norder 8% below it), 120 days; against random longs matched on half, phase, side of the weekly EMA200 and stop width.\nPASS = 5+ points over random in BOTH halves with 8+ trades in each (and reported after the live filter).",
+ "results": {
+  "L1 normal bull (above EMA200)": {
+   "2011-18": {
+    "n": 13,
+    "win": 92,
+    "exp": 78,
+    "edge": 15,
+    "z": 1.3,
+    "stop": 20.1
+   },
+   "2019-26": {
+    "n": 17,
+    "win": 71,
+    "exp": 70,
+    "edge": 1,
+    "z": 0.1,
+    "stop": 13.4
+   },
+   "passes": false
+  },
+  "L1 normal bull (above EMA200) | after filter": {
+   "2011-18": {
+    "n": 7,
+    "win": 100,
+    "exp": 69,
+    "edge": 31,
+    "z": 1.8,
+    "stop": 9.3
+   },
+   "2019-26": {
+    "n": 14,
+    "win": 64,
+    "exp": 67,
+    "edge": -2,
+    "z": -0.2,
+    "stop": 12.0
+   },
+   "passes": false
+  },
+  "L1 any bull phase": {
+   "2011-18": {
+    "n": 13,
+    "win": 92,
+    "exp": 78,
+    "edge": 15,
+    "z": 1.3,
+    "stop": 20.1
+   },
+   "2019-26": {
+    "n": 17,
+    "win": 71,
+    "exp": 71,
+    "edge": 0,
+    "z": 0.0,
+    "stop": 13.4
+   },
+   "passes": false
+  },
+  "L1 any bull phase | after filter": {
+   "2011-18": {
+    "n": 7,
+    "win": 100,
+    "exp": 69,
+    "edge": 31,
+    "z": 1.8,
+    "stop": 9.3
+   },
+   "2019-26": {
+    "n": 15,
+    "win": 67,
+    "exp": 69,
+    "edge": -2,
+    "z": -0.2,
+    "stop": 12.2
+   },
+   "passes": false
+  },
+  "L2 normal bull (above EMA200)": {
+   "2011-18": {
+    "n": 9,
+    "win": 100,
+    "exp": 67,
+    "edge": 33,
+    "z": 2.1,
+    "stop": 7.7
+   },
+   "2019-26": {
+    "n": 15,
+    "win": 40,
+    "exp": 67,
+    "edge": -27,
+    "z": -2.3,
+    "stop": 11.5
+   },
+   "passes": false
+  },
+  "L2 normal bull (above EMA200) | after filter": {
+   "2011-18": {
+    "n": 9,
+    "win": 100,
+    "exp": 67,
+    "edge": 33,
+    "z": 2.1,
+    "stop": 7.7
+   },
+   "2019-26": {
+    "n": 14,
+    "win": 36,
+    "exp": 66,
+    "edge": -30,
+    "z": -2.4,
+    "stop": 11.2
+   },
+   "passes": false
+  },
+  "L2 any bull phase": {
+   "2011-18": {
+    "n": 11,
+    "win": 100,
+    "exp": 72,
+    "edge": 28,
+    "z": 2.1,
+    "stop": 8.0
+   },
+   "2019-26": {
+    "n": 19,
+    "win": 53,
+    "exp": 69,
+    "edge": -16,
+    "z": -1.6,
+    "stop": 10.8
+   },
+   "passes": false
+  },
+  "L2 any bull phase | after filter": {
+   "2011-18": {
+    "n": 11,
+    "win": 100,
+    "exp": 72,
+    "edge": 28,
+    "z": 2.1,
+    "stop": 8.0
+   },
+   "2019-26": {
+    "n": 18,
+    "win": 50,
+    "exp": 68,
+    "edge": -18,
+    "z": -1.7,
+    "stop": 10.4
+   },
+   "passes": false
+  },
+  "L3 normal bull (above EMA200)": {
+   "2011-18": {
+    "n": 3,
+    "win": 67,
+    "exp": 89,
+    "edge": -22,
+    "z": -1.2,
+    "stop": 57.1
+   },
+   "2019-26": {
+    "n": 13,
+    "win": 69,
+    "exp": 73,
+    "edge": -4,
+    "z": -0.3,
+    "stop": 16.9
+   },
+   "passes": false
+  },
+  "L3 normal bull (above EMA200) | after filter": {
+   "2011-18": {
+    "n": 0
+   },
+   "2019-26": {
+    "n": 10,
+    "win": 70,
+    "exp": 70,
+    "edge": 0,
+    "z": -0.0,
+    "stop": 14.2
+   },
+   "passes": false
+  },
+  "L3 any bull phase": {
+   "2011-18": {
+    "n": 3,
+    "win": 67,
+    "exp": 89,
+    "edge": -22,
+    "z": -1.2,
+    "stop": 57.1
+   },
+   "2019-26": {
+    "n": 14,
+    "win": 71,
+    "exp": 75,
+    "edge": -4,
+    "z": -0.3,
+    "stop": 15.9
+   },
+   "passes": false
+  },
+  "L3 any bull phase | after filter": {
+   "2011-18": {
+    "n": 0
+   },
+   "2019-26": {
+    "n": 12,
+    "win": 75,
+    "exp": 74,
+    "edge": 1,
+    "z": 0.1,
+    "stop": 14.2
+   },
+   "passes": false
+  },
+  "L4 normal bull (above EMA200)": {
+   "2011-18": {
+    "n": 15,
+    "win": 80,
+    "exp": 70,
+    "edge": 10,
+    "z": 0.8,
+    "stop": 10.5
+   },
+   "2019-26": {
+    "n": 17,
+    "win": 71,
+    "exp": 63,
+    "edge": 7,
+    "z": 0.6,
+    "stop": 10.2
+   },
+   "passes": true
+  },
+  "L4 normal bull (above EMA200) | after filter": {
+   "2011-18": {
+    "n": 14,
+    "win": 79,
+    "exp": 69,
+    "edge": 9,
+    "z": 0.7,
+    "stop": 10.0
+   },
+   "2019-26": {
+    "n": 17,
+    "win": 71,
+    "exp": 63,
+    "edge": 7,
+    "z": 0.6,
+    "stop": 10.2
+   },
+   "passes": true
+  },
+  "L4 any bull phase": {
+   "2011-18": {
+    "n": 16,
+    "win": 81,
+    "exp": 71,
+    "edge": 10,
+    "z": 0.9,
+    "stop": 10.0
+   },
+   "2019-26": {
+    "n": 19,
+    "win": 74,
+    "exp": 64,
+    "edge": 9,
+    "z": 0.9,
+    "stop": 9.2
+   },
+   "passes": true
+  },
+  "L4 any bull phase | after filter": {
+   "2011-18": {
+    "n": 15,
+    "win": 80,
+    "exp": 71,
+    "edge": 9,
+    "z": 0.8,
+    "stop": 9.4
+   },
+   "2019-26": {
+    "n": 19,
+    "win": 74,
+    "exp": 64,
+    "edge": 9,
+    "z": 0.9,
+    "stop": 9.2
+   },
+   "passes": true
+  }
+ },
+ "rows": {
+  "L1 normal bull (above EMA200)": [
+   {
+    "e": 615,
+    "day": "2013-04-24",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 199.1967871485944,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 199.2% away, cap 25%)"
+   },
+   {
+    "e": 740,
+    "day": "2013-08-27",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 18.939393939393945,
+    "exp": 0.7432624113475177,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 787,
+    "day": "2013-10-13",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 56.258823529411764,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 56.3% away, cap 25%)"
+   },
+   {
+    "e": 861,
+    "day": "2013-12-26",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 95.44229611993408,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 95.4% away, cap 25%)"
+   },
+   {
+    "e": 928,
+    "day": "2014-03-03",
+    "hit": false,
+    "half": "2011-18",
+    "sp": 27.863625214618605,
+    "exp": 0.8567375886524823,
+    "keep": false,
+    "verdict": "NO TRADE (stop 27.9% away, cap 25%)"
+   },
+   {
+    "e": 1417,
+    "day": "2015-07-05",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 9.343536045106715,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1526,
+    "day": "2015-10-22",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 13.339098921011438,
+    "exp": 0.7092198581560284,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1843,
+    "day": "2016-09-03",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 5.346930826295582,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1871,
+    "day": "2016-10-01",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 3.5264313460564134,
+    "exp": 0.6070921985815603,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1892,
+    "day": "2016-10-22",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 6.926746389596805,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2052,
+    "day": "2017-03-31",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 20.08010501161186,
+    "exp": 0.7432624113475177,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2163,
+    "day": "2017-07-20",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 57.105464480874325,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 57.1% away, cap 25%)"
+   },
+   {
+    "e": 2232,
+    "day": "2017-09-27",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 41.2946120638894,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 41.3% away, cap 25%)"
+   },
+   {
+    "e": 3071,
+    "day": "2020-01-14",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 20.028437335715843,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3093,
+    "day": "2020-02-05",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 17.11356524491958,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3122,
+    "day": "2020-03-05",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 7.807966706302016,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3185,
+    "day": "2020-05-07",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 30.940954795254182,
+    "exp": 0.8299894403379092,
+    "keep": false,
+    "verdict": "NO TRADE (stop 30.9% away, cap 25%)"
+   },
+   {
+    "e": 3315,
+    "day": "2020-09-14",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 8.652152096626287,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3655,
+    "day": "2021-08-20",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 15.287426719045394,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3697,
+    "day": "2021-10-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 21.728462260200775,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4229,
+    "day": "2023-03-17",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 40.35464254688539,
+    "exp": 0.8321013727560718,
+    "keep": false,
+    "verdict": "NO TRADE (stop 40.4% away, cap 25%)"
+   },
+   {
+    "e": 4321,
+    "day": "2023-06-17",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 4.564102564102557,
+    "exp": 0.45151199165797706,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4427,
+    "day": "2023-10-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 7.768410516995794,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4458,
+    "day": "2023-11-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 30.664012093057558,
+    "exp": 0.8299894403379092,
+    "keep": false,
+    "verdict": "NO TRADE (stop 30.7% away, cap 25%)"
+   },
+   {
+    "e": 4654,
+    "day": "2024-05-15",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 17.2424778761062,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4786,
+    "day": "2024-09-24",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 11.779849707765088,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4806,
+    "day": "2024-10-14",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 12.236057553467994,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 5005,
+    "day": "2025-05-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 13.391829351375485,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 5137,
+    "day": "2025-09-10",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 6.262701594108333,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 5158,
+    "day": "2025-10-01",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 9.21842211832271,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   }
+  ],
+  "L1 any bull phase": [
+   {
+    "e": 615,
+    "day": "2013-04-24",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 199.1967871485944,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 199.2% away, cap 25%)"
+   },
+   {
+    "e": 740,
+    "day": "2013-08-27",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 18.939393939393945,
+    "exp": 0.7432624113475177,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 787,
+    "day": "2013-10-13",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 56.258823529411764,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 56.3% away, cap 25%)"
+   },
+   {
+    "e": 861,
+    "day": "2013-12-26",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 95.44229611993408,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 95.4% away, cap 25%)"
+   },
+   {
+    "e": 928,
+    "day": "2014-03-03",
+    "hit": false,
+    "half": "2011-18",
+    "sp": 27.863625214618605,
+    "exp": 0.8567375886524823,
+    "keep": false,
+    "verdict": "NO TRADE (stop 27.9% away, cap 25%)"
+   },
+   {
+    "e": 1417,
+    "day": "2015-07-05",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 9.343536045106715,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1526,
+    "day": "2015-10-22",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 13.339098921011438,
+    "exp": 0.7092198581560284,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1843,
+    "day": "2016-09-03",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 5.346930826295582,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1871,
+    "day": "2016-10-01",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 3.5264313460564134,
+    "exp": 0.6070921985815603,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1892,
+    "day": "2016-10-22",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 6.926746389596805,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2052,
+    "day": "2017-03-31",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 20.08010501161186,
+    "exp": 0.7432624113475177,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2163,
+    "day": "2017-07-20",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 57.105464480874325,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 57.1% away, cap 25%)"
+   },
+   {
+    "e": 2232,
+    "day": "2017-09-27",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 41.2946120638894,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 41.3% away, cap 25%)"
+   },
+   {
+    "e": 3071,
+    "day": "2020-01-14",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 20.028437335715843,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3093,
+    "day": "2020-02-05",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 17.11356524491958,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3122,
+    "day": "2020-03-05",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 7.807966706302016,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3185,
+    "day": "2020-05-07",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 30.940954795254182,
+    "exp": 0.8299894403379092,
+    "keep": false,
+    "verdict": "NO TRADE (stop 30.9% away, cap 25%)"
+   },
+   {
+    "e": 3315,
+    "day": "2020-09-14",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 8.652152096626287,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3655,
+    "day": "2021-08-20",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 15.287426719045394,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3697,
+    "day": "2021-10-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 21.728462260200775,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4225,
+    "day": "2023-03-13",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 23.710971434411565,
+    "exp": 1.0,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4321,
+    "day": "2023-06-17",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 4.564102564102557,
+    "exp": 0.45151199165797706,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4427,
+    "day": "2023-10-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 7.768410516995794,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4458,
+    "day": "2023-11-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 30.664012093057558,
+    "exp": 0.8299894403379092,
+    "keep": false,
+    "verdict": "NO TRADE (stop 30.7% away, cap 25%)"
+   },
+   {
+    "e": 4654,
+    "day": "2024-05-15",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 17.2424778761062,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4786,
+    "day": "2024-09-24",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 11.779849707765088,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4806,
+    "day": "2024-10-14",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 12.236057553467994,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 5005,
+    "day": "2025-05-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 13.391829351375485,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 5137,
+    "day": "2025-09-10",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 6.262701594108333,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 5158,
+    "day": "2025-10-01",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 9.21842211832271,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   }
+  ],
+  "L2 normal bull (above EMA200)": [
+   {
+    "e": 509,
+    "day": "2013-01-08",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 5.716523101018023,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 730,
+    "day": "2013-08-17",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 13.43572241183162,
+    "exp": 0.7092198581560284,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 1006,
+    "day": "2014-05-20",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 16.353772574773373,
+    "exp": 0.723404255319149,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1641,
+    "day": "2016-02-14",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 11.346328320457477,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1683,
+    "day": "2016-03-27",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 5.39413939408977,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1699,
+    "day": "2016-04-12",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 4.498796719218112,
+    "exp": 0.6070921985815603,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1744,
+    "day": "2016-05-27",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 8.51724137931036,
+    "exp": 0.675177304964539,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1843,
+    "day": "2016-09-03",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 7.733116060112266,
+    "exp": 0.675177304964539,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1871,
+    "day": "2016-10-01",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 3.5264313460564134,
+    "exp": 0.6070921985815603,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2783,
+    "day": "2019-04-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 9.571100473906014,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3064,
+    "day": "2020-01-07",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 26.988482490272368,
+    "exp": 0.8182773109243697,
+    "keep": false,
+    "verdict": "NO TRADE (stop 27.0% away, cap 25%)"
+   },
+   {
+    "e": 3261,
+    "day": "2020-07-22",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 7.125322852330163,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3341,
+    "day": "2020-10-10",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 11.470364854068249,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3669,
+    "day": "2021-09-03",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 13.860077741163535,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3735,
+    "day": "2021-11-08",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 19.73238812583076,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4253,
+    "day": "2023-04-10",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 11.721487509890348,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4301,
+    "day": "2023-05-28",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 8.806201550387605,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4347,
+    "day": "2023-07-13",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 6.652433238443822,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4829,
+    "day": "2024-11-06",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 16.364615384615377,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4861,
+    "day": "2024-12-08",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 13.213710399140854,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4901,
+    "day": "2025-01-17",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 16.77246422322911,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 5067,
+    "day": "2025-07-02",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.835708469055373,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 5108,
+    "day": "2025-08-12",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 7.316005325279895,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 5139,
+    "day": "2025-09-12",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 8.23902302600914,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   }
+  ],
+  "L2 any bull phase": [
+   {
+    "e": 509,
+    "day": "2013-01-08",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 5.716523101018023,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 730,
+    "day": "2013-08-17",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 13.43572241183162,
+    "exp": 0.7092198581560284,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 1006,
+    "day": "2014-05-20",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 16.353772574773373,
+    "exp": 0.723404255319149,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1398,
+    "day": "2015-06-16",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 14.180705839382735,
+    "exp": 0.9782608695652174,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 1509,
+    "day": "2015-10-05",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 8.000000000000007,
+    "exp": 0.9347826086956522,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1641,
+    "day": "2016-02-14",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 11.346328320457477,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1683,
+    "day": "2016-03-27",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 5.39413939408977,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1699,
+    "day": "2016-04-12",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 4.498796719218112,
+    "exp": 0.6070921985815603,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1744,
+    "day": "2016-05-27",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 8.51724137931036,
+    "exp": 0.675177304964539,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1843,
+    "day": "2016-09-03",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 7.733116060112266,
+    "exp": 0.675177304964539,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1871,
+    "day": "2016-10-01",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 3.5264313460564134,
+    "exp": 0.6070921985815603,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2733,
+    "day": "2019-02-10",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 9.878423569994489,
+    "exp": 0.8288288288288288,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 2767,
+    "day": "2019-03-16",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 9.070332596174602,
+    "exp": 0.8288288288288288,
+    "keep": true,
+    "verdict": "VALID SETUP - with the bias (strongest group: 94% / 87% tested)"
+   },
+   {
+    "e": 2783,
+    "day": "2019-04-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 9.571100473906014,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3064,
+    "day": "2020-01-07",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 26.988482490272368,
+    "exp": 0.8182773109243697,
+    "keep": false,
+    "verdict": "NO TRADE (stop 27.0% away, cap 25%)"
+   },
+   {
+    "e": 3261,
+    "day": "2020-07-22",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 7.125322852330163,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3341,
+    "day": "2020-10-10",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 11.470364854068249,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3669,
+    "day": "2021-09-03",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 13.860077741163535,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3735,
+    "day": "2021-11-08",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 19.73238812583076,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4130,
+    "day": "2022-12-08",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 11.305639899218288,
+    "exp": 0.8288288288288288,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4159,
+    "day": "2023-01-06",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 4.0324065549622645,
+    "exp": 0.5701754385964912,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4253,
+    "day": "2023-04-10",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 11.721487509890348,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4301,
+    "day": "2023-05-28",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 8.806201550387605,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4347,
+    "day": "2023-07-13",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 6.652433238443822,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4829,
+    "day": "2024-11-06",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 16.364615384615377,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4861,
+    "day": "2024-12-08",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 13.213710399140854,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4901,
+    "day": "2025-01-17",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 16.77246422322911,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 5067,
+    "day": "2025-07-02",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.835708469055373,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 5108,
+    "day": "2025-08-12",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 7.316005325279895,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 5139,
+    "day": "2025-09-12",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 8.23902302600914,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   }
+  ],
+  "L3 normal bull (above EMA200)": [
+   {
+    "e": 928,
+    "day": "2014-03-03",
+    "hit": false,
+    "half": "2011-18",
+    "sp": 69.42250000000001,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 69.4% away, cap 25%)"
+   },
+   {
+    "e": 971,
+    "day": "2014-04-15",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 53.32999793990405,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 53.3% away, cap 25%)"
+   },
+   {
+    "e": 2163,
+    "day": "2017-07-20",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 57.105464480874325,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 57.1% away, cap 25%)"
+   },
+   {
+    "e": 2974,
+    "day": "2019-10-09",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 11.298430269485538,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 2990,
+    "day": "2019-10-25",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 18.77151729953177,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3048,
+    "day": "2019-12-22",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 16.88249027237354,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3587,
+    "day": "2021-06-13",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 25.74942788074135,
+    "exp": 0.8182773109243697,
+    "keep": false,
+    "verdict": "NO TRADE (stop 25.7% away, cap 25%)"
+   },
+   {
+    "e": 3603,
+    "day": "2021-06-29",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 25.552202797202806,
+    "exp": 0.8182773109243697,
+    "keep": false,
+    "verdict": "NO TRADE (stop 25.6% away, cap 25%)"
+   },
+   {
+    "e": 3627,
+    "day": "2021-07-23",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 14.977203675947791,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3697,
+    "day": "2021-10-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 21.728462260200775,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4229,
+    "day": "2023-03-17",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 40.35464254688539,
+    "exp": 0.8321013727560718,
+    "keep": false,
+    "verdict": "NO TRADE (stop 40.4% away, cap 25%)"
+   },
+   {
+    "e": 4394,
+    "day": "2023-08-29",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 9.372781065088764,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4410,
+    "day": "2023-09-14",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 6.456661316211876,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4715,
+    "day": "2024-07-15",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 20.950513538748837,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4774,
+    "day": "2024-09-12",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.644007155635071,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4962,
+    "day": "2025-03-19",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 13.404699738903393,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   }
+  ],
+  "L3 any bull phase": [
+   {
+    "e": 928,
+    "day": "2014-03-03",
+    "hit": false,
+    "half": "2011-18",
+    "sp": 69.42250000000001,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 69.4% away, cap 25%)"
+   },
+   {
+    "e": 971,
+    "day": "2014-04-15",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 53.32999793990405,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 53.3% away, cap 25%)"
+   },
+   {
+    "e": 2163,
+    "day": "2017-07-20",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 57.105464480874325,
+    "exp": 0.8879432624113475,
+    "keep": false,
+    "verdict": "NO TRADE (stop 57.1% away, cap 25%)"
+   },
+   {
+    "e": 2974,
+    "day": "2019-10-09",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 11.298430269485538,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 2990,
+    "day": "2019-10-25",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 18.77151729953177,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3048,
+    "day": "2019-12-22",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 16.88249027237354,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3587,
+    "day": "2021-06-13",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 25.74942788074135,
+    "exp": 0.8182773109243697,
+    "keep": false,
+    "verdict": "NO TRADE (stop 25.7% away, cap 25%)"
+   },
+   {
+    "e": 3603,
+    "day": "2021-06-29",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 25.552202797202806,
+    "exp": 0.8182773109243697,
+    "keep": false,
+    "verdict": "NO TRADE (stop 25.6% away, cap 25%)"
+   },
+   {
+    "e": 3627,
+    "day": "2021-07-23",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 14.977203675947791,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3697,
+    "day": "2021-10-01",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 21.728462260200775,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4122,
+    "day": "2022-11-30",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.924478325473231,
+    "exp": 0.8288288288288288,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4225,
+    "day": "2023-03-13",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 23.710971434411565,
+    "exp": 1.0,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4394,
+    "day": "2023-08-29",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 9.372781065088764,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4410,
+    "day": "2023-09-14",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 6.456661316211876,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4715,
+    "day": "2024-07-15",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 20.950513538748837,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4774,
+    "day": "2024-09-12",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.644007155635071,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4962,
+    "day": "2025-03-19",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 13.404699738903393,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   }
+  ],
+  "L4 normal bull (above EMA200)": [
+   {
+    "e": 546,
+    "day": "2013-02-14",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 22.212310437109718,
+    "exp": 0.7432624113475177,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 594,
+    "day": "2013-04-03",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 21.618181818181824,
+    "exp": 0.7432624113475177,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 734,
+    "day": "2013-08-21",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 5.61400153022189,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 793,
+    "day": "2013-10-19",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 8.895303070060345,
+    "exp": 0.675177304964539,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 812,
+    "day": "2013-11-07",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 10.54550980094211,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 928,
+    "day": "2014-03-03",
+    "hit": false,
+    "half": "2011-18",
+    "sp": 20.58111810967582,
+    "exp": 0.7432624113475177,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1006,
+    "day": "2014-05-20",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 9.361721161157588,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1422,
+    "day": "2015-07-10",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 6.17950340617206,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1538,
+    "day": "2015-11-03",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 12.114317425083243,
+    "exp": 0.7092198581560284,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1576,
+    "day": "2015-12-11",
+    "hit": false,
+    "half": "2011-18",
+    "sp": 9.13207910774938,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1745,
+    "day": "2016-05-28",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 10.985042735042727,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1764,
+    "day": "2016-06-16",
+    "hit": false,
+    "half": "2011-18",
+    "sp": 11.13656132212235,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1954,
+    "day": "2016-12-23",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 6.41146542791613,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2090,
+    "day": "2017-05-08",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 6.122055095922474,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2163,
+    "day": "2017-07-20",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 26.90431735017722,
+    "exp": 0.798581560283688,
+    "keep": false,
+    "verdict": "NO TRADE (stop 26.9% away, cap 25%)"
+   },
+   {
+    "e": 2784,
+    "day": "2019-04-02",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 18.616727674161872,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 2823,
+    "day": "2019-05-11",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 13.85943684501958,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2869,
+    "day": "2019-06-26",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 10.933822841281128,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2990,
+    "day": "2019-10-25",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 17.171594207603256,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3064,
+    "day": "2020-01-07",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 6.002055338227863,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3177,
+    "day": "2020-04-29",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 13.90644720712595,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3266,
+    "day": "2020-07-27",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 11.19836678320516,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3352,
+    "day": "2020-10-21",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 7.593599515929772,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3408,
+    "day": "2020-12-16",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.831397586636559,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3430,
+    "day": "2021-01-07",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 8.761929667607182,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3630,
+    "day": "2021-07-26",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 5.692704923376057,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4325,
+    "day": "2023-06-21",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 6.113861386138608,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4449,
+    "day": "2023-10-23",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.62278413271791,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4577,
+    "day": "2024-02-28",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.203793808617156,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4654,
+    "day": "2024-05-15",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 8.023221682267367,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4715,
+    "day": "2024-07-15",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 6.729834390706113,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4829,
+    "day": "2024-11-06",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 9.169505224871543,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   }
+  ],
+  "L4 any bull phase": [
+   {
+    "e": 546,
+    "day": "2013-02-14",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 22.212310437109718,
+    "exp": 0.7432624113475177,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 594,
+    "day": "2013-04-03",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 21.618181818181824,
+    "exp": 0.7432624113475177,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 734,
+    "day": "2013-08-21",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 5.61400153022189,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 793,
+    "day": "2013-10-19",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 8.895303070060345,
+    "exp": 0.675177304964539,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 812,
+    "day": "2013-11-07",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 10.54550980094211,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 928,
+    "day": "2014-03-03",
+    "hit": false,
+    "half": "2011-18",
+    "sp": 20.58111810967582,
+    "exp": 0.7432624113475177,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1006,
+    "day": "2014-05-20",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 9.361721161157588,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1398,
+    "day": "2015-06-16",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 6.716449754640497,
+    "exp": 0.8913043478260869,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 1422,
+    "day": "2015-07-10",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 6.17950340617206,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1538,
+    "day": "2015-11-03",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 12.114317425083243,
+    "exp": 0.7092198581560284,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1576,
+    "day": "2015-12-11",
+    "hit": false,
+    "half": "2011-18",
+    "sp": 9.13207910774938,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1745,
+    "day": "2016-05-28",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 10.985042735042727,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1764,
+    "day": "2016-06-16",
+    "hit": false,
+    "half": "2011-18",
+    "sp": 11.13656132212235,
+    "exp": 0.6893617021276596,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 1954,
+    "day": "2016-12-23",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 6.41146542791613,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2090,
+    "day": "2017-05-08",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 6.122055095922474,
+    "exp": 0.6624113475177305,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2163,
+    "day": "2017-07-20",
+    "hit": true,
+    "half": "2011-18",
+    "sp": 26.90431735017722,
+    "exp": 0.798581560283688,
+    "keep": false,
+    "verdict": "NO TRADE (stop 26.9% away, cap 25%)"
+   },
+   {
+    "e": 2741,
+    "day": "2019-02-18",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 7.053739881930499,
+    "exp": 0.7787610619469026,
+    "keep": true,
+    "verdict": "VALID SETUP - with the bias (strongest group: 94% / 87% tested)"
+   },
+   {
+    "e": 2784,
+    "day": "2019-04-02",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 18.616727674161872,
+    "exp": 0.7841501564129302,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 2823,
+    "day": "2019-05-11",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 13.85943684501958,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2869,
+    "day": "2019-06-26",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 10.933822841281128,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 2990,
+    "day": "2019-10-25",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 17.171594207603256,
+    "exp": 0.7518248175182481,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3064,
+    "day": "2020-01-07",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 6.002055338227863,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3177,
+    "day": "2020-04-29",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 13.90644720712595,
+    "exp": 0.7028154327424401,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3266,
+    "day": "2020-07-27",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 11.19836678320516,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 3352,
+    "day": "2020-10-21",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 7.593599515929772,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3408,
+    "day": "2020-12-16",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.831397586636559,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3430,
+    "day": "2021-01-07",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 8.761929667607182,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 3630,
+    "day": "2021-07-26",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 5.692704923376057,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4165,
+    "day": "2023-01-12",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 5.2593378370833666,
+    "exp": 0.7079646017699115,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4325,
+    "day": "2023-06-21",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 6.113861386138608,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4449,
+    "day": "2023-10-23",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.62278413271791,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4577,
+    "day": "2024-02-28",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 10.203793808617156,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4654,
+    "day": "2024-05-15",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 8.023221682267367,
+    "exp": 0.5912408759124088,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   },
+   {
+    "e": 4715,
+    "day": "2024-07-15",
+    "hit": false,
+    "half": "2019-26",
+    "sp": 6.729834390706113,
+    "exp": 0.5349322210636079,
+    "keep": true,
+    "verdict": "VALID SETUP - mixed trend"
+   },
+   {
+    "e": 4829,
+    "day": "2024-11-06",
+    "hit": true,
+    "half": "2019-26",
+    "sp": 9.169505224871543,
+    "exp": 0.6454640250260688,
+    "keep": true,
+    "verdict": "VALID SETUP - with the trend"
+   }
+  ]
+ }
+}

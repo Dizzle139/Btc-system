@@ -1,0 +1,521 @@
+{
+ "lean": {
+  "trades": [
+   {
+    "day": "2015-03-18",
+    "setup": "BD",
+    "side": "short",
+    "entry": 256,
+    "stop": 298,
+    "stop_pct": 13.9,
+    "won": true,
+    "status": "WON - +10% taken, runner stopped at entry",
+    "ret": 5.0,
+    "best": 18.1,
+    "lean": true,
+    "precedent": false
+   },
+   {
+    "day": "2015-04-10",
+    "setup": "BD",
+    "side": "short",
+    "entry": 236,
+    "stop": 263,
+    "stop_pct": 10.3,
+    "won": true,
+    "status": "WON - +10% taken, runner stopped at entry",
+    "ret": 5.0,
+    "best": 11.0,
+    "lean": true,
+    "precedent": false
+   },
+   {
+    "day": "2018-12-06",
+    "setup": "BD",
+    "side": "short",
+    "entry": 3437,
+    "stop": 4410,
+    "stop_pct": 22.1,
+    "won": false,
+    "status": "FAILED - safety stop order hit",
+    "ret": -38.6,
+    "best": 9.2,
+    "lean": true,
+    "precedent": false
+   },
+   {
+    "day": "2022-08-19",
+    "setup": "BD",
+    "side": "short",
+    "entry": 20841,
+    "stop": 25212,
+    "stop_pct": 17.3,
+    "won": true,
+    "status": "WON - +10% taken, runner stopped at entry",
+    "ret": 5.0,
+    "best": 11.0,
+    "lean": true,
+    "precedent": true
+   },
+   {
+    "day": "2022-09-06",
+    "setup": "S6",
+    "side": "short",
+    "entry": 18789,
+    "stop": 21319,
+    "stop_pct": 11.9,
+    "won": false,
+    "status": "FAILED - stopped",
+    "ret": -13.7,
+    "best": 1.3,
+    "lean": true,
+    "precedent": true
+   },
+   {
+    "day": "2022-11-08",
+    "setup": "BD",
+    "side": "short",
+    "entry": 18550,
+    "stop": 21473,
+    "stop_pct": 13.6,
+    "won": true,
+    "status": "WON - +10% taken, runner stopped at entry",
+    "ret": 5.0,
+    "best": 16.6,
+    "lean": true,
+    "precedent": true
+   }
+  ],
+  "lean": {
+   "n": 6,
+   "won": 4,
+   "acc": 67,
+   "avg": -5.4,
+   "total": -32.3,
+   "worst": -38.6
+  },
+  "rest": {
+   "n": 62,
+   "won": 57,
+   "acc": 92,
+   "avg": 12.3,
+   "total": 764.9,
+   "worst": -20.8
+  },
+  "all": {
+   "n": 68,
+   "won": 61,
+   "acc": 90,
+   "avg": 10.8,
+   "total": 732.6,
+   "worst": -38.6
+  },
+  "halves": {
+   "2011-18": {
+    "n": 3,
+    "won": 2,
+    "acc": 67,
+    "avg": -9.5,
+    "total": -28.6,
+    "worst": -38.6
+   },
+   "2019-26": {
+    "n": 3,
+    "won": 2,
+    "acc": 67,
+    "avg": -1.2,
+    "total": -3.7,
+    "worst": -13.7
+   }
+  }
+ },
+ "cap": {
+  "25.0": {
+   "score": 25,
+   "acc": 90,
+   "halves": [
+    90,
+    90
+   ],
+   "kept": 68,
+   "capture": 11,
+   "hg": 17,
+   "hg_acc": 94,
+   "full_avg": 10.77,
+   "full_total": 732.6,
+   "worst": -38.6,
+   "sized_avg": 7.85,
+   "sized_total": 533.7,
+   "sized_worst": -19.6,
+   "wide": []
+  },
+  "30.0": {
+   "score": 26,
+   "acc": 90,
+   "halves": [
+    91,
+    90
+   ],
+   "kept": 72,
+   "capture": 11,
+   "hg": 18,
+   "hg_acc": 94,
+   "full_avg": 11.64,
+   "full_total": 838.4,
+   "worst": -38.6,
+   "sized_avg": 7.97,
+   "sized_total": 573.7,
+   "sized_worst": -19.6,
+   "wide": [
+    {
+     "day": "2012-03-18",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 26.8,
+     "won": true,
+     "ret": 34.0,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2017-09-27",
+     "setup": "WR",
+     "side": 1,
+     "stop_pct": 25.7,
+     "won": true,
+     "ret": 43.5,
+     "status": "WON - +10% and 3R taken"
+    },
+    {
+     "day": "2018-01-30",
+     "setup": "S6",
+     "side": -1,
+     "stop_pct": 25.8,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2018-11-19",
+     "setup": "BD",
+     "side": -1,
+     "stop_pct": 26.2,
+     "won": true,
+     "ret": 12.8,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2018-12-23",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 26.3,
+     "won": true,
+     "ret": 23.3,
+     "status": "time out (+10% taken)"
+    }
+   ]
+  },
+  "35.0": {
+   "score": 26,
+   "acc": 89,
+   "halves": [
+    91,
+    88
+   ],
+   "kept": 74,
+   "capture": 11,
+   "hg": 19,
+   "hg_acc": 95,
+   "full_avg": 11.08,
+   "full_total": 819.6,
+   "worst": -38.6,
+   "sized_avg": 7.67,
+   "sized_total": 567.5,
+   "sized_worst": -19.6,
+   "wide": [
+    {
+     "day": "2012-03-18",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 26.8,
+     "won": true,
+     "ret": 34.0,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2017-09-27",
+     "setup": "WR",
+     "side": 1,
+     "stop_pct": 25.7,
+     "won": true,
+     "ret": 43.5,
+     "status": "WON - +10% and 3R taken"
+    },
+    {
+     "day": "2018-01-16",
+     "setup": "BD",
+     "side": -1,
+     "stop_pct": 33.9,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2018-01-30",
+     "setup": "S6",
+     "side": -1,
+     "stop_pct": 25.8,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2018-11-19",
+     "setup": "BD",
+     "side": -1,
+     "stop_pct": 26.2,
+     "won": true,
+     "ret": 12.8,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2018-12-23",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 26.3,
+     "won": true,
+     "ret": 23.3,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2019-10-27",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 31.0,
+     "won": false,
+     "ret": -23.8,
+     "status": "FAILED - stopped"
+    }
+   ]
+  },
+  "40.0": {
+   "score": 26,
+   "acc": 89,
+   "halves": [
+    91,
+    88
+   ],
+   "kept": 75,
+   "capture": 11,
+   "hg": 19,
+   "hg_acc": 95,
+   "full_avg": 10.99,
+   "full_total": 824.6,
+   "worst": -38.6,
+   "sized_avg": 7.58,
+   "sized_total": 568.8,
+   "sized_worst": -19.6,
+   "wide": [
+    {
+     "day": "2012-03-18",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 26.8,
+     "won": true,
+     "ret": 34.0,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2014-10-12",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 37.5,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2017-09-27",
+     "setup": "WR",
+     "side": 1,
+     "stop_pct": 25.7,
+     "won": true,
+     "ret": 43.5,
+     "status": "WON - +10% and 3R taken"
+    },
+    {
+     "day": "2018-01-16",
+     "setup": "BD",
+     "side": -1,
+     "stop_pct": 33.9,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2018-01-30",
+     "setup": "S6",
+     "side": -1,
+     "stop_pct": 25.8,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2018-11-19",
+     "setup": "BD",
+     "side": -1,
+     "stop_pct": 26.2,
+     "won": true,
+     "ret": 12.8,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2018-12-23",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 26.3,
+     "won": true,
+     "ret": 23.3,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2019-10-27",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 31.0,
+     "won": false,
+     "ret": -23.8,
+     "status": "FAILED - stopped"
+    }
+   ]
+  },
+  "999.0": {
+   "score": 28,
+   "acc": 90,
+   "halves": [
+    92,
+    88
+   ],
+   "kept": 79,
+   "capture": 13,
+   "hg": 19,
+   "hg_acc": 95,
+   "full_avg": 12.06,
+   "full_total": 953.0,
+   "worst": -38.6,
+   "sized_avg": 7.55,
+   "sized_total": 596.3,
+   "sized_worst": -19.6,
+   "wide": [
+    {
+     "day": "2012-03-18",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 26.8,
+     "won": true,
+     "ret": 34.0,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2013-07-14",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 42.9,
+     "won": true,
+     "ret": 69.3,
+     "status": "WON - +10% and 3R taken"
+    },
+    {
+     "day": "2013-12-26",
+     "setup": "WR",
+     "side": 1,
+     "stop_pct": 55.6,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2014-04-20",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 47.1,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2014-10-12",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 37.5,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2017-09-27",
+     "setup": "WR",
+     "side": 1,
+     "stop_pct": 25.7,
+     "won": true,
+     "ret": 43.5,
+     "status": "WON - +10% and 3R taken"
+    },
+    {
+     "day": "2018-01-16",
+     "setup": "BD",
+     "side": -1,
+     "stop_pct": 33.9,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2018-01-30",
+     "setup": "S6",
+     "side": -1,
+     "stop_pct": 25.8,
+     "won": true,
+     "ret": 5.0,
+     "status": "WON - +10% taken, runner stopped at entry"
+    },
+    {
+     "day": "2018-11-19",
+     "setup": "BD",
+     "side": -1,
+     "stop_pct": 26.2,
+     "won": true,
+     "ret": 12.8,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2018-12-23",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 26.3,
+     "won": true,
+     "ret": 23.3,
+     "status": "time out (+10% taken)"
+    },
+    {
+     "day": "2019-10-27",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 31.0,
+     "won": false,
+     "ret": -23.8,
+     "status": "FAILED - stopped"
+    },
+    {
+     "day": "2020-03-29",
+     "setup": "S4",
+     "side": 1,
+     "stop_pct": 52.5,
+     "won": true,
+     "ret": 49.1,
+     "status": "time out (+10% taken)"
+    }
+   ]
+  }
+ }
+}

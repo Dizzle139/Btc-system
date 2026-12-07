@@ -83,7 +83,7 @@
   "setup":"S4",
   "entry":"2012-03-18",
   "side":"long",
-  "traded":false,
+  "traded":true,
   "won":true,
   "breaks":[
 
@@ -736,7 +736,7 @@
   "setup":"WR",
   "entry":"2017-09-27",
   "side":"long",
-  "traded":false,
+  "traded":true,
   "won":true,
   "breaks":[
 
@@ -775,7 +775,7 @@
   "setup":"S6",
   "entry":"2018-01-30",
   "side":"short",
-  "traded":false,
+  "traded":true,
   "won":true,
   "breaks":[
 
@@ -903,7 +903,7 @@
   ]
  },
  {
-  "setup":"S6",
+  "setup":"BD",
   "entry":"2018-11-19",
   "side":"short",
   "traded":true,
@@ -912,7 +912,7 @@
 
   ],
   "qflags":[
-   "entry is 19.1% below the zone (price had already fallen far before the break)"
+   "flipped zone formed 405 days earlier"
   ]
  },
  {
@@ -945,7 +945,7 @@
   "setup":"S4",
   "entry":"2018-12-23",
   "side":"long",
-  "traded":false,
+  "traded":true,
   "won":true,
   "breaks":[
 
