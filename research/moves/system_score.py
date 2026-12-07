@@ -22,7 +22,8 @@ def trade_hit(M, s, target=0.10, horizon=120):
     return None if e + horizon >= M.n - 1 else False
 def score(M, S, label=""):
     mv = pd.read_csv(HERE / "moves.csv"); mv = mv[(mv.basis == "close") & (mv.level == 10)]
-    sig = [s for s in S if s["entry_i"] is not None]
+    setupwatch.mark_duplicates(S)
+    sig = [s for s in S if s["entry_i"] is not None and not s.get("dup_of")]   # one trade per day per direction (v6)
     for s in sig:
         s["_keep"] = setupwatch.verdict(s).startswith("VALID"); s["_hit"] = trade_hit(M, s)
     out = {}

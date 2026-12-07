@@ -35,10 +35,44 @@ TREND_RECORD = ("all setups (2011-18 / 2019-26): kept by the trend + bias rule 8
                 "skipped by the rule 72% / 41%")
 
 
+TIER = {"S6": "CORE", "BD": "CORE", "S1": "SECONDARY", "WR": "SECONDARY", "S4": "SECONDARY", "S2": "LOG ONLY", "S5": "LOG ONLY"}
+TIER_TEXT = {"CORE": "CORE signal (proven in both halves of history)",
+             "SECONDARY": "SECONDARY signal - LESS PROVEN (good record, thinner evidence)",
+             "LOG ONLY": "LOG ONLY - no alert (too rare or repeats S6)"}
+_RANK = {"CORE": 0, "SECONDARY": 1, "LOG ONLY": 2}
+
+
+def mark_duplicates(S):
+    """v6 (user 2026-12-06): one trade per day per direction. When several setups confirm on the same day in the same
+    direction, the best one is the trade (a valid verdict first, then tier, then with the bias); the others are marked
+    dup_of and are neither alerted nor counted."""
+    groups = {}
+    for s in S:
+        s.pop("dup_of", None)
+        if s["entry_i"] is not None:
+            groups.setdefault((s["entry_day"], s["side"]), []).append(s)
+    for g in groups.values():
+        if len(g) < 2:
+            continue
+        g.sort(key=lambda s: (not verdict(s).startswith("VALID"), _RANK[TIER[s["setup"]]], not s["ctx"]["bias_with"], s["setup"]))
+        for s in g[1:]:
+            s["dup_of"] = g[0]["setup"]
+    return S
+
+
 def verdict(s):
+    v = _verdict(s)
+    if v.startswith("VALID") and TIER.get(s["setup"]) == "LOG ONLY":
+        return "LOG ONLY (would be valid; this setup is logged without alerts)"
+    return v
+
+
+def _verdict(s):
     """Step 15 (option C): skip if against the trend (phase + weekly structure) OR against the bias (phase + weekly EMA200).
     Tested: kept signals 82% / 74% (2011-18 / 2019-26); kept AND with the bias 94% / 87%."""
     c = s["ctx"]
+    if s.get("dup_of"):
+        return f"DUPLICATE (same day as {s['dup_of']}; counted once)"
     if s["setup"] == "S6" and s["grade"] == "no trade":
         return "NO TRADE (grade: neither bear phase nor 1.5x volume)"
     if c["trend_score"] == 0 and s["setup"] != "S4":     # v4: S4 (cycle bottoms) is judged by the bias only
@@ -91,6 +125,7 @@ def message(s, out):
         for t in c["targets"]:
             lines.append(f"- {fmt(t['price'])}: {t['what']}, {t['dist_pct']}% away" + (f" ({t['room']}x the stop distance)" if t["room"] is not None else ""))
     lines += ["", f"Verdict: {verdict(s)}" if not s["pending"] else "Verdict: not a trade yet - waiting for confirmation",
+              f"Tier: {TIER_TEXT[TIER[s['setup']]]}",
               f"Setup status: {setuplib.STATUS[s['setup']]}; {RECORD[s['setup']]}.", f"Trend record: {TREND_RECORD}.",
               "Research, not financial advice."]
     return "\n".join(lines)
@@ -115,6 +150,7 @@ VERSIONS = [  # version log (research/moves/system_score.py; whole history 2011-
     ("v3+", "2026-12-02", "+ bull-market trend-resume context alert (not a trade)", 27, 83, 12, 7.1, 3.2),
     ("v4", "2026-12-03", "S4 filter = bias only; BD only in the bear phase", 28, 88, 12, 6.7, 3.2),
     ("v5", "2026-12-07", "bias steps aside when today has no precedent (no-precedent guard)", 28, 88, 13, 6.8, 2.1),
+    ("v6", "2026-12-07", "tiers (S2, S5 log only); one trade per day per direction (48 duplicates merged)", 28, 87, 12, 5.1, 1.2),
 ]
 GO_LIVE = "2026-12-03"   # v4 live: forward record starts here
 
@@ -127,7 +163,7 @@ def scoreboard(M, S, J):
     import system_score
     with contextlib.redirect_stdout(io.StringIO()):
         sc = system_score.score(M, S)
-    sig = [s for s in S if s["entry_i"] is not None and s.get("_hit") is not None]
+    sig = [s for s in S if s["entry_i"] is not None and s.get("_hit") is not None and not s.get("dup_of")]
     def counts(x):
         k = [s for s in x if s["_keep"]]; sk = [s for s in x if not s["_keep"]]; hg = [s for s in k if s["ctx"]["bias_with"]]
         return dict(spotted=len(x), passed=len(k), won=sum(s["_hit"] for s in k), failed=len(k) - sum(s["_hit"] for s in k),
@@ -182,6 +218,7 @@ def process(d, days, source, send=None, since="2026-09-01"):
     Logs every signal with a setup or entry day on/after `since`; alerts only for `days`."""
     JDIR.mkdir(exist_ok=True)
     M, S = setuplib.all_signals(d)
+    mark_duplicates(S)
     p = JDIR / "setups.csv"
     J = pd.read_csv(p, dtype=str).fillna("") if p.exists() else pd.DataFrame(columns=COLS)
     today = M.dates[-1]
@@ -202,7 +239,7 @@ def process(d, days, source, send=None, since="2026-09-01"):
         live_keys.add(k)
         txt = message(s, out)
         details[k] = f"{k.split('|')[0]} | {s['setup_day']}\n" + txt + (f"\nOutcome so far: {out.get('status')}, best {out.get('best')}%" if not s["pending"] else "")
-        if day in days and not len(prev):
+        if day in days and not len(prev) and TIER[s["setup"]] != "LOG ONLY" and not s.get("dup_of"):
             msgs.append(txt)
     # watches that were confirmed or dropped stay in the file as history
     old = J[~J.key.isin(live_keys)].copy()
