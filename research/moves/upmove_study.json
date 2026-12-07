@@ -1,0 +1,3556 @@
+{
+ "doc": "Up-move anatomy (2026-12-07, user: \"reverse engineer the moves ... what created those actions ... the cumulative alignment\").\nAnswer key: the 139 daily-close up-moves of 10%+ (moves.csv). For each move we take the LOW day (start) and ask what was\ntrue at that close, using only what was known then. Each factor is judged twice, in each half separately:\n  lift      how much more often the factor is present at a move's low than on an ordinary day in the same market\n            (same bias cell: halving phase x weekly EMA200)\n  up-first  on every day the factor is present, how often price reaches +10% before -10% (daily closes, 120 days),\n            vs every day in the same market. This is the honest, tradeable view (no hindsight about where the low is).\nA factor counts as a real ingredient only if it beats its market in BOTH halves on both views.\nAlso: the timeline around the low (price, volume, RSI), how long until the first daily CHoCH/BOS up and how much of the\nmove is left after it (what a daily-close trigger can still catch), and which moves v10 already catches.",
+ "n_moves": 139,
+ "factors": [
+  {
+   "factor": "pullback 10%+ from the 60-day high",
+   "2011-18": {
+    "at_lows": 100,
+    "normal": 58,
+    "lift": 1.73,
+    "days": 1288,
+    "upfirst": 49,
+    "market": 54,
+    "edge": -5
+   },
+   "2019-26": {
+    "at_lows": 100,
+    "normal": 50,
+    "lift": 1.99,
+    "days": 1406,
+    "upfirst": 60,
+    "market": 55,
+    "edge": 5
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "pullback 20%+ from the 60-day high",
+   "2011-18": {
+    "at_lows": 82,
+    "normal": 37,
+    "lift": 2.2,
+    "days": 827,
+    "upfirst": 53,
+    "market": 53,
+    "edge": 0
+   },
+   "2019-26": {
+    "at_lows": 66,
+    "normal": 25,
+    "lift": 2.61,
+    "days": 682,
+    "upfirst": 60,
+    "market": 53,
+    "edge": 7
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "RSI(14) under 35 (oversold)",
+   "2011-18": {
+    "at_lows": 43,
+    "normal": 8,
+    "lift": 5.1,
+    "days": 190,
+    "upfirst": 45,
+    "market": 49,
+    "edge": -4
+   },
+   "2019-26": {
+    "at_lows": 48,
+    "normal": 9,
+    "lift": 5.2,
+    "days": 240,
+    "upfirst": 62,
+    "market": 55,
+    "edge": 6
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "RSI bullish divergence",
+   "2011-18": {
+    "at_lows": 2,
+    "normal": 1,
+    "lift": 2.46,
+    "days": 15,
+    "upfirst": 53,
+    "market": 47,
+    "edge": 6
+   },
+   "2019-26": {
+    "at_lows": 17,
+    "normal": 1,
+    "lift": 17.75,
+    "days": 29,
+    "upfirst": 79,
+    "market": 56,
+    "edge": 24
+   },
+   "ingredient": true
+  },
+  {
+   "factor": "sweep: took the 20-day low, closed back above",
+   "2011-18": {
+    "at_lows": 16,
+    "normal": 2,
+    "lift": 6.63,
+    "days": 57,
+    "upfirst": 44,
+    "market": 48,
+    "edge": -5
+   },
+   "2019-26": {
+    "at_lows": 16,
+    "normal": 4,
+    "lift": 3.7,
+    "days": 122,
+    "upfirst": 52,
+    "market": 54,
+    "edge": -2
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "at an active daily bullish FVG/OB",
+   "2011-18": {
+    "at_lows": 59,
+    "normal": 30,
+    "lift": 1.99,
+    "days": 675,
+    "upfirst": 55,
+    "market": 56,
+    "edge": -1
+   },
+   "2019-26": {
+    "at_lows": 61,
+    "normal": 40,
+    "lift": 1.53,
+    "days": 1154,
+    "upfirst": 55,
+    "market": 56,
+    "edge": -1
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "at an active weekly bullish FVG/OB",
+   "2011-18": {
+    "at_lows": 52,
+    "normal": 35,
+    "lift": 1.48,
+    "days": 792,
+    "upfirst": 51,
+    "market": 58,
+    "edge": -7
+   },
+   "2019-26": {
+    "at_lows": 42,
+    "normal": 21,
+    "lift": 2.03,
+    "days": 626,
+    "upfirst": 56,
+    "market": 54,
+    "edge": 1
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "at the weekly support band (21W EMA / 20W SMA)",
+   "2011-18": {
+    "at_lows": 23,
+    "normal": 15,
+    "lift": 1.6,
+    "days": 345,
+    "upfirst": 68,
+    "market": 60,
+    "edge": 8
+   },
+   "2019-26": {
+    "at_lows": 11,
+    "normal": 15,
+    "lift": 0.71,
+    "days": 478,
+    "upfirst": 51,
+    "market": 55,
+    "edge": -4
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "volume 1.5x+ (capitulation / absorption)",
+   "2011-18": {
+    "at_lows": 61,
+    "normal": 17,
+    "lift": 3.54,
+    "days": 383,
+    "upfirst": 60,
+    "market": 60,
+    "edge": 0
+   },
+   "2019-26": {
+    "at_lows": 34,
+    "normal": 16,
+    "lift": 2.15,
+    "days": 463,
+    "upfirst": 56,
+    "market": 56,
+    "edge": 0
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "volatility squeeze (20-day width in the lowest 20%)",
+   "2011-18": {
+    "at_lows": 2,
+    "normal": 21,
+    "lift": 0.08,
+    "days": 506,
+    "upfirst": 51,
+    "market": 53,
+    "edge": -2
+   },
+   "2019-26": {
+    "at_lows": 3,
+    "normal": 25,
+    "lift": 0.13,
+    "days": 673,
+    "upfirst": 55,
+    "market": 58,
+    "edge": -3
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "3+ down closes in a row",
+   "2011-18": {
+    "at_lows": 52,
+    "normal": 9,
+    "lift": 5.68,
+    "days": 203,
+    "upfirst": 45,
+    "market": 55,
+    "edge": -10
+   },
+   "2019-26": {
+    "at_lows": 42,
+    "normal": 11,
+    "lift": 3.87,
+    "days": 302,
+    "upfirst": 55,
+    "market": 56,
+    "edge": 0
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "hammer / long lower wick (50%+ of the range)",
+   "2011-18": {
+    "at_lows": 27,
+    "normal": 23,
+    "lift": 1.16,
+    "days": 508,
+    "upfirst": 61,
+    "market": 60,
+    "edge": 1
+   },
+   "2019-26": {
+    "at_lows": 17,
+    "normal": 19,
+    "lift": 0.89,
+    "days": 553,
+    "upfirst": 60,
+    "market": 57,
+    "edge": 3
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "daily structure still bearish",
+   "2011-18": {
+    "at_lows": 68,
+    "normal": 41,
+    "lift": 1.67,
+    "days": 920,
+    "upfirst": 49,
+    "market": 53,
+    "edge": -3
+   },
+   "2019-26": {
+    "at_lows": 84,
+    "normal": 43,
+    "lift": 1.96,
+    "days": 1255,
+    "upfirst": 58,
+    "market": 55,
+    "edge": 3
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "weekly structure bullish",
+   "2011-18": {
+    "at_lows": 77,
+    "normal": 74,
+    "lift": 1.04,
+    "days": 1663,
+    "upfirst": 63,
+    "market": 63,
+    "edge": -1
+   },
+   "2019-26": {
+    "at_lows": 41,
+    "normal": 52,
+    "lift": 0.78,
+    "days": 1617,
+    "upfirst": 52,
+    "market": 57,
+    "edge": -5
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "below the daily EMA50",
+   "2011-18": {
+    "at_lows": 71,
+    "normal": 41,
+    "lift": 1.76,
+    "days": 917,
+    "upfirst": 51,
+    "market": 52,
+    "edge": -1
+   },
+   "2019-26": {
+    "at_lows": 80,
+    "normal": 47,
+    "lift": 1.68,
+    "days": 1322,
+    "upfirst": 59,
+    "market": 55,
+    "edge": 5
+   },
+   "ingredient": false
+  },
+  {
+   "factor": "above the daily EMA200",
+   "2011-18": {
+    "at_lows": 66,
+    "normal": 68,
+    "lift": 0.97,
+    "days": 1488,
+    "upfirst": 64,
+    "market": 64,
+    "edge": 0
+   },
+   "2019-26": {
+    "at_lows": 36,
+    "normal": 57,
+    "lift": 0.63,
+    "days": 1752,
+    "upfirst": 54,
+    "market": 59,
+    "edge": -5
+   },
+   "ingredient": false
+  }
+ ],
+ "moves": [
+  {
+   "start": "2011-08-30",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 11.1,
+   "days": 5,
+   "factors": [
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 2,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2011-09-16",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 24.7,
+   "days": 9,
+   "factors": [
+    "RSI(14) under 35 (oversold)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 5,
+   "trigger_days": "9",
+   "gained_at_trigger": 24.7,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2011-10-09",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 15.9,
+   "days": 1,
+   "factors": [
+    "RSI(14) under 35 (oversold)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 4,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2011-10-20",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 87.5,
+   "days": 8,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 5,
+   "trigger_days": "8",
+   "gained_at_trigger": 87.5,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2011-11-06",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 13.6,
+   "days": 6,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 5,
+   "trigger_days": "6",
+   "gained_at_trigger": 13.6,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2011-11-14",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 21.5,
+   "days": 2,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2011-11-21",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 33.3,
+   "days": 3,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2011-11-28",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 28.6,
+   "days": 3,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 5,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2011-12-03",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 138.9,
+   "days": 36,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 4,
+   "trigger_days": "10",
+   "gained_at_trigger": 21.5,
+   "left_after_trigger": 96.6,
+   "caught_by": []
+  },
+  {
+   "start": "2012-01-09",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 13.3,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "above the daily EMA200"
+   ],
+   "n_factors": 2,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2012-01-14",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 13.5,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "above the daily EMA200"
+   ],
+   "n_factors": 3,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2012-01-17",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 18.3,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish"
+   ],
+   "n_factors": 5,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2012-01-19",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 11.7,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2012-01-28",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 28.3,
+   "days": 6,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2012-02-18",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 23.4,
+   "days": 5,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2012-03-03",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 16.6,
+   "days": 14,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": "10",
+   "gained_at_trigger": 14.0,
+   "left_after_trigger": 2.3,
+   "caught_by": []
+  },
+  {
+   "start": "2012-03-25",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 195.6,
+   "days": 144,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "volatility squeeze (20-day width in the lowest 20%)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 5,
+   "trigger_days": "8",
+   "gained_at_trigger": 11.0,
+   "left_after_trigger": 166.3,
+   "caught_by": [
+    "S4",
+    "S4"
+   ]
+  },
+  {
+   "start": "2012-08-19",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 60.0,
+   "days": 45,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 12,
+   "trigger_days": "8",
+   "gained_at_trigger": 33.7,
+   "left_after_trigger": 19.7,
+   "caught_by": []
+  },
+  {
+   "start": "2012-10-26",
+   "cell": "none",
+   "half": "2011-18",
+   "pct": 622.3,
+   "days": 146,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 9,
+   "trigger_days": "17",
+   "gained_at_trigger": 8.7,
+   "left_after_trigger": 564.5,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2013-03-23",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 258.4,
+   "days": 17,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "hammer / long lower wick (50%+ of the range)",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 6,
+   "trigger_days": "3",
+   "gained_at_trigger": 24.9,
+   "left_after_trigger": 186.9,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2013-04-11",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 31.8,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 9,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2013-04-16",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 118.8,
+   "days": 8,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 11,
+   "trigger_days": "8",
+   "gained_at_trigger": 118.8,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2013-04-27",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 11.3,
+   "days": 2,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "3+ down closes in a row",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2013-05-03",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 32.9,
+   "days": 26,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 10,
+   "trigger_days": "15",
+   "gained_at_trigger": 20.8,
+   "left_after_trigger": 10.0,
+   "caught_by": []
+  },
+  {
+   "start": "2013-07-06",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 97.0,
+   "days": 57,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 9,
+   "trigger_days": "24",
+   "gained_at_trigger": 45.6,
+   "left_after_trigger": 35.3,
+   "caught_by": []
+  },
+  {
+   "start": "2013-10-02",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 96.4,
+   "days": 21,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 10,
+   "trigger_days": "11",
+   "gained_at_trigger": 27.9,
+   "left_after_trigger": 53.6,
+   "caught_by": []
+  },
+  {
+   "start": "2013-10-26",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 272.6,
+   "days": 23,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "3+ down closes in a row",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": "8",
+   "gained_at_trigger": 17.0,
+   "left_after_trigger": 218.6,
+   "caught_by": []
+  },
+  {
+   "start": "2013-11-19",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 111.2,
+   "days": 10,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": "3",
+   "gained_at_trigger": 48.3,
+   "left_after_trigger": 42.4,
+   "caught_by": []
+  },
+  {
+   "start": "2013-12-01",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 18.5,
+   "days": 3,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2013-12-07",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 41.2,
+   "days": 3,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 10,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2013-12-18",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 31.7,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 11,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2013-12-21",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 54.5,
+   "days": 16,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": "5",
+   "gained_at_trigger": 25.5,
+   "left_after_trigger": 23.1,
+   "caught_by": []
+  },
+  {
+   "start": "2014-01-07",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 14.2,
+   "days": 4,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 4,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2014-02-13",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 10.7,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 10,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2014-02-25",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 26.7,
+   "days": 6,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 13,
+   "trigger_days": "6",
+   "gained_at_trigger": 26.7,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2014-04-10",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 46.0,
+   "days": 6,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "5",
+   "gained_at_trigger": 43.5,
+   "left_after_trigger": 1.7,
+   "caught_by": []
+  },
+  {
+   "start": "2014-05-06",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 56.6,
+   "days": 28,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 9,
+   "trigger_days": "14",
+   "gained_at_trigger": 14.2,
+   "left_after_trigger": 37.0,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2014-06-25",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 16.1,
+   "days": 7,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": "5",
+   "gained_at_trigger": 14.4,
+   "left_after_trigger": 1.5,
+   "caught_by": []
+  },
+  {
+   "start": "2014-09-19",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 10.9,
+   "days": 4,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2014-10-05",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 24.7,
+   "days": 9,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 11,
+   "trigger_days": "9",
+   "gained_at_trigger": 24.7,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2014-11-02",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 31.5,
+   "days": 10,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "7",
+   "gained_at_trigger": 12.5,
+   "left_after_trigger": 17.0,
+   "caught_by": [
+    "S4"
+   ]
+  },
+  {
+   "start": "2015-01-04",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 11.4,
+   "days": 5,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2015-01-14",
+   "cell": "LEANING UP",
+   "half": "2011-18",
+   "pct": 60.3,
+   "days": 12,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2015-02-05",
+   "cell": "LEANING UP",
+   "half": "2011-18",
+   "pct": 36.8,
+   "days": 34,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": "8",
+   "gained_at_trigger": 9.3,
+   "left_after_trigger": 25.1,
+   "caught_by": []
+  },
+  {
+   "start": "2015-04-14",
+   "cell": "LEANING UP",
+   "half": "2011-18",
+   "pct": 43.9,
+   "days": 89,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 7,
+   "trigger_days": "7",
+   "gained_at_trigger": 9.2,
+   "left_after_trigger": 31.7,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2015-08-24",
+   "cell": "BULLISH",
+   "half": "2011-18",
+   "pct": 94.5,
+   "days": 72,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "13",
+   "gained_at_trigger": 14.6,
+   "left_after_trigger": 69.8,
+   "caught_by": [
+    "WR"
+   ]
+  },
+  {
+   "start": "2015-11-11",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 49.9,
+   "days": 34,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": "15",
+   "gained_at_trigger": 14.0,
+   "left_after_trigger": 31.5,
+   "caught_by": []
+  },
+  {
+   "start": "2016-01-15",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 15.6,
+   "days": 5,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 11,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2016-02-03",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 108.1,
+   "days": 134,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 8,
+   "trigger_days": "10",
+   "gained_at_trigger": 6.1,
+   "left_after_trigger": 96.1,
+   "caught_by": [
+    "WR",
+    "S4"
+   ]
+  },
+  {
+   "start": "2016-06-22",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 16.8,
+   "days": 10,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": "10",
+   "gained_at_trigger": 16.8,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2016-08-02",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 106.5,
+   "days": 155,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 13,
+   "trigger_days": "32",
+   "gained_at_trigger": 10.2,
+   "left_after_trigger": 87.4,
+   "caught_by": [
+    "WR"
+   ]
+  },
+  {
+   "start": "2017-01-11",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 65.1,
+   "days": 51,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 8,
+   "trigger_days": "6",
+   "gained_at_trigger": 16.4,
+   "left_after_trigger": 41.9,
+   "caught_by": [
+    "WR"
+   ]
+  },
+  {
+   "start": "2017-03-10",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 12.6,
+   "days": 5,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2017-03-18",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 15.0,
+   "days": 3,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 11,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2017-03-24",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 160.5,
+   "days": 61,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 10,
+   "trigger_days": "7",
+   "gained_at_trigger": 15.2,
+   "left_after_trigger": 126.1,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2017-05-27",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 44.7,
+   "days": 15,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 6,
+   "trigger_days": "5",
+   "gained_at_trigger": 18.2,
+   "left_after_trigger": 22.4,
+   "caught_by": []
+  },
+  {
+   "start": "2017-06-15",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 13.0,
+   "days": 5,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "volume 1.5x+ (capitulation / absorption)",
+    "hammer / long lower wick (50%+ of the range)",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": "5",
+   "gained_at_trigger": 13.0,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2017-07-16",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 49.9,
+   "days": 4,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 11,
+   "trigger_days": "4",
+   "gained_at_trigger": 49.9,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2017-07-26",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 94.9,
+   "days": 37,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "hammer / long lower wick (50%+ of the range)",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": "5",
+   "gained_at_trigger": 13.1,
+   "left_after_trigger": 72.3,
+   "caught_by": []
+  },
+  {
+   "start": "2017-09-14",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 27.1,
+   "days": 4,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 9,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2017-09-22",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 106.3,
+   "days": 47,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 8,
+   "trigger_days": "5",
+   "gained_at_trigger": 16.3,
+   "left_after_trigger": 77.4,
+   "caught_by": [
+    "WR"
+   ]
+  },
+  {
+   "start": "2017-11-12",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 182.8,
+   "days": 25,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 8,
+   "trigger_days": "7",
+   "gained_at_trigger": 36.6,
+   "left_after_trigger": 107.1,
+   "caught_by": []
+  },
+  {
+   "start": "2017-12-09",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 31.4,
+   "days": 7,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "hammer / long lower wick (50%+ of the range)",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": "6",
+   "gained_at_trigger": 19.6,
+   "left_after_trigger": 9.8,
+   "caught_by": []
+  },
+  {
+   "start": "2017-12-25",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 13.3,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2017-12-30",
+   "cell": "NEUTRAL",
+   "half": "2011-18",
+   "pct": 35.7,
+   "days": 7,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 8,
+   "trigger_days": "6",
+   "gained_at_trigger": 33.9,
+   "left_after_trigger": 1.3,
+   "caught_by": []
+  },
+  {
+   "start": "2018-01-17",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 14.2,
+   "days": 3,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 13,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2018-02-05",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 63.4,
+   "days": 15,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 9,
+   "trigger_days": "9",
+   "gained_at_trigger": 38.1,
+   "left_after_trigger": 18.4,
+   "caught_by": []
+  },
+  {
+   "start": "2018-02-25",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 19.5,
+   "days": 7,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "hammer / long lower wick (50%+ of the range)",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2018-03-17",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 13.5,
+   "days": 6,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2018-04-06",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 48.4,
+   "days": 29,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "6",
+   "gained_at_trigger": 19.7,
+   "left_after_trigger": 24.0,
+   "caught_by": []
+  },
+  {
+   "start": "2018-06-28",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 43.7,
+   "days": 26,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "volatility squeeze (20-day width in the lowest 20%)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": "2",
+   "gained_at_trigger": 9.2,
+   "left_after_trigger": 31.6,
+   "caught_by": []
+  },
+  {
+   "start": "2018-08-10",
+   "cell": "BEARISH",
+   "half": "2011-18",
+   "pct": 19.9,
+   "days": 25,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "sweep: took the 20-day low, closed back above",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "18",
+   "gained_at_trigger": 15.3,
+   "left_after_trigger": 4.0,
+   "caught_by": []
+  },
+  {
+   "start": "2018-11-26",
+   "cell": "LEANING UP",
+   "half": "2011-18",
+   "pct": 14.0,
+   "days": 3,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "RSI bullish divergence",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2018-12-15",
+   "cell": "LEANING UP",
+   "half": "2011-18",
+   "pct": 28.1,
+   "days": 5,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 10,
+   "trigger_days": "3",
+   "gained_at_trigger": 15.3,
+   "left_after_trigger": 11.1,
+   "caught_by": []
+  },
+  {
+   "start": "2018-12-27",
+   "cell": "LEANING UP",
+   "half": "2011-18",
+   "pct": 12.5,
+   "days": 10,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "below the daily EMA50"
+   ],
+   "n_factors": 3,
+   "trigger_days": "10",
+   "gained_at_trigger": 12.5,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2019-02-07",
+   "cell": "BULLISH",
+   "half": "2019-26",
+   "pct": 22.5,
+   "days": 16,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "volatility squeeze (20-day width in the lowest 20%)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 5,
+   "trigger_days": "1",
+   "gained_at_trigger": 7.8,
+   "left_after_trigger": 13.5,
+   "caught_by": []
+  },
+  {
+   "start": "2019-03-04",
+   "cell": "BULLISH",
+   "half": "2019-26",
+   "pct": 121.9,
+   "days": 72,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "below the daily EMA50"
+   ],
+   "n_factors": 3,
+   "trigger_days": "5",
+   "gained_at_trigger": 5.9,
+   "left_after_trigger": 109.6,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2019-05-18",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 20.8,
+   "days": 9,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "3+ down closes in a row",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": "8",
+   "gained_at_trigger": 20.3,
+   "left_after_trigger": 0.4,
+   "caught_by": []
+  },
+  {
+   "start": "2019-06-09",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 69.3,
+   "days": 17,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": "3",
+   "gained_at_trigger": 7.1,
+   "left_after_trigger": 58.0,
+   "caught_by": []
+  },
+  {
+   "start": "2019-06-27",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 10.8,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2019-07-01",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 18.8,
+   "days": 8,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 8,
+   "trigger_days": "7",
+   "gained_at_trigger": 16.2,
+   "left_after_trigger": 2.3,
+   "caught_by": []
+  },
+  {
+   "start": "2019-07-16",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 14.2,
+   "days": 4,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2019-07-27",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 26.4,
+   "days": 12,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 8,
+   "trigger_days": "5",
+   "gained_at_trigger": 9.8,
+   "left_after_trigger": 15.1,
+   "caught_by": [
+    "WR"
+   ]
+  },
+  {
+   "start": "2019-08-29",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 11.9,
+   "days": 5,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 10,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2019-10-24",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 28.5,
+   "days": 3,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "RSI bullish divergence",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "1",
+   "gained_at_trigger": 16.5,
+   "left_after_trigger": 10.3,
+   "caught_by": []
+  },
+  {
+   "start": "2019-11-24",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 12.2,
+   "days": 5,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 5,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2019-12-17",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 56.7,
+   "days": 59,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "RSI bullish divergence",
+    "at an active daily bullish FVG/OB",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 7,
+   "trigger_days": "5",
+   "gained_at_trigger": 13.6,
+   "left_after_trigger": 38.0,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2020-03-12",
+   "cell": "BULLISH",
+   "half": "2019-26",
+   "pct": 16.1,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2020-03-16",
+   "cell": "BULLISH",
+   "half": "2019-26",
+   "pct": 34.5,
+   "days": 8,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 9,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2020-03-29",
+   "cell": "BULLISH",
+   "half": "2019-26",
+   "pct": 25.5,
+   "days": 10,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 5,
+   "trigger_days": "8",
+   "gained_at_trigger": 25.2,
+   "left_after_trigger": 0.2,
+   "caught_by": []
+  },
+  {
+   "start": "2020-04-15",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 51.1,
+   "days": 22,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "below the daily EMA50"
+   ],
+   "n_factors": 3,
+   "trigger_days": "8",
+   "gained_at_trigger": 13.1,
+   "left_after_trigger": 33.6,
+   "caught_by": []
+  },
+  {
+   "start": "2020-05-11",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 14.3,
+   "days": 3,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "above the daily EMA200"
+   ],
+   "n_factors": 6,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2020-05-24",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 17.0,
+   "days": 8,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "daily structure still bearish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 3,
+   "trigger_days": "8",
+   "gained_at_trigger": 17.0,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2020-06-27",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 36.5,
+   "days": 51,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "sweep: took the 20-day low, closed back above",
+    "volatility squeeze (20-day width in the lowest 20%)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": "9",
+   "gained_at_trigger": 3.8,
+   "left_after_trigger": 31.6,
+   "caught_by": []
+  },
+  {
+   "start": "2020-09-08",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 89.3,
+   "days": 77,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "RSI bullish divergence",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 9,
+   "trigger_days": "6",
+   "gained_at_trigger": 5.4,
+   "left_after_trigger": 79.5,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2020-11-27",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 137.1,
+   "days": 42,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": "3",
+   "gained_at_trigger": 14.8,
+   "left_after_trigger": 106.4,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2021-01-12",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 15.0,
+   "days": 2,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "3+ down closes in a row",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2021-01-27",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 89.0,
+   "days": 25,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 7,
+   "trigger_days": "10",
+   "gained_at_trigger": 29.1,
+   "left_after_trigger": 46.4,
+   "caught_by": []
+  },
+  {
+   "start": "2021-02-28",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 35.2,
+   "days": 13,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 8,
+   "trigger_days": "9",
+   "gained_at_trigger": 21.4,
+   "left_after_trigger": 11.4,
+   "caught_by": []
+  },
+  {
+   "start": "2021-03-25",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 23.8,
+   "days": 19,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 4,
+   "trigger_days": "16",
+   "gained_at_trigger": 16.4,
+   "left_after_trigger": 6.4,
+   "caught_by": []
+  },
+  {
+   "start": "2021-04-25",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 20.1,
+   "days": 13,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 11,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2021-05-19",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 10.5,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 9,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2021-05-23",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 13.3,
+   "days": 3,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 7,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2021-05-29",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 13.2,
+   "days": 5,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "RSI bullish divergence",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2021-06-08",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 21.3,
+   "days": 6,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "5",
+   "gained_at_trigger": 16.8,
+   "left_after_trigger": 3.9,
+   "caught_by": [
+    "S1"
+   ]
+  },
+  {
+   "start": "2021-06-25",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 13.6,
+   "days": 4,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI bullish divergence",
+    "at an active daily bullish FVG/OB",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": "4",
+   "gained_at_trigger": 13.6,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2021-07-20",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 77.0,
+   "days": 48,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 7,
+   "trigger_days": "3",
+   "gained_at_trigger": 13.1,
+   "left_after_trigger": 56.5,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2021-09-21",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 62.6,
+   "days": 29,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 9,
+   "trigger_days": "10",
+   "gained_at_trigger": 18.7,
+   "left_after_trigger": 37.0,
+   "caught_by": []
+  },
+  {
+   "start": "2021-10-27",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 15.6,
+   "days": 12,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": "6",
+   "gained_at_trigger": 8.2,
+   "left_after_trigger": 6.8,
+   "caught_by": []
+  },
+  {
+   "start": "2021-12-17",
+   "cell": "BEARISH",
+   "half": "2019-26",
+   "pct": 10.0,
+   "days": 6,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI bullish divergence",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "6",
+   "gained_at_trigger": 10.0,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2022-01-22",
+   "cell": "BEARISH",
+   "half": "2019-26",
+   "pct": 27.0,
+   "days": 24,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 7,
+   "trigger_days": "13",
+   "gained_at_trigger": 18.5,
+   "left_after_trigger": 7.2,
+   "caught_by": []
+  },
+  {
+   "start": "2022-02-21",
+   "cell": "BEARISH",
+   "half": "2019-26",
+   "pct": 19.9,
+   "days": 8,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2022-03-07",
+   "cell": "BEARISH",
+   "half": "2019-26",
+   "pct": 24.8,
+   "days": 22,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 4,
+   "trigger_days": "16",
+   "gained_at_trigger": 12.9,
+   "left_after_trigger": 10.6,
+   "caught_by": []
+  },
+  {
+   "start": "2022-05-27",
+   "cell": "BEARISH",
+   "half": "2019-26",
+   "pct": 11.1,
+   "days": 4,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI bullish divergence",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": "3",
+   "gained_at_trigger": 11.0,
+   "left_after_trigger": 0.1,
+   "caught_by": []
+  },
+  {
+   "start": "2022-06-18",
+   "cell": "LEANING UP",
+   "half": "2019-26",
+   "pct": 13.3,
+   "days": 7,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 7,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2022-07-02",
+   "cell": "LEANING UP",
+   "half": "2019-26",
+   "pct": 12.6,
+   "days": 5,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "5",
+   "gained_at_trigger": 12.6,
+   "left_after_trigger": 0.0,
+   "caught_by": []
+  },
+  {
+   "start": "2022-07-12",
+   "cell": "LEANING UP",
+   "half": "2019-26",
+   "pct": 26.6,
+   "days": 32,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": "6",
+   "gained_at_trigger": 16.1,
+   "left_after_trigger": 9.0,
+   "caught_by": [
+    "S4"
+   ]
+  },
+  {
+   "start": "2022-09-06",
+   "cell": "LEANING UP",
+   "half": "2019-26",
+   "pct": 19.2,
+   "days": 6,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": "3",
+   "gained_at_trigger": 13.7,
+   "left_after_trigger": 4.8,
+   "caught_by": []
+  },
+  {
+   "start": "2022-09-21",
+   "cell": "LEANING UP",
+   "half": "2019-26",
+   "pct": 15.4,
+   "days": 45,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI bullish divergence",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "13",
+   "gained_at_trigger": 10.2,
+   "left_after_trigger": 4.7,
+   "caught_by": [
+    "S4",
+    "S4"
+   ]
+  },
+  {
+   "start": "2022-11-09",
+   "cell": "LEANING UP",
+   "half": "2019-26",
+   "pct": 10.5,
+   "days": 1,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2022-11-21",
+   "cell": "BULLISH",
+   "half": "2019-26",
+   "pct": 57.6,
+   "days": 91,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "RSI bullish divergence",
+    "sweep: took the 20-day low, closed back above",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 7,
+   "trigger_days": "9",
+   "gained_at_trigger": 8.9,
+   "left_after_trigger": 44.7,
+   "caught_by": [
+    "TH"
+   ]
+  },
+  {
+   "start": "2023-03-10",
+   "cell": "BULLISH",
+   "half": "2019-26",
+   "pct": 50.8,
+   "days": 35,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 12,
+   "trigger_days": "3",
+   "gained_at_trigger": 19.7,
+   "left_after_trigger": 26.0,
+   "caught_by": []
+  },
+  {
+   "start": "2023-06-14",
+   "cell": "BULLISH",
+   "half": "2019-26",
+   "pct": 25.2,
+   "days": 29,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": "3",
+   "gained_at_trigger": 5.5,
+   "left_after_trigger": 18.7,
+   "caught_by": [
+    "WR"
+   ]
+  },
+  {
+   "start": "2023-09-11",
+   "cell": "BULLISH",
+   "half": "2019-26",
+   "pct": 86.8,
+   "days": 119,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 7,
+   "trigger_days": "3",
+   "gained_at_trigger": 5.5,
+   "left_after_trigger": 77.1,
+   "caught_by": [
+    "WR",
+    "S4"
+   ]
+  },
+  {
+   "start": "2024-01-22",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 85.0,
+   "days": 51,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 6,
+   "trigger_days": "16",
+   "gained_at_trigger": 12.2,
+   "left_after_trigger": 64.9,
+   "caught_by": []
+  },
+  {
+   "start": "2024-03-19",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 15.7,
+   "days": 20,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": "6",
+   "gained_at_trigger": 12.9,
+   "left_after_trigger": 2.5,
+   "caught_by": []
+  },
+  {
+   "start": "2024-05-01",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 22.6,
+   "days": 19,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 11,
+   "trigger_days": "14",
+   "gained_at_trigger": 13.7,
+   "left_after_trigger": 7.8,
+   "caught_by": []
+  },
+  {
+   "start": "2024-07-07",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 22.3,
+   "days": 21,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "RSI bullish divergence",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "8",
+   "gained_at_trigger": 16.0,
+   "left_after_trigger": 5.4,
+   "caught_by": []
+  },
+  {
+   "start": "2024-08-05",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 19.0,
+   "days": 20,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 10,
+   "trigger_days": "18",
+   "gained_at_trigger": 18.6,
+   "left_after_trigger": 0.3,
+   "caught_by": [
+    "S1"
+   ]
+  },
+  {
+   "start": "2024-09-06",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 96.8,
+   "days": 102,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "6",
+   "gained_at_trigger": 7.8,
+   "left_after_trigger": 82.6,
+   "caught_by": [
+    "S1",
+    "WR"
+   ]
+  },
+  {
+   "start": "2024-12-30",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 14.6,
+   "days": 22,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "sweep: took the 20-day low, closed back above",
+    "weekly structure bullish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 5,
+   "trigger_days": "7",
+   "gained_at_trigger": 10.4,
+   "left_after_trigger": 3.8,
+   "caught_by": []
+  },
+  {
+   "start": "2025-02-26",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 12.1,
+   "days": 4,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "weekly structure bullish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 10,
+   "trigger_days": null,
+   "gained_at_trigger": null,
+   "left_after_trigger": null,
+   "caught_by": []
+  },
+  {
+   "start": "2025-03-10",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 11.4,
+   "days": 14,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "RSI bullish divergence",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "at an active weekly bullish FVG/OB",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 10,
+   "trigger_days": "9",
+   "gained_at_trigger": 10.6,
+   "left_after_trigger": 0.7,
+   "caught_by": [
+    "S1"
+   ]
+  },
+  {
+   "start": "2025-04-08",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 61.8,
+   "days": 127,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": "13",
+   "gained_at_trigger": 14.8,
+   "left_after_trigger": 41.0,
+   "caught_by": [
+    "S1",
+    "WR"
+   ]
+  },
+  {
+   "start": "2025-08-31",
+   "cell": "NEUTRAL",
+   "half": "2019-26",
+   "pct": 15.2,
+   "days": 36,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "at an active daily bullish FVG/OB",
+    "at the weekly support band (21W EMA / 20W SMA)",
+    "daily structure still bearish",
+    "below the daily EMA50",
+    "above the daily EMA200"
+   ],
+   "n_factors": 6,
+   "trigger_days": "10",
+   "gained_at_trigger": 5.3,
+   "left_after_trigger": 9.4,
+   "caught_by": []
+  },
+  {
+   "start": "2025-11-22",
+   "cell": "BEARISH",
+   "half": "2019-26",
+   "pct": 14.5,
+   "days": 53,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "3+ down closes in a row",
+    "hammer / long lower wick (50%+ of the range)",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "11",
+   "gained_at_trigger": 10.4,
+   "left_after_trigger": 3.7,
+   "caught_by": []
+  },
+  {
+   "start": "2026-02-05",
+   "cell": "LEANING UP",
+   "half": "2019-26",
+   "pct": 19.2,
+   "days": 39,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active daily bullish FVG/OB",
+    "volume 1.5x+ (capitulation / absorption)",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 8,
+   "trigger_days": "27",
+   "gained_at_trigger": 15.8,
+   "left_after_trigger": 3.0,
+   "caught_by": []
+  },
+  {
+   "start": "2026-03-29",
+   "cell": "LEANING UP",
+   "half": "2019-26",
+   "pct": 24.6,
+   "days": 42,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "sweep: took the 20-day low, closed back above",
+    "at an active daily bullish FVG/OB",
+    "3+ down closes in a row",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 7,
+   "trigger_days": "9",
+   "gained_at_trigger": 9.1,
+   "left_after_trigger": 14.3,
+   "caught_by": []
+  },
+  {
+   "start": "2026-06-30",
+   "cell": "LEANING UP",
+   "half": "2019-26",
+   "pct": 47.9,
+   "days": 83,
+   "factors": [
+    "pullback 10%+ from the 60-day high",
+    "pullback 20%+ from the 60-day high",
+    "RSI(14) under 35 (oversold)",
+    "at an active weekly bullish FVG/OB",
+    "daily structure still bearish",
+    "below the daily EMA50"
+   ],
+   "n_factors": 6,
+   "trigger_days": "14",
+   "gained_at_trigger": 11.0,
+   "left_after_trigger": 33.3,
+   "caught_by": []
+  }
+ ],
+ "trigger": {
+  "moves_with_a_choch_bos": 93,
+  "of": 139,
+  "median_days": 8.0,
+  "median_gained": 14.6,
+  "median_left": 14.3,
+  "share_10_left": 57
+ },
+ "by_cell": [
+  {
+   "cell": "BEARISH",
+   "moves": 18,
+   "caught": 1,
+   "median_pct": 19.7
+  },
+  {
+   "cell": "BULLISH",
+   "moves": 10,
+   "caught": 5,
+   "median_pct": 42.65
+  },
+  {
+   "cell": "LEANING UP",
+   "moves": 15,
+   "caught": 3,
+   "median_pct": 19.2
+  },
+  {
+   "cell": "NEUTRAL",
+   "moves": 77,
+   "caught": 17,
+   "median_pct": 28.5
+  },
+  {
+   "cell": "none",
+   "moves": 19,
+   "caught": 2,
+   "median_pct": 23.4
+  }
+ ],
+ "caught_vs_missed_factors": {
+  "pullback 10%+ from the 60-day high": {
+   "caught": 100,
+   "missed": 97
+  },
+  "pullback 20%+ from the 60-day high": {
+   "caught": 79,
+   "missed": 70
+  },
+  "RSI(14) under 35 (oversold)": {
+   "caught": 54,
+   "missed": 42
+  },
+  "RSI bullish divergence": {
+   "caught": 18,
+   "missed": 6
+  },
+  "sweep: took the 20-day low, closed back above": {
+   "caught": 18,
+   "missed": 13
+  },
+  "at an active daily bullish FVG/OB": {
+   "caught": 57,
+   "missed": 57
+  },
+  "at an active weekly bullish FVG/OB": {
+   "caught": 46,
+   "missed": 41
+  },
+  "at the weekly support band (21W EMA / 20W SMA)": {
+   "caught": 25,
+   "missed": 17
+  },
+  "volume 1.5x+ (capitulation / absorption)": {
+   "caught": 36,
+   "missed": 50
+  },
+  "volatility squeeze (20-day width in the lowest 20%)": {
+   "caught": 4,
+   "missed": 3
+  },
+  "3+ down closes in a row": {
+   "caught": 43,
+   "missed": 44
+  },
+  "hammer / long lower wick (50%+ of the range)": {
+   "caught": 25,
+   "missed": 17
+  },
+  "daily structure still bearish": {
+   "caught": 89,
+   "missed": 76
+  },
+  "weekly structure bullish": {
+   "caught": 50,
+   "missed": 51
+  },
+  "below the daily EMA50": {
+   "caught": 93,
+   "missed": 72
+  },
+  "above the daily EMA200": {
+   "caught": 36,
+   "missed": 50
+  }
+ },
+ "timeline": {
+  "-20": {
+   "price_vs_low": 17.4,
+   "vol_x": 0.9,
+   "rsi": 52.4
+  },
+  "-10": {
+   "price_vs_low": 13.5,
+   "vol_x": 0.93,
+   "rsi": 49.8
+  },
+  "-5": {
+   "price_vs_low": 12.1,
+   "vol_x": 0.93,
+   "rsi": 46.6
+  },
+  "-3": {
+   "price_vs_low": 10.4,
+   "vol_x": 0.87,
+   "rsi": 45.7
+  },
+  "-1": {
+   "price_vs_low": 4.8,
+   "vol_x": 1.06,
+   "rsi": 40.7
+  },
+  "0": {
+   "price_vs_low": 0.0,
+   "vol_x": 1.44,
+   "rsi": 36.2
+  },
+  "1": {
+   "price_vs_low": 4.8,
+   "vol_x": 1.18,
+   "rsi": 43.4
+  },
+  "3": {
+   "price_vs_low": 8.5,
+   "vol_x": 0.8,
+   "rsi": 47.0
+  },
+  "5": {
+   "price_vs_low": 9.8,
+   "vol_x": 0.79,
+   "rsi": 48.5
+  },
+  "10": {
+   "price_vs_low": 9.6,
+   "vol_x": 0.81,
+   "rsi": 50.8
+  },
+  "20": {
+   "price_vs_low": 11.2,
+   "vol_x": 0.84,
+   "rsi": 50.9
+  }
+ },
+ "ingredients": [
+  "RSI bullish divergence"
+ ],
+ "confluence": {
+  "0+ 2011-18": {
+   "days": 2225,
+   "upfirst": 59,
+   "at_lows": 100
+  },
+  "0+ 2019-26": {
+   "days": 2894,
+   "upfirst": 56,
+   "at_lows": 100
+  },
+  "1+ 2011-18": {
+   "days": 15,
+   "upfirst": 53,
+   "at_lows": 2
+  },
+  "1+ 2019-26": {
+   "days": 29,
+   "upfirst": 79,
+   "at_lows": 17
+  }
+ }
+}

@@ -1,0 +1,1744 @@
+{
+ "doc": "Long rules built from the up-move anatomy (2026-12-07). Finding: dip conditions (oversold, sweep, volume spike, zone\ntouch, 3+ red days) are present at most lows but equally at dips that keep falling, so they set the stage only; the edge\nmust come from how the turn is CONFIRMED. Family \"DIP\": the stage + an early confirmation, in the halving bull phase.\n  Stage (within the last 10 days): close P%+ below the 60-day high close, and k+ exhaustion signs on some day in the window:\n         RSI(14) < 35 | took the 20-day low and closed back above | 1.5x+ volume on a down close | at an active daily or\n         weekly bullish FVG/OB | RSI bullish divergence\n  Trigger: A close above the HIGH of the lowest-close day of the window (the low day is reclaimed)\n           B close above the highest high of the last 3 days\n           C first daily CHoCH/BOS up (the old way, for comparison)\n           D close above the 10-day EMA after the low, with the low 2+ days old\n  Stop: a close below the lowest low of the window (the dip low), plus the 8% safety order.\nMETHOD: every combination is run; the best is PICKED ON 2011-18 ONLY (edge vs matched random, 10+ trades); 2019-26 is the\nuntouched exam. Then the pick goes through the live filter and into the system score.",
+ "grid": {
+  "(10, 1, 'A')": {
+   "raw": {
+    "2011-18": {
+     "n": 32,
+     "win": 66,
+     "rand": 77,
+     "edge": -12,
+     "z": -1.6,
+     "stop": 17.4
+    },
+    "2019-26": {
+     "n": 57,
+     "win": 61,
+     "rand": 61,
+     "edge": 0,
+     "z": 0.1,
+     "stop": 7.9
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 23,
+     "win": 61,
+     "rand": 73,
+     "edge": -12,
+     "z": -1.3,
+     "stop": 14.8
+    },
+    "2019-26": {
+     "n": 57,
+     "win": 61,
+     "rand": 61,
+     "edge": 0,
+     "z": 0.1,
+     "stop": 7.9
+    }
+   }
+  },
+  "(10, 1, 'B')": {
+   "raw": {
+    "2011-18": {
+     "n": 44,
+     "win": 77,
+     "rand": 80,
+     "edge": -3,
+     "z": -0.5,
+     "stop": 23.4
+    },
+    "2019-26": {
+     "n": 58,
+     "win": 67,
+     "rand": 67,
+     "edge": 0,
+     "z": 0.0,
+     "stop": 11.1
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 28,
+     "win": 71,
+     "rand": 76,
+     "edge": -4,
+     "z": -0.5,
+     "stop": 16.3
+    },
+    "2019-26": {
+     "n": 54,
+     "win": 65,
+     "rand": 66,
+     "edge": -1,
+     "z": -0.2,
+     "stop": 10.4
+    }
+   }
+  },
+  "(10, 1, 'C')": {
+   "raw": {
+    "2011-18": {
+     "n": 28,
+     "win": 82,
+     "rand": 83,
+     "edge": -1,
+     "z": -0.1,
+     "stop": 29.6
+    },
+    "2019-26": {
+     "n": 41,
+     "win": 68,
+     "rand": 70,
+     "edge": -2,
+     "z": -0.2,
+     "stop": 12.0
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 15,
+     "win": 80,
+     "rand": 79,
+     "edge": 1,
+     "z": 0.1,
+     "stop": 14.3
+    },
+    "2019-26": {
+     "n": 39,
+     "win": 67,
+     "rand": 69,
+     "edge": -3,
+     "z": -0.4,
+     "stop": 11.3
+    }
+   }
+  },
+  "(10, 1, 'D')": {
+   "raw": {
+    "2011-18": {
+     "n": 33,
+     "win": 70,
+     "rand": 77,
+     "edge": -8,
+     "z": -1.1,
+     "stop": 20.6
+    },
+    "2019-26": {
+     "n": 53,
+     "win": 64,
+     "rand": 65,
+     "edge": -1,
+     "z": -0.2,
+     "stop": 10.6
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 23,
+     "win": 65,
+     "rand": 73,
+     "edge": -8,
+     "z": -0.8,
+     "stop": 10.8
+    },
+    "2019-26": {
+     "n": 51,
+     "win": 63,
+     "rand": 65,
+     "edge": -2,
+     "z": -0.3,
+     "stop": 10.4
+    }
+   }
+  },
+  "(10, 2, 'A')": {
+   "raw": {
+    "2011-18": {
+     "n": 25,
+     "win": 68,
+     "rand": 79,
+     "edge": -11,
+     "z": -1.3,
+     "stop": 21.6
+    },
+    "2019-26": {
+     "n": 46,
+     "win": 59,
+     "rand": 63,
+     "edge": -4,
+     "z": -0.6,
+     "stop": 8.7
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 16,
+     "win": 62,
+     "rand": 73,
+     "edge": -11,
+     "z": -1.0,
+     "stop": 16.5
+    },
+    "2019-26": {
+     "n": 46,
+     "win": 59,
+     "rand": 63,
+     "edge": -4,
+     "z": -0.6,
+     "stop": 8.7
+    }
+   }
+  },
+  "(10, 2, 'B')": {
+   "raw": {
+    "2011-18": {
+     "n": 30,
+     "win": 80,
+     "rand": 83,
+     "edge": -3,
+     "z": -0.4,
+     "stop": 30.2
+    },
+    "2019-26": {
+     "n": 46,
+     "win": 65,
+     "rand": 69,
+     "edge": -3,
+     "z": -0.5,
+     "stop": 13.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 15,
+     "win": 73,
+     "rand": 77,
+     "edge": -4,
+     "z": -0.4,
+     "stop": 18.0
+    },
+    "2019-26": {
+     "n": 42,
+     "win": 62,
+     "rand": 67,
+     "edge": -5,
+     "z": -0.8,
+     "stop": 11.7
+    }
+   }
+  },
+  "(10, 2, 'C')": {
+   "raw": {
+    "2011-18": {
+     "n": 16,
+     "win": 88,
+     "rand": 85,
+     "edge": 2,
+     "z": 0.3,
+     "stop": 48.8
+    },
+    "2019-26": {
+     "n": 29,
+     "win": 69,
+     "rand": 72,
+     "edge": -3,
+     "z": -0.4,
+     "stop": 15.0
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 5,
+     "win": 80,
+     "rand": 78,
+     "edge": 2,
+     "z": 0.1,
+     "stop": 20.1
+    },
+    "2019-26": {
+     "n": 26,
+     "win": 65,
+     "rand": 71,
+     "edge": -6,
+     "z": -0.7,
+     "stop": 14.2
+    }
+   }
+  },
+  "(10, 2, 'D')": {
+   "raw": {
+    "2011-18": {
+     "n": 25,
+     "win": 72,
+     "rand": 80,
+     "edge": -8,
+     "z": -1.0,
+     "stop": 23.7
+    },
+    "2019-26": {
+     "n": 43,
+     "win": 60,
+     "rand": 67,
+     "edge": -6,
+     "z": -0.9,
+     "stop": 11.3
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 15,
+     "win": 67,
+     "rand": 74,
+     "edge": -7,
+     "z": -0.7,
+     "stop": 16.1
+    },
+    "2019-26": {
+     "n": 41,
+     "win": 59,
+     "rand": 66,
+     "edge": -8,
+     "z": -1.1,
+     "stop": 10.9
+    }
+   }
+  },
+  "(10, 3, 'A')": {
+   "raw": {
+    "2011-18": {
+     "n": 14,
+     "win": 71,
+     "rand": 80,
+     "edge": -9,
+     "z": -0.8,
+     "stop": 19.8
+    },
+    "2019-26": {
+     "n": 29,
+     "win": 62,
+     "rand": 63,
+     "edge": -1,
+     "z": -0.2,
+     "stop": 8.8
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 10,
+     "win": 60,
+     "rand": 77,
+     "edge": -17,
+     "z": -1.3,
+     "stop": 17.2
+    },
+    "2019-26": {
+     "n": 29,
+     "win": 62,
+     "rand": 63,
+     "edge": -1,
+     "z": -0.2,
+     "stop": 8.8
+    }
+   }
+  },
+  "(10, 3, 'B')": {
+   "raw": {
+    "2011-18": {
+     "n": 14,
+     "win": 86,
+     "rand": 83,
+     "edge": 3,
+     "z": 0.3,
+     "stop": 26.3
+    },
+    "2019-26": {
+     "n": 26,
+     "win": 58,
+     "rand": 67,
+     "edge": -10,
+     "z": -1.1,
+     "stop": 12.7
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 8,
+     "win": 88,
+     "rand": 79,
+     "edge": 8,
+     "z": 0.6,
+     "stop": 18.1
+    },
+    "2019-26": {
+     "n": 25,
+     "win": 56,
+     "rand": 67,
+     "edge": -11,
+     "z": -1.2,
+     "stop": 12.1
+    }
+   }
+  },
+  "(10, 3, 'C')": {
+   "raw": {
+    "2011-18": {
+     "n": 6,
+     "win": 83,
+     "rand": 84,
+     "edge": -1,
+     "z": -0.0,
+     "stop": 37.0
+    },
+    "2019-26": {
+     "n": 14,
+     "win": 71,
+     "rand": 71,
+     "edge": 0,
+     "z": 0.0,
+     "stop": 12.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 3,
+     "win": 100,
+     "rand": 79,
+     "edge": 21,
+     "z": 0.9,
+     "stop": 20.1
+    },
+    "2019-26": {
+     "n": 14,
+     "win": 71,
+     "rand": 71,
+     "edge": 0,
+     "z": 0.0,
+     "stop": 12.4
+    }
+   }
+  },
+  "(10, 3, 'D')": {
+   "raw": {
+    "2011-18": {
+     "n": 13,
+     "win": 77,
+     "rand": 83,
+     "edge": -6,
+     "z": -0.6,
+     "stop": 25.9
+    },
+    "2019-26": {
+     "n": 28,
+     "win": 54,
+     "rand": 66,
+     "edge": -13,
+     "z": -1.5,
+     "stop": 10.8
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 7,
+     "win": 71,
+     "rand": 78,
+     "edge": -7,
+     "z": -0.4,
+     "stop": 18.3
+    },
+    "2019-26": {
+     "n": 27,
+     "win": 52,
+     "rand": 66,
+     "edge": -14,
+     "z": -1.6,
+     "stop": 10.8
+    }
+   }
+  },
+  "(15, 1, 'A')": {
+   "raw": {
+    "2011-18": {
+     "n": 27,
+     "win": 67,
+     "rand": 79,
+     "edge": -12,
+     "z": -1.6,
+     "stop": 21.6
+    },
+    "2019-26": {
+     "n": 40,
+     "win": 57,
+     "rand": 64,
+     "edge": -7,
+     "z": -0.9,
+     "stop": 9.2
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 18,
+     "win": 61,
+     "rand": 75,
+     "edge": -13,
+     "z": -1.3,
+     "stop": 16.5
+    },
+    "2019-26": {
+     "n": 40,
+     "win": 57,
+     "rand": 64,
+     "edge": -7,
+     "z": -0.9,
+     "stop": 9.2
+    }
+   }
+  },
+  "(15, 1, 'B')": {
+   "raw": {
+    "2011-18": {
+     "n": 35,
+     "win": 74,
+     "rand": 81,
+     "edge": -7,
+     "z": -1.0,
+     "stop": 23.7
+    },
+    "2019-26": {
+     "n": 41,
+     "win": 66,
+     "rand": 70,
+     "edge": -4,
+     "z": -0.6,
+     "stop": 13.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 22,
+     "win": 73,
+     "rand": 77,
+     "edge": -4,
+     "z": -0.4,
+     "stop": 17.5
+    },
+    "2019-26": {
+     "n": 38,
+     "win": 63,
+     "rand": 69,
+     "edge": -6,
+     "z": -0.9,
+     "stop": 13.4
+    }
+   }
+  },
+  "(15, 1, 'C')": {
+   "raw": {
+    "2011-18": {
+     "n": 21,
+     "win": 81,
+     "rand": 83,
+     "edge": -2,
+     "z": -0.3,
+     "stop": 29.2
+    },
+    "2019-26": {
+     "n": 29,
+     "win": 69,
+     "rand": 72,
+     "edge": -3,
+     "z": -0.4,
+     "stop": 14.2
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 12,
+     "win": 83,
+     "rand": 79,
+     "edge": 4,
+     "z": 0.4,
+     "stop": 16.7
+    },
+    "2019-26": {
+     "n": 28,
+     "win": 68,
+     "rand": 72,
+     "edge": -4,
+     "z": -0.4,
+     "stop": 14.2
+    }
+   }
+  },
+  "(15, 1, 'D')": {
+   "raw": {
+    "2011-18": {
+     "n": 28,
+     "win": 75,
+     "rand": 79,
+     "edge": -4,
+     "z": -0.5,
+     "stop": 22.6
+    },
+    "2019-26": {
+     "n": 36,
+     "win": 61,
+     "rand": 70,
+     "edge": -9,
+     "z": -1.1,
+     "stop": 11.8
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 18,
+     "win": 72,
+     "rand": 74,
+     "edge": -2,
+     "z": -0.2,
+     "stop": 16.5
+    },
+    "2019-26": {
+     "n": 34,
+     "win": 59,
+     "rand": 69,
+     "edge": -10,
+     "z": -1.3,
+     "stop": 11.5
+    }
+   }
+  },
+  "(15, 2, 'A')": {
+   "raw": {
+    "2011-18": {
+     "n": 21,
+     "win": 67,
+     "rand": 81,
+     "edge": -14,
+     "z": -1.7,
+     "stop": 26.2
+    },
+    "2019-26": {
+     "n": 33,
+     "win": 64,
+     "rand": 68,
+     "edge": -4,
+     "z": -0.5,
+     "stop": 11.0
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 12,
+     "win": 58,
+     "rand": 76,
+     "edge": -17,
+     "z": -1.4,
+     "stop": 17.4
+    },
+    "2019-26": {
+     "n": 33,
+     "win": 64,
+     "rand": 68,
+     "edge": -4,
+     "z": -0.5,
+     "stop": 11.0
+    }
+   }
+  },
+  "(15, 2, 'B')": {
+   "raw": {
+    "2011-18": {
+     "n": 24,
+     "win": 75,
+     "rand": 83,
+     "edge": -8,
+     "z": -1.1,
+     "stop": 30.9
+    },
+    "2019-26": {
+     "n": 34,
+     "win": 65,
+     "rand": 72,
+     "edge": -7,
+     "z": -1.0,
+     "stop": 15.0
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 11,
+     "win": 73,
+     "rand": 78,
+     "edge": -5,
+     "z": -0.4,
+     "stop": 18.3
+    },
+    "2019-26": {
+     "n": 31,
+     "win": 61,
+     "rand": 71,
+     "edge": -10,
+     "z": -1.2,
+     "stop": 14.6
+    }
+   }
+  },
+  "(15, 2, 'C')": {
+   "raw": {
+    "2011-18": {
+     "n": 12,
+     "win": 83,
+     "rand": 84,
+     "edge": -1,
+     "z": -0.1,
+     "stop": 48.8
+    },
+    "2019-26": {
+     "n": 23,
+     "win": 70,
+     "rand": 73,
+     "edge": -4,
+     "z": -0.4,
+     "stop": 15.0
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 4,
+     "win": 75,
+     "rand": 76,
+     "edge": -1,
+     "z": -0.0,
+     "stop": 20.3
+    },
+    "2019-26": {
+     "n": 21,
+     "win": 67,
+     "rand": 72,
+     "edge": -6,
+     "z": -0.6,
+     "stop": 15.0
+    }
+   }
+  },
+  "(15, 2, 'D')": {
+   "raw": {
+    "2011-18": {
+     "n": 22,
+     "win": 73,
+     "rand": 81,
+     "edge": -8,
+     "z": -1.0,
+     "stop": 24.8
+    },
+    "2019-26": {
+     "n": 32,
+     "win": 59,
+     "rand": 71,
+     "edge": -11,
+     "z": -1.4,
+     "stop": 12.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 12,
+     "win": 67,
+     "rand": 75,
+     "edge": -9,
+     "z": -0.7,
+     "stop": 17.5
+    },
+    "2019-26": {
+     "n": 30,
+     "win": 57,
+     "rand": 70,
+     "edge": -13,
+     "z": -1.6,
+     "stop": 11.8
+    }
+   }
+  },
+  "(15, 3, 'A')": {
+   "raw": {
+    "2011-18": {
+     "n": 12,
+     "win": 67,
+     "rand": 81,
+     "edge": -14,
+     "z": -1.3,
+     "stop": 22.2
+    },
+    "2019-26": {
+     "n": 23,
+     "win": 70,
+     "rand": 67,
+     "edge": 3,
+     "z": 0.3,
+     "stop": 9.7
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 8,
+     "win": 50,
+     "rand": 77,
+     "edge": -27,
+     "z": -1.9,
+     "stop": 17.7
+    },
+    "2019-26": {
+     "n": 23,
+     "win": 70,
+     "rand": 67,
+     "edge": 3,
+     "z": 0.3,
+     "stop": 9.7
+    }
+   }
+  },
+  "(15, 3, 'B')": {
+   "raw": {
+    "2011-18": {
+     "n": 12,
+     "win": 83,
+     "rand": 84,
+     "edge": -1,
+     "z": -0.1,
+     "stop": 30.8
+    },
+    "2019-26": {
+     "n": 22,
+     "win": 64,
+     "rand": 70,
+     "edge": -7,
+     "z": -0.7,
+     "stop": 13.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 6,
+     "win": 83,
+     "rand": 80,
+     "edge": 3,
+     "z": 0.2,
+     "stop": 19.4
+    },
+    "2019-26": {
+     "n": 21,
+     "win": 62,
+     "rand": 70,
+     "edge": -8,
+     "z": -0.8,
+     "stop": 13.4
+    }
+   }
+  },
+  "(15, 3, 'C')": {
+   "raw": {
+    "2011-18": {
+     "n": 5,
+     "win": 80,
+     "rand": 83,
+     "edge": -3,
+     "z": -0.2,
+     "stop": 53.3
+    },
+    "2019-26": {
+     "n": 14,
+     "win": 71,
+     "rand": 71,
+     "edge": 0,
+     "z": 0.0,
+     "stop": 12.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 2,
+     "win": 100,
+     "rand": 74,
+     "edge": 26,
+     "z": 0.8,
+     "stop": 20.3
+    },
+    "2019-26": {
+     "n": 14,
+     "win": 71,
+     "rand": 71,
+     "edge": 0,
+     "z": 0.0,
+     "stop": 12.4
+    }
+   }
+  },
+  "(15, 3, 'D')": {
+   "raw": {
+    "2011-18": {
+     "n": 12,
+     "win": 75,
+     "rand": 84,
+     "edge": -9,
+     "z": -0.8,
+     "stop": 30.4
+    },
+    "2019-26": {
+     "n": 22,
+     "win": 59,
+     "rand": 70,
+     "edge": -11,
+     "z": -1.1,
+     "stop": 11.8
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 6,
+     "win": 67,
+     "rand": 79,
+     "edge": -12,
+     "z": -0.7,
+     "stop": 18.1
+    },
+    "2019-26": {
+     "n": 21,
+     "win": 57,
+     "rand": 69,
+     "edge": -12,
+     "z": -1.2,
+     "stop": 11.6
+    }
+   }
+  },
+  "(20, 1, 'A')": {
+   "raw": {
+    "2011-18": {
+     "n": 25,
+     "win": 68,
+     "rand": 79,
+     "edge": -11,
+     "z": -1.4,
+     "stop": 18.0
+    },
+    "2019-26": {
+     "n": 27,
+     "win": 67,
+     "rand": 67,
+     "edge": 0,
+     "z": -0.0,
+     "stop": 13.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 17,
+     "win": 65,
+     "rand": 74,
+     "edge": -10,
+     "z": -0.9,
+     "stop": 16.1
+    },
+    "2019-26": {
+     "n": 27,
+     "win": 67,
+     "rand": 67,
+     "edge": 0,
+     "z": -0.0,
+     "stop": 13.4
+    }
+   }
+  },
+  "(20, 1, 'B')": {
+   "raw": {
+    "2011-18": {
+     "n": 27,
+     "win": 74,
+     "rand": 81,
+     "edge": -7,
+     "z": -1.0,
+     "stop": 23.7
+    },
+    "2019-26": {
+     "n": 27,
+     "win": 78,
+     "rand": 71,
+     "edge": 6,
+     "z": 0.7,
+     "stop": 14.6
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 16,
+     "win": 75,
+     "rand": 76,
+     "edge": -1,
+     "z": -0.1,
+     "stop": 18.1
+    },
+    "2019-26": {
+     "n": 26,
+     "win": 77,
+     "rand": 71,
+     "edge": 6,
+     "z": 0.7,
+     "stop": 14.1
+    }
+   }
+  },
+  "(20, 1, 'C')": {
+   "raw": {
+    "2011-18": {
+     "n": 16,
+     "win": 81,
+     "rand": 83,
+     "edge": -2,
+     "z": -0.2,
+     "stop": 25.7
+    },
+    "2019-26": {
+     "n": 17,
+     "win": 82,
+     "rand": 74,
+     "edge": 8,
+     "z": 0.8,
+     "stop": 16.9
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 9,
+     "win": 89,
+     "rand": 78,
+     "edge": 11,
+     "z": 0.8,
+     "stop": 17.8
+    },
+    "2019-26": {
+     "n": 16,
+     "win": 81,
+     "rand": 74,
+     "edge": 7,
+     "z": 0.7,
+     "stop": 16.3
+    }
+   }
+  },
+  "(20, 1, 'D')": {
+   "raw": {
+    "2011-18": {
+     "n": 25,
+     "win": 76,
+     "rand": 79,
+     "edge": -3,
+     "z": -0.4,
+     "stop": 21.8
+    },
+    "2019-26": {
+     "n": 23,
+     "win": 70,
+     "rand": 72,
+     "edge": -2,
+     "z": -0.2,
+     "stop": 13.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 15,
+     "win": 73,
+     "rand": 73,
+     "edge": 0,
+     "z": -0.0,
+     "stop": 16.1
+    },
+    "2019-26": {
+     "n": 22,
+     "win": 68,
+     "rand": 71,
+     "edge": -3,
+     "z": -0.3,
+     "stop": 13.1
+    }
+   }
+  },
+  "(20, 2, 'A')": {
+   "raw": {
+    "2011-18": {
+     "n": 20,
+     "win": 65,
+     "rand": 81,
+     "edge": -16,
+     "z": -1.8,
+     "stop": 24.5
+    },
+    "2019-26": {
+     "n": 22,
+     "win": 73,
+     "rand": 72,
+     "edge": 1,
+     "z": 0.1,
+     "stop": 14.3
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 12,
+     "win": 58,
+     "rand": 76,
+     "edge": -17,
+     "z": -1.4,
+     "stop": 17.4
+    },
+    "2019-26": {
+     "n": 22,
+     "win": 73,
+     "rand": 72,
+     "edge": 1,
+     "z": 0.1,
+     "stop": 14.3
+    }
+   }
+  },
+  "(20, 2, 'B')": {
+   "raw": {
+    "2011-18": {
+     "n": 22,
+     "win": 73,
+     "rand": 83,
+     "edge": -10,
+     "z": -1.3,
+     "stop": 30.6
+    },
+    "2019-26": {
+     "n": 23,
+     "win": 74,
+     "rand": 74,
+     "edge": 0,
+     "z": -0.0,
+     "stop": 15.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 11,
+     "win": 73,
+     "rand": 78,
+     "edge": -5,
+     "z": -0.4,
+     "stop": 18.3
+    },
+    "2019-26": {
+     "n": 22,
+     "win": 73,
+     "rand": 74,
+     "edge": -1,
+     "z": -0.1,
+     "stop": 15.2
+    }
+   }
+  },
+  "(20, 2, 'C')": {
+   "raw": {
+    "2011-18": {
+     "n": 9,
+     "win": 78,
+     "rand": 85,
+     "edge": -7,
+     "z": -0.6,
+     "stop": 53.3
+    },
+    "2019-26": {
+     "n": 13,
+     "win": 77,
+     "rand": 76,
+     "edge": 1,
+     "z": 0.1,
+     "stop": 18.8
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 3,
+     "win": 67,
+     "rand": 78,
+     "edge": -11,
+     "z": -0.5,
+     "stop": 20.6
+    },
+    "2019-26": {
+     "n": 12,
+     "win": 75,
+     "rand": 75,
+     "edge": 0,
+     "z": -0.0,
+     "stop": 17.8
+    }
+   }
+  },
+  "(20, 2, 'D')": {
+   "raw": {
+    "2011-18": {
+     "n": 20,
+     "win": 70,
+     "rand": 82,
+     "edge": -12,
+     "z": -1.4,
+     "stop": 28.6
+    },
+    "2019-26": {
+     "n": 21,
+     "win": 67,
+     "rand": 73,
+     "edge": -6,
+     "z": -0.7,
+     "stop": 15.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 10,
+     "win": 60,
+     "rand": 76,
+     "edge": -16,
+     "z": -1.2,
+     "stop": 17.5
+    },
+    "2019-26": {
+     "n": 20,
+     "win": 65,
+     "rand": 73,
+     "edge": -8,
+     "z": -0.8,
+     "stop": 14.4
+    }
+   }
+  },
+  "(20, 3, 'A')": {
+   "raw": {
+    "2011-18": {
+     "n": 12,
+     "win": 67,
+     "rand": 81,
+     "edge": -14,
+     "z": -1.3,
+     "stop": 22.2
+    },
+    "2019-26": {
+     "n": 17,
+     "win": 76,
+     "rand": 71,
+     "edge": 6,
+     "z": 0.5,
+     "stop": 13.4
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 8,
+     "win": 50,
+     "rand": 77,
+     "edge": -27,
+     "z": -1.9,
+     "stop": 17.7
+    },
+    "2019-26": {
+     "n": 17,
+     "win": 76,
+     "rand": 71,
+     "edge": 6,
+     "z": 0.5,
+     "stop": 13.4
+    }
+   }
+  },
+  "(20, 3, 'B')": {
+   "raw": {
+    "2011-18": {
+     "n": 12,
+     "win": 83,
+     "rand": 84,
+     "edge": -1,
+     "z": -0.1,
+     "stop": 30.8
+    },
+    "2019-26": {
+     "n": 17,
+     "win": 76,
+     "rand": 74,
+     "edge": 2,
+     "z": 0.2,
+     "stop": 15.0
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 6,
+     "win": 83,
+     "rand": 80,
+     "edge": 3,
+     "z": 0.2,
+     "stop": 19.4
+    },
+    "2019-26": {
+     "n": 16,
+     "win": 75,
+     "rand": 74,
+     "edge": 1,
+     "z": 0.1,
+     "stop": 14.8
+    }
+   }
+  },
+  "(20, 3, 'C')": {
+   "raw": {
+    "2011-18": {
+     "n": 5,
+     "win": 80,
+     "rand": 83,
+     "edge": -3,
+     "z": -0.2,
+     "stop": 53.3
+    },
+    "2019-26": {
+     "n": 9,
+     "win": 78,
+     "rand": 74,
+     "edge": 4,
+     "z": 0.3,
+     "stop": 15.0
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 2,
+     "win": 100,
+     "rand": 74,
+     "edge": 26,
+     "z": 0.8,
+     "stop": 20.3
+    },
+    "2019-26": {
+     "n": 9,
+     "win": 78,
+     "rand": 74,
+     "edge": 4,
+     "z": 0.3,
+     "stop": 15.0
+    }
+   }
+  },
+  "(20, 3, 'D')": {
+   "raw": {
+    "2011-18": {
+     "n": 12,
+     "win": 75,
+     "rand": 84,
+     "edge": -9,
+     "z": -0.8,
+     "stop": 30.4
+    },
+    "2019-26": {
+     "n": 16,
+     "win": 69,
+     "rand": 73,
+     "edge": -4,
+     "z": -0.4,
+     "stop": 13.1
+    }
+   },
+   "filt": {
+    "2011-18": {
+     "n": 6,
+     "win": 67,
+     "rand": 79,
+     "edge": -12,
+     "z": -0.7,
+     "stop": 18.1
+    },
+    "2019-26": {
+     "n": 15,
+     "win": 67,
+     "rand": 72,
+     "edge": -5,
+     "z": -0.5,
+     "stop": 12.8
+    }
+   }
+  }
+ },
+ "pick": "(15, 1, 'C')",
+ "pick_trades": [
+  {
+   "day": "2013-04-24",
+   "won": true,
+   "stop": 199.2,
+   "verdict": "NO TRADE (stop 199.2% away, cap 30%)"
+  },
+  {
+   "day": "2013-07-30",
+   "won": true,
+   "stop": 17.8,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2013-11-22",
+   "won": true,
+   "stop": 133.8,
+   "verdict": "NO TRADE (stop 133.8% away, cap 30%)"
+  },
+  {
+   "day": "2013-12-26",
+   "won": true,
+   "stop": 95.4,
+   "verdict": "NO TRADE (stop 95.4% away, cap 30%)"
+  },
+  {
+   "day": "2014-03-03",
+   "won": false,
+   "stop": 69.4,
+   "verdict": "NO TRADE (stop 69.4% away, cap 30%)"
+  },
+  {
+   "day": "2014-04-15",
+   "won": true,
+   "stop": 53.3,
+   "verdict": "NO TRADE (stop 53.3% away, cap 30%)"
+  },
+  {
+   "day": "2015-09-06",
+   "won": true,
+   "stop": 9.1,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2015-09-25",
+   "won": true,
+   "stop": 5.5,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2015-10-13",
+   "won": true,
+   "stop": 5.8,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2015-11-26",
+   "won": true,
+   "stop": 13.9,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2016-02-13",
+   "won": true,
+   "stop": 7.1,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2016-07-02",
+   "won": false,
+   "stop": 30.0,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2017-01-17",
+   "won": true,
+   "stop": 20.6,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2017-02-07",
+   "won": true,
+   "stop": 15.7,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2017-03-31",
+   "won": true,
+   "stop": 20.1,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2017-06-01",
+   "won": true,
+   "stop": 30.5,
+   "verdict": "NO TRADE (stop 30.5% away, cap 30%)"
+  },
+  {
+   "day": "2017-06-20",
+   "won": false,
+   "stop": 29.2,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2017-07-20",
+   "won": true,
+   "stop": 57.1,
+   "verdict": "NO TRADE (stop 57.1% away, cap 30%)"
+  },
+  {
+   "day": "2017-09-27",
+   "won": true,
+   "stop": 21.3,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2017-11-19",
+   "won": true,
+   "stop": 44.3,
+   "verdict": "NO TRADE (stop 44.3% away, cap 30%)"
+  },
+  {
+   "day": "2018-01-05",
+   "won": false,
+   "stop": 40.5,
+   "verdict": "NO TRADE (stop 40.5% away, cap 30%)"
+  },
+  {
+   "day": "2019-02-08",
+   "won": true,
+   "stop": 9.1,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2019-07-08",
+   "won": false,
+   "stop": 27.8,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2019-08-01",
+   "won": true,
+   "stop": 14.2,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2019-10-09",
+   "won": false,
+   "stop": 11.3,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2019-10-25",
+   "won": true,
+   "stop": 18.8,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2019-12-22",
+   "won": true,
+   "stop": 16.9,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2020-01-14",
+   "won": true,
+   "stop": 21.5,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2020-03-05",
+   "won": false,
+   "stop": 7.8,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2020-04-23",
+   "won": true,
+   "stop": 15.6,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2020-09-14",
+   "won": true,
+   "stop": 8.7,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2021-02-06",
+   "won": true,
+   "stop": 34.8,
+   "verdict": "NO TRADE (stop 34.8% away, cap 30%)"
+  },
+  {
+   "day": "2021-03-09",
+   "won": true,
+   "stop": 27.7,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2021-06-13",
+   "won": false,
+   "stop": 25.7,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2021-06-29",
+   "won": true,
+   "stop": 25.6,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2021-07-23",
+   "won": true,
+   "stop": 15.0,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2021-10-01",
+   "won": true,
+   "stop": 21.7,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2022-11-30",
+   "won": true,
+   "stop": 10.9,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2023-01-08",
+   "won": true,
+   "stop": 4.8,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2023-03-13",
+   "won": true,
+   "stop": 23.7,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2023-06-17",
+   "won": true,
+   "stop": 7.1,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2023-08-29",
+   "won": false,
+   "stop": 9.4,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2023-09-14",
+   "won": true,
+   "stop": 6.5,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2024-03-25",
+   "won": false,
+   "stop": 15.0,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2024-05-15",
+   "won": false,
+   "stop": 10.1,
+   "verdict": "VALID SETUP - with the trend"
+  },
+  {
+   "day": "2024-07-15",
+   "won": true,
+   "stop": 21.0,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2024-08-23",
+   "won": false,
+   "stop": 14.2,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2024-09-12",
+   "won": true,
+   "stop": 10.6,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2025-03-19",
+   "won": false,
+   "stop": 13.4,
+   "verdict": "VALID SETUP - mixed trend"
+  },
+  {
+   "day": "2025-04-21",
+   "won": true,
+   "stop": 10.8,
+   "verdict": "VALID SETUP - mixed trend"
+  }
+ ],
+ "speed": {
+  "A": {
+   "n": 67,
+   "median_above_dip_low": 14.1
+  },
+  "B": {
+   "n": 76,
+   "median_above_dip_low": 15.6
+  },
+  "C": {
+   "n": 50,
+   "median_above_dip_low": 17.3
+  },
+  "D": {
+   "n": 64,
+   "median_above_dip_low": 16.3
+  }
+ },
+ "system": {
+  "(15, 1, 'C')": {
+   "added": 28,
+   "added_won": 20,
+   "total": 121,
+   "acc": 88,
+   "halves": [
+    92,
+    85
+   ],
+   "capture": 16.8,
+   "base_capture": 14.7
+  },
+  "(10, 1, 'C')": {
+   "added": 40,
+   "added_won": 28,
+   "total": 133,
+   "acc": 86,
+   "halves": [
+    90,
+    83
+   ],
+   "capture": 17.9,
+   "base_capture": 14.7
+  },
+  "(20, 1, 'D')": {
+   "added": 36,
+   "added_won": 26,
+   "total": 129,
+   "acc": 87,
+   "halves": [
+    89,
+    85
+   ],
+   "capture": 18.3,
+   "base_capture": 14.7
+  },
+  "(20, 1, 'B')": {
+   "added": 39,
+   "added_won": 30,
+   "total": 132,
+   "acc": 88,
+   "halves": [
+    89,
+    87
+   ],
+   "capture": 17.9,
+   "base_capture": 14.7
+  }
+ }
+}

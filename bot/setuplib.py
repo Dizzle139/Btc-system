@@ -303,7 +303,7 @@ def th(M):
     for e in range(21, n):
         if e <= last or M.hc[e] != M.hc[e] or not M.bull_phase[e]:
             continue
-        if not (C[e] / C[e - 1] - 1 >= 0.05 and V[e] >= 2.5 * va20p[e] and C[e] > hi20p[e]) or L[e] >= C[e]:
+        if not (C[e] / C[e - 1] - 1 >= TH_GAIN and V[e] >= TH_VOL * va20p[e] and C[e] > hi20p[e]) or L[e] >= C[e]:
             continue
         last = e + EPISODE
         out.append(_sig(M, "TH", 1, int(e), int(e), float(L[e]), zone=f"thrust day: +{(C[e] / C[e - 1] - 1) * 100:.1f}% on {V[e] / va20p[e]:.1f}x volume, new 20-day closing high"))
@@ -400,6 +400,7 @@ def all_signals(d):
 STOP_CAP = 30.0   # v9 (2026-12-07, cap review): no trade if the stop is more than 30% away (was 25%; the 5 trades at 25-30% all won)
 SIZE_REF = 10.0   # v9: position size = 10% / stop distance (max 1x), so a wide stop risks the same as a 10% stop
 TP1 = 0.10        # user decision 2026-11-29 (split exit): half off at +10% ...
+TH_GAIN, TH_VOL = 0.05, 2.5   # v10 TH thresholds (day gain, volume vs prior 20-day average)
 RUNNER_R = 3.0    # ... the other half at 3x the stop distance, its stop moved to the entry once +10% is hit
 SAFETY = 0.08     # v8 (user 2026-12-07): exit on a daily CLOSE beyond the stop, plus a real safety stop order 8% beyond it
 
