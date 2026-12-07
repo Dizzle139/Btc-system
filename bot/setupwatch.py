@@ -23,6 +23,7 @@ COLS = ["key", "setup", "name", "side", "grade", "verdict", "verdict_live", "tre
         "zone", "phase", "below_ath", "weekly_structure", "daily_structure", "targets", "status", "best_pct", "hit10", "hit20",
         "closed_day", "source", "logged"]
 RECORD = {  # tested record, research/moves strict_test.py / confirm_test.py / trend_test.py (+10% before the stop)
+    "TH": "tested (long_edge.py): 10/10 (2011-18) and 14/16 (2019-26) vs matched random 71%/65%; threshold picked after a grid (pre-set 2x version 80%/74%), so forward proof needed",
     "S1": "tested: 5/5 since 2019 (random in the same phase 52%); no signals before 2019, so forward proof needed",
     "S2": "tested: 2/2 (2011-18) and 4/5 (2019-26); too few to judge",
     "S4": "tested: 12/12 (2011-18, random 72%) but 3/6 since 2019 (random 57%); mixed. v4 filter = bias only: 8 of 9 won (LESS PROVEN: few trades)",
@@ -35,7 +36,7 @@ TREND_RECORD = ("all setups (2011-18 / 2019-26): kept by the trend + bias rule 8
                 "skipped by the rule 72% / 41%")
 
 
-TIER = {"S6": "CORE", "BD": "CORE", "S1": "SECONDARY", "WR": "SECONDARY", "S4": "SECONDARY", "S2": "LOG ONLY", "S5": "LOG ONLY"}
+TIER = {"TH": "SECONDARY", "S6": "CORE", "BD": "CORE", "S1": "SECONDARY", "WR": "SECONDARY", "S4": "SECONDARY", "S2": "LOG ONLY", "S5": "LOG ONLY"}
 TIER_TEXT = {"CORE": "CORE signal (proven in both halves of history)",
              "SECONDARY": "SECONDARY signal - LESS PROVEN (good record, thinner evidence)",
              "LOG ONLY": "LOG ONLY - no alert (too rare or repeats S6)"}
@@ -92,6 +93,8 @@ def _verdict(s):
         return f"NO TRADE (stop {c['stop_pct']}% away, cap {setuplib.STOP_CAP:.0f}%)"
     if c["bias_against"]:
         return f"NO TRADE (against the bias: {c['bias']})"
+    if s["side"] < 0 and c.get("leaning_up"):     # v10 (user 2026-12-07): shorts in a LEANING UP market won 67% in both halves, -5.4%/trade
+        return "NO TRADE (short in a leaning-up market: bear phase but below the weekly EMA200)"
     if c["bias_with"]:
         return "VALID SETUP - with the bias (strongest group: 94% / 87% tested)"
     return "VALID SETUP" + (" - with the trend" if c["trend_score"] == 2 else " - mixed trend" if c["trend_score"] == 1 else " - against the trend, allowed: S4 is judged by the bias only")
@@ -169,6 +172,7 @@ VERSIONS = [  # version log (research/moves/system_score.py; whole history 2011-
     ("v7", "2026-12-07", "QC: no halving phase before Nov 2012; zones under 0.5% not traded; chasing warning; all results measured from the signal close", 25, 90, 11, 4.4, 1.1),
     ("v8", "2026-12-07", "stops: daily close beyond the level + a real safety stop order 8% beyond (accuracy 90%, worst loss -38.6% vs -42.5%)", 25, 90, 11, 4.4, 1.1),
     ("v9", "2026-12-07", "stop cap 25% -> 30% + risk-based size (10% / stop distance, max 1x)", 26, 90, 11, 4.7, 1.1),
+    ("v10", "2026-12-07", "no shorts in a leaning-up market; + TH volume-thrust long (SECONDARY)", 32, 92, 15, 6.1, 1.2),
 ]
 GO_LIVE = "2026-12-03"   # v4 live: forward record starts here
 

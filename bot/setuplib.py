@@ -33,7 +33,8 @@ CLOCK_START = None    # before the first halving (2012-11-28) the clock has no p
 STOP_ON = "close"     # "close": a daily close beyond the stop ends the trade; "wick": any touch does (a real stop order)
 NAMES = {"S1": "Bull pullback", "S2": "Bear rally into resistance", "S4": "Sweep & reclaim", "S5": "Cycle top",
          "S6": "FVG/OB retest short", "WR": "Weekly zone repeat retest", "BD": "Breakdown short"}
-STATUS = {"S1": "approved, forward-test only", "S2": "approved, too few signals so far", "S4": "approved, mixed results",
+NAMES["TH"] = "Volume thrust"
+STATUS = {"TH": "approved 2026-12-07 as SECONDARY (forward test)", "S1": "approved, forward-test only", "S2": "approved, too few signals so far", "S4": "approved, mixed results",
           "S5": "approved, too few signals so far", "S6": "approved, tested in both halves", "WR": "candidate, forward-test only",
           "BD": "approved 2026-11-29, passes both halves only through the trend + bias filter"}
 
@@ -291,7 +292,25 @@ def bd(M):
     return out
 
 
-SETUPS = {"S1": s1, "S2": s2, "S4": s4, "S5": s5, "S6": s6, "WR": wr, "BD": bd}
+def th(M):
+    """Volume thrust long (v10, user 2026-12-07; research/moves/long_edge.py): in the halving bull phase, a daily close up
+    5%+ on the day, on 2.5x+ the prior 20-day average volume, at a new 20-day closing high (above the prior 20 closes).
+    Entry: that close. Stop: a daily close below that day's low. One signal per 15 days."""
+    C, L, V, n = M.C, M.L, M.V, M.n
+    hi20p = pd.Series(C).shift(1).rolling(20).max().values
+    va20p = pd.Series(V).shift(1).rolling(20).mean().values
+    out, last = [], -10 ** 9
+    for e in range(21, n):
+        if e <= last or M.hc[e] != M.hc[e] or not M.bull_phase[e]:
+            continue
+        if not (C[e] / C[e - 1] - 1 >= 0.05 and V[e] >= 2.5 * va20p[e] and C[e] > hi20p[e]) or L[e] >= C[e]:
+            continue
+        last = e + EPISODE
+        out.append(_sig(M, "TH", 1, int(e), int(e), float(L[e]), zone=f"thrust day: +{(C[e] / C[e - 1] - 1) * 100:.1f}% on {V[e] / va20p[e]:.1f}x volume, new 20-day closing high"))
+    return out
+
+
+SETUPS = {"S1": s1, "S2": s2, "S4": s4, "S5": s5, "S6": s6, "WR": wr, "BD": bd, "TH": th}
 
 
 # ---------------------------------------------------------------- context
@@ -362,6 +381,7 @@ def context(M, sig):
         weekly_ema=f"weekly EMA50 {M.we50[i]:,.0f} / EMA200 {M.we200[i]:,.0f} ({'50 above 200' if M.we50[i] > M.we200[i] else '50 below 200'})",
         trend=trend, trend_score=agree, targets=tg,
         bias=BIAS_CELLS[(bool(M.bull_phase[i]), bool(M.C[i] < M.welong[i]))][0] + (" - NO PRECEDENT, so it steps aside" if no_precedent(M, i) else ""),
+        leaning_up=bool(M.bear_phase[i]) and bool(M.C[i] < M.welong[i]),
         bias_with=bias_dir(M, i) == side, bias_against=bias_dir(M, i) == -side,
         stop_pct=None if not sig["stop"] else round(abs(entry / sig["stop"] - 1) * 100, 1))
 

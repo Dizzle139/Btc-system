@@ -172,6 +172,32 @@
   ]
  },
  {
+  "setup":"TH",
+  "entry":"2013-02-14",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2013-04-03",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
   "setup":"S6",
   "entry":"2013-06-28",
   "side":"short",
@@ -204,6 +230,19 @@
   "side":"short",
   "traded":false,
   "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2013-08-21",
+  "side":"long",
+  "traded":true,
+  "won":true,
   "breaks":[
 
   ],
@@ -282,6 +321,19 @@
   "side":"short",
   "traded":false,
   "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2014-05-20",
+  "side":"long",
+  "traded":true,
+  "won":true,
   "breaks":[
 
   ],
@@ -436,7 +488,7 @@
   "setup":"BD",
   "entry":"2015-03-18",
   "side":"short",
-  "traded":true,
+  "traded":false,
   "won":true,
   "breaks":[
 
@@ -449,6 +501,32 @@
   "setup":"BD",
   "entry":"2015-04-10",
   "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2015-06-16",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2015-07-10",
+  "side":"long",
   "traded":true,
   "won":true,
   "breaks":[
@@ -513,6 +591,19 @@
  {
   "setup":"WR",
   "entry":"2015-09-25",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2015-11-03",
   "side":"long",
   "traded":true,
   "won":true,
@@ -642,6 +733,19 @@
   ]
  },
  {
+  "setup":"TH",
+  "entry":"2016-05-28",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
   "setup":"S6",
   "entry":"2016-07-07",
   "side":"short",
@@ -694,6 +798,19 @@
   ]
  },
  {
+  "setup":"TH",
+  "entry":"2016-12-23",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
   "setup":"BD",
   "entry":"2017-01-11",
   "side":"short",
@@ -725,6 +842,19 @@
   "side":"short",
   "traded":false,
   "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2017-05-08",
+  "side":"long",
+  "traded":true,
+  "won":true,
   "breaks":[
 
   ],
@@ -919,7 +1049,7 @@
   "setup":"BD",
   "entry":"2018-12-06",
   "side":"short",
-  "traded":true,
+  "traded":false,
   "won":false,
   "breaks":[
 
@@ -968,6 +1098,19 @@
   ]
  },
  {
+  "setup":"TH",
+  "entry":"2019-02-18",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
   "setup":"S6",
   "entry":"2019-03-25",
   "side":"short",
@@ -981,10 +1124,49 @@
   ]
  },
  {
+  "setup":"TH",
+  "entry":"2019-04-02",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2019-05-11",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
   "setup":"BD",
   "entry":"2019-06-04",
   "side":"short",
   "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2019-06-26",
+  "side":"long",
+  "traded":true,
   "won":false,
   "breaks":[
 
@@ -1059,6 +1241,19 @@
   ]
  },
  {
+  "setup":"TH",
+  "entry":"2019-10-25",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
   "setup":"S4",
   "entry":"2019-10-27",
   "side":"long",
@@ -1103,6 +1298,19 @@
   "side":"short",
   "traded":false,
   "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2020-01-07",
+  "side":"long",
+  "traded":true,
+  "won":true,
   "breaks":[
 
   ],
@@ -1176,6 +1384,19 @@
   ]
  },
  {
+  "setup":"TH",
+  "entry":"2020-04-29",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
   "setup":"S6",
   "entry":"2020-06-11",
   "side":"short",
@@ -1194,6 +1415,19 @@
   "side":"short",
   "traded":false,
   "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2020-07-27",
+  "side":"long",
+  "traded":true,
+  "won":true,
   "breaks":[
 
   ],
@@ -1228,11 +1462,37 @@
   ]
  },
  {
+  "setup":"TH",
+  "entry":"2020-10-21",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
   "setup":"BD",
   "entry":"2020-11-26",
   "side":"short",
   "traded":false,
   "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2020-12-17",
+  "side":"long",
+  "traded":true,
+  "won":true,
   "breaks":[
 
   ],
@@ -1311,6 +1571,19 @@
   "side":"short",
   "traded":false,
   "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2021-07-26",
+  "side":"long",
+  "traded":true,
+  "won":true,
   "breaks":[
 
   ],
@@ -1504,7 +1777,7 @@
   "setup":"BD",
   "entry":"2022-08-19",
   "side":"short",
-  "traded":true,
+  "traded":false,
   "won":true,
   "breaks":[
 
@@ -1517,7 +1790,7 @@
   "setup":"S6",
   "entry":"2022-09-06",
   "side":"short",
-  "traded":true,
+  "traded":false,
   "won":false,
   "breaks":[
 
@@ -1569,7 +1842,7 @@
   "setup":"BD",
   "entry":"2022-11-08",
   "side":"short",
-  "traded":true,
+  "traded":false,
   "won":true,
   "breaks":[
 
@@ -1584,6 +1857,19 @@
   "side":"short",
   "traded":false,
   "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2023-01-12",
+  "side":"long",
+  "traded":true,
+  "won":true,
   "breaks":[
 
   ],
@@ -1675,6 +1961,19 @@
   "side":"long",
   "traded":true,
   "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2023-06-21",
+  "side":"long",
+  "traded":true,
+  "won":false,
   "breaks":[
 
   ],
@@ -1788,11 +2087,37 @@
   ]
  },
  {
+  "setup":"TH",
+  "entry":"2023-10-23",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
   "setup":"BD",
   "entry":"2024-01-12",
   "side":"short",
   "traded":false,
   "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2024-02-28",
+  "side":"long",
+  "traded":true,
+  "won":true,
   "breaks":[
 
   ],
@@ -1967,6 +2292,19 @@
   ],
   "qflags":[
    "entry is 11.4% above the zone"
+  ]
+ },
+ {
+  "setup":"TH",
+  "entry":"2024-11-06",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
   ]
  },
  {
@@ -2307,6 +2645,19 @@
   ],
   "qflags":[
 
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2026-12-03",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 15.4% below the zone (price had already fallen far before the break)"
   ]
  }
 ]

@@ -1,11 +1,11 @@
 # Quality control — every signal checked against its written rule
 
-_Data to 2026-11-30. Independent re-check from raw candles, the zone list and the structure events. Regenerate: `python research/moves/qc_audit.py`._
+_Data to 2026-12-06. Independent re-check from raw candles, the zone list and the structure events. Regenerate: `python research/moves/qc_audit.py`._
 
 | Setup | Signals | Pass | Rule breaks | Quality flags | Traded | Traded with a rule break |
 |---|---|---|---|---|---|---|
-| S6 | 46 | 46 | 0 | 30 | 10 | 0 |
-| BD | 78 | 78 | 0 | 7 | 26 | 0 |
+| S6 | 47 | 47 | 0 | 31 | 10 | 0 |
+| BD | 78 | 78 | 0 | 7 | 21 | 0 |
 | S1 | 5 | 5 | 0 | 0 | 5 | 0 |
 | WR | 25 | 25 | 0 | 10 | 19 | 0 |
 | S4 | 18 | 18 | 0 | 4 | 12 | 0 |
@@ -17,7 +17,7 @@ _Data to 2026-11-30. Independent re-check from raw candles, the zone list and th
 
 ## Quality flags
 
-- 23× entry is X% below the zone
+- 24× entry is X% below the zone
 - 13× before the first halving
 - 10× entry is X% above the zone
 - 8× zone is only X% tall
@@ -45,9 +45,9 @@ _Data to 2026-11-30. Independent re-check from raw candles, the zone list and th
 | 2019-10-23 | S6 | short | won | - | entry is 17.1% below the zone (price had already fallen far before the break) |
 | 2020-06-11 | S6 | short | failed | - | entry is 10.4% below the zone (price had already fallen far before the break) |
 | 2021-06-13 | WR | long | failed | - | entry is 8.9% above the zone |
-| 2022-09-06 | S6 | short | failed | - | entry is 8.4% below the zone (price had already fallen far before the break) |
 | 2024-07-15 | WR | long | won | - | entry is 9.2% above the zone |
 | 2024-08-23 | WR | long | won | - | entry is 8.0% above the zone |
 | 2024-10-14 | WR | long | won | - | entry is 11.4% above the zone |
 | 2025-03-19 | WR | long | won | - | entry is 8.2% above the zone |
 | 2025-04-21 | WR | long | won | - | entry is 9.0% above the zone |
+| 2026-12-03 | S6 | short | won | - | entry is 15.4% below the zone (price had already fallen far before the break) |
