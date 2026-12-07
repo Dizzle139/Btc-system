@@ -1,0 +1,74 @@
+{
+ "close-based (now)": {
+  "score": 25,
+  "acc": 90,
+  "halves": [
+   90,
+   90
+  ],
+  "traded": 68,
+  "won": 61,
+  "avg_loss": -19.8,
+  "worst": -42.5
+ },
+ "wick, no buffer": {
+  "score": 25,
+  "acc": 82,
+  "halves": [
+   86,
+   79
+  ],
+  "traded": 68,
+  "won": 56,
+  "avg_loss": -14.2,
+  "worst": -28.6
+ },
+ "wick + 0.5%": {
+  "score": 25,
+  "acc": 82,
+  "halves": [
+   86,
+   79
+  ],
+  "traded": 68,
+  "won": 56,
+  "avg_loss": -14.7,
+  "worst": -29.2
+ },
+ "wick + 1%": {
+  "score": 25,
+  "acc": 84,
+  "halves": [
+   86,
+   82
+  ],
+  "traded": 68,
+  "won": 57,
+  "avg_loss": -14.9,
+  "worst": -29.9
+ },
+ "wick + 2%": {
+  "score": 25,
+  "acc": 87,
+  "halves": [
+   93,
+   82
+  ],
+  "traded": 68,
+  "won": 59,
+  "avg_loss": -17.7,
+  "worst": -31.2
+ },
+ "wick + 3%": {
+  "score": 25,
+  "acc": 87,
+  "halves": [
+   93,
+   82
+  ],
+  "traded": 68,
+  "won": 59,
+  "avg_loss": -18.8,
+  "worst": -32.4
+ }
+}

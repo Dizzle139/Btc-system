@@ -18,8 +18,12 @@ def trade_hit(M, s, target=0.10, horizon=120):
     px = M.C[e]                     # measured from the signal close, like the alert and the journal
     for j in range(e + 1, min(M.n, e + 1 + horizon)):
         if setuplib.STOP_ON == "wick":         # a real stop order: any touch ends it; same-day touch of both counts as a loss
-            if (side > 0 and M.L[j] <= stop) or (side < 0 and M.H[j] >= stop): return False
-        elif (side > 0 and M.C[j] < stop) or (side < 0 and M.C[j] > stop): return False
+            b = getattr(setuplib, "STOP_BUFFER", 0.0)    # order placed this fraction beyond the level
+            if (side > 0 and M.L[j] <= stop * (1 - b)) or (side < 0 and M.H[j] >= stop * (1 + b)): return False
+        else:
+            sf = stop * (1 - side * getattr(setuplib, "SAFETY", 0))     # v8 safety stop order
+            if getattr(setuplib, "SAFETY", 0) and ((side > 0 and M.L[j] <= sf) or (side < 0 and M.H[j] >= sf)): return False
+            if (side > 0 and M.C[j] < stop) or (side < 0 and M.C[j] > stop): return False
         if ((M.H[j] / px - 1) if side > 0 else (1 - M.L[j] / px)) >= target: return True
     return None if e + horizon >= M.n - 1 else False
 def score(M, S, label=""):

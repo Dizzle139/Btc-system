@@ -380,13 +380,15 @@ def all_signals(d):
 STOP_CAP = 25.0   # user decision 2026-11-29: no trade if the stop is more than 25% from the entry
 TP1 = 0.10        # user decision 2026-11-29 (split exit): half off at +10% ...
 RUNNER_R = 3.0    # ... the other half at 3x the stop distance, its stop moved to the entry once +10% is hit
+SAFETY = 0.08     # v8 (user 2026-12-07): exit on a daily CLOSE beyond the stop, plus a real safety stop order 8% beyond it
 
 
 def plan(s):
     """Trade plan prices for a confirmed signal (split exit)."""
     side, px, stop = s["side"], s["entry"], s["stop"]
     risk = abs(px / stop - 1)
-    return dict(tp1=px * (1 + side * TP1), tp2=px * (1 + side * RUNNER_R * risk), risk_pct=round(risk * 100, 1))
+    return dict(tp1=px * (1 + side * TP1), tp2=px * (1 + side * RUNNER_R * risk), risk_pct=round(risk * 100, 1),
+                safety=stop * (1 - side * SAFETY))
 
 
 def outcome(M, s, horizon=120):
@@ -402,6 +404,10 @@ def outcome(M, s, horizon=120):
     best, tp1_day, st = 0.0, None, stop
     for j in range(e + 1, min(M.n, e + 1 + horizon)):
         best = max(best, fav(j) * 100)
+        if tp1_day is None and ((side > 0 and L[j] <= p["safety"]) or (side < 0 and H[j] >= p["safety"])):
+            fill = min(M.O[j], p["safety"]) if side > 0 else max(M.O[j], p["safety"])
+            return dict(status="FAILED - safety stop order hit", result="failed", day=M.dates[j], best=round(best, 1), hit10=None, hit20=None,
+                        ret=round(((fill / px - 1) * side) * 100, 1))
         if (side > 0 and C[j] < st) or (side < 0 and C[j] > st):
             if tp1_day is None:
                 return dict(status="FAILED - stopped", result="failed", day=M.dates[j], best=round(best, 1), hit10=None, hit20=None,

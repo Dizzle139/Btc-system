@@ -117,7 +117,7 @@ def message(s, out):
                   "Confirmation needed: a daily CHoCH down within 15 days."]
     else:
         lines += [f"Entry: {s['entry_day']} close {fmt(s['entry'])}" + (f" (setup day {s['setup_day']})" if s["setup_day"] != s["entry_day"] else ""),
-                  f"Stop: a daily close {'below' if s['side'] > 0 else 'above'} {fmt(s['stop'])} ({c['stop_pct']}% away)",
+                  f"Stop: a daily close {'below' if s['side'] > 0 else 'above'} {fmt(s['stop'])} ({c['stop_pct']}% away). Safety stop order (fills on any wick): {fmt(setuplib.plan(s)['safety'])}",
                   "Plan (split exit): take half at {tp1}, the other half at {tp2} (3x the stop distance); once the first half is taken, move the stop to the entry.".format(
                       tp1=fmt(setuplib.plan(s)["tp1"]), tp2=fmt(setuplib.plan(s)["tp2"]))]
         if s["zone"]:
@@ -166,6 +166,7 @@ VERSIONS = [  # version log (research/moves/system_score.py; whole history 2011-
     ("v5", "2026-12-07", "bias steps aside when today has no precedent (no-precedent guard)", 28, 88, 13, 6.8, 2.1),
     ("v6", "2026-12-07", "tiers (S2, S5 log only); one trade per day per direction (48 duplicates merged)", 28, 87, 12, 5.1, 1.2),
     ("v7", "2026-12-07", "QC: no halving phase before Nov 2012; zones under 0.5% not traded; chasing warning; all results measured from the signal close", 25, 90, 11, 4.4, 1.1),
+    ("v8", "2026-12-07", "stops: daily close beyond the level + a real safety stop order 8% beyond (accuracy 90%, worst loss -38.6% vs -42.5%)", 25, 90, 11, 4.4, 1.1),
 ]
 GO_LIVE = "2026-12-03"   # v4 live: forward record starts here
 
