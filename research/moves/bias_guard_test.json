@@ -1,0 +1,226 @@
+{
+ "current (v4)": {
+  "score": {
+   "2011-18": {
+    "score": 22,
+    "accuracy": 87,
+    "capture": 9,
+    "filter": 63,
+    "kept": 45,
+    "raw": 90,
+    "moves": 150,
+    "caught": 14,
+    "trades_per_year": 6.1,
+    "high_grade": 25,
+    "high_grade_per_year": 3.4,
+    "high_grade_acc": 92
+   },
+   "2019-26": {
+    "score": 33,
+    "accuracy": 89,
+    "capture": 16,
+    "filter": 71,
+    "kept": 57,
+    "raw": 136,
+    "moves": 129,
+    "caught": 20,
+    "trades_per_year": 7.2,
+    "high_grade": 24,
+    "high_grade_per_year": 3.0,
+    "high_grade_acc": 96
+   },
+   "all": {
+    "score": 28,
+    "accuracy": 88,
+    "capture": 12,
+    "filter": 68,
+    "kept": 102,
+    "raw": 226,
+    "moves": 279,
+    "caught": 34,
+    "trades_per_year": 6.7,
+    "high_grade": 49,
+    "high_grade_per_year": 3.2,
+    "high_grade_acc": 94
+   }
+  },
+  "passed": 102,
+  "won": 90,
+  "high_grade": 49,
+  "hg_won": 46,
+  "dec3": [
+   [
+    "S6",
+    "NO TRADE (against the bias: BULLISH)"
+   ]
+  ]
+ },
+ "A no-precedent guard": {
+  "score": {
+   "2011-18": {
+    "score": 24,
+    "accuracy": 87,
+    "capture": 10,
+    "filter": 64,
+    "kept": 46,
+    "raw": 90,
+    "moves": 150,
+    "caught": 15,
+    "trades_per_year": 6.2,
+    "high_grade": 10,
+    "high_grade_per_year": 1.4,
+    "high_grade_acc": 90
+   },
+   "2019-26": {
+    "score": 33,
+    "accuracy": 90,
+    "capture": 16,
+    "filter": 71,
+    "kept": 58,
+    "raw": 136,
+    "moves": 129,
+    "caught": 20,
+    "trades_per_year": 7.3,
+    "high_grade": 22,
+    "high_grade_per_year": 2.8,
+    "high_grade_acc": 95
+   },
+   "all": {
+    "score": 28,
+    "accuracy": 88,
+    "capture": 13,
+    "filter": 69,
+    "kept": 104,
+    "raw": 226,
+    "moves": 279,
+    "caught": 35,
+    "trades_per_year": 6.8,
+    "high_grade": 32,
+    "high_grade_per_year": 2.1,
+    "high_grade_acc": 94
+   }
+  },
+  "passed": 104,
+  "won": 92,
+  "high_grade": 32,
+  "hg_won": 30,
+  "dec3": [
+   [
+    "S6",
+    "VALID SETUP - mixed trend"
+   ]
+  ]
+ },
+ "B late clock neutral": {
+  "score": {
+   "2011-18": {
+    "score": 22,
+    "accuracy": 87,
+    "capture": 9,
+    "filter": 63,
+    "kept": 45,
+    "raw": 90,
+    "moves": 150,
+    "caught": 14,
+    "trades_per_year": 6.1,
+    "high_grade": 24,
+    "high_grade_per_year": 3.3,
+    "high_grade_acc": 92
+   },
+   "2019-26": {
+    "score": 33,
+    "accuracy": 90,
+    "capture": 16,
+    "filter": 71,
+    "kept": 58,
+    "raw": 136,
+    "moves": 129,
+    "caught": 20,
+    "trades_per_year": 7.3,
+    "high_grade": 24,
+    "high_grade_per_year": 3.0,
+    "high_grade_acc": 96
+   },
+   "all": {
+    "score": 28,
+    "accuracy": 88,
+    "capture": 12,
+    "filter": 68,
+    "kept": 103,
+    "raw": 226,
+    "moves": 279,
+    "caught": 34,
+    "trades_per_year": 6.7,
+    "high_grade": 48,
+    "high_grade_per_year": 3.1,
+    "high_grade_acc": 94
+   }
+  },
+  "passed": 103,
+  "won": 91,
+  "high_grade": 48,
+  "hg_won": 45,
+  "dec3": [
+   [
+    "S6",
+    "VALID SETUP - mixed trend"
+   ]
+  ]
+ },
+ "A+B": {
+  "score": {
+   "2011-18": {
+    "score": 24,
+    "accuracy": 87,
+    "capture": 10,
+    "filter": 64,
+    "kept": 46,
+    "raw": 90,
+    "moves": 150,
+    "caught": 15,
+    "trades_per_year": 6.2,
+    "high_grade": 10,
+    "high_grade_per_year": 1.4,
+    "high_grade_acc": 90
+   },
+   "2019-26": {
+    "score": 33,
+    "accuracy": 90,
+    "capture": 16,
+    "filter": 71,
+    "kept": 58,
+    "raw": 136,
+    "moves": 129,
+    "caught": 20,
+    "trades_per_year": 7.3,
+    "high_grade": 22,
+    "high_grade_per_year": 2.8,
+    "high_grade_acc": 95
+   },
+   "all": {
+    "score": 28,
+    "accuracy": 88,
+    "capture": 13,
+    "filter": 69,
+    "kept": 104,
+    "raw": 226,
+    "moves": 279,
+    "caught": 35,
+    "trades_per_year": 6.8,
+    "high_grade": 32,
+    "high_grade_per_year": 2.1,
+    "high_grade_acc": 94
+   }
+  },
+  "passed": 104,
+  "won": 92,
+  "high_grade": 32,
+  "hg_won": 30,
+  "dec3": [
+   [
+    "S6",
+    "VALID SETUP - mixed trend"
+   ]
+  ]
+ }
+}
