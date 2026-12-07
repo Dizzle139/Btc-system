@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC Setup Gallery</title>
+<style>
+:root{--bg:#0f1115;--panel:#161a21;--rule:#262c36;--ink:#e6e9ef;--mute:#8a93a3;--up:#26a69a;--dn:#ef5350;--zoneB:rgba(239,83,80,.16);--zoneBl:rgba(38,166,154,.16);--amber:#f5b942;--blue:#5b9cf5;--violet:#b48cf2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 20px 8px;max-width:1180px;margin:0 auto}
+h1{margin:0 0 4px;font-size:22px}
+.sub{color:var(--mute);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px 20px;display:flex;gap:6px;overflow-x:auto}
+nav button{flex:none;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer}
+nav button[aria-pressed=true]{border-color:var(--blue);background:#1b2433}
+nav .tier{font-size:11px;color:var(--mute);margin-left:4px}
+main{max-width:1180px;margin:0 auto;padding:14px 20px 60px}
+.intro{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.intro h2{margin:0 0 6px;font-size:19px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--mute)}
+.chip.core{color:#9fe0d8;border-color:#2b5c56}.chip.sec{color:#ffd88a;border-color:#6b5524}.chip.log{color:#aab;border-color:#444}
+.rule{margin:8px 0 0;padding-left:18px}.rule li{margin:2px 0}
+.record{font-size:14px;color:var(--mute);margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin:0 0 16px;overflow:hidden}
+.card .top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.tag.winner{background:#173b37;color:#7fe0d4}.tag.failure{background:#40191b;color:#ff9b98}.tag.filtered{background:#2a2e36;color:#b9c0cc}.tag.live{background:#45360f;color:#ffd27a}.tag.logged{background:#2a2e36;color:#b9c0cc}
+.card .title{font-weight:600}
+.card .res{margin-left:auto;font-size:13px;color:var(--mute)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0}
+@media (max-width:860px){.body{grid-template-columns:1fr}}
+.chartwrap{position:relative;border-right:1px solid var(--rule)}
+@media (max-width:860px){.chartwrap{border-right:0;border-bottom:1px solid var(--rule)}}
+canvas{display:block;width:100%;height:380px;touch-action:pan-y}
+.info{padding:12px 14px;font-size:14px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0 0 10px}
+.info dt{color:var(--mute)}.info dd{margin:0}
+.info .story{margin:0 0 8px;padding-left:16px}
+.verdict{border-top:1px solid var(--rule);padding-top:8px;margin-top:6px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);padding:8px 14px;border-top:1px solid var(--rule)}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.read{font-size:12px;color:var(--mute);position:absolute;left:10px;top:8px;background:rgba(15,17,21,.85);padding:2px 6px;border-radius:6px;pointer-events:none}
+.foot{color:var(--mute);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>BTC Setup Gallery</h1>
+  <div class="sub">Every setup the system trades, drawn on real BITSTAMP:BTCUSD daily candles, with recent winners, a failure and one the filter turned down. System v6, data to Dec 6 2026. Research, not financial advice.</div>
+</header>
+<nav id="tabs" aria-label="Setups"></nav>
+<main id="main"></main>
+<script>
+const DATA = __DATA__;
+const META = {
+  S6:{tier:"CORE",short:"FVG/OB retest short",record:"History (v6): 19 traded, 15 won (79%); beats matched random in both halves. Grade A (bear phase + 1.5x volume) is strongest.",
+      rule:["Price comes back UP into an active daily bearish FVG or order block (resistance).","The daily close holds at or below the zone top (the zone rejects).","Entry: the first daily CHoCH or BOS DOWN within 15 days, with no close above the zone first.","Stop: a daily close above the zone top. Targets: half at +10%, rest at 3x the stop distance (stop then moves to entry).","Grade: A = bear phase AND confirmation-day volume 1.5x its 20-day average; B = one of them; neither = no trade."]},
+  BD:{tier:"CORE",short:"Breakdown short",record:"History (v6): 27 traded, 24 won (89%). Only in the bear phase: in a bull phase it won 5 of 12.",
+      rule:["The daily structure breaks DOWN (CHoCH or BOS)…","…and price closes BELOW an active daily bullish FVG/order block (support flips to resistance), the same day or within 3 days.","Only in the bear phase of the halving clock.","Entry: that close. Stop: a daily close above the highest high of the 10 days before."]},
+  S1:{tier:"SECONDARY",short:"Bull pullback long",record:"History (v6): 5 traded, 5 won - all since 2019, so less proven.",
+      rule:["Bull market: bull phase, weekly EMA50 above EMA200, close above the weekly EMA200, no 50%+ fall since the all-time high.","Price pulls back 10%+ from its 60-day high into a bullish weekly FVG/OB, within 3% of the weekly EMA50.","Entry: that close. Stop: a daily close below the zone."]},
+  WR:{tier:"SECONDARY",short:"Weekly zone repeat retest long",record:"History (v6): 18 traded, 16 won (89%) - found and checked on the same data, so less proven.",
+      rule:["Price returns to a bullish WEEKLY FVG/OB for the second time or more (a first touch from above is a warning: it fails more often than random).","Entry: the first daily CHoCH or BOS UP within 15 days, no close below the zone first.","Stop: a daily close below the zone bottom."]},
+  S4:{tier:"SECONDARY",short:"Sweep & reclaim long (cycle bottoms)",record:"History (v6): 10 traded, 9 won - rare and mixed since 2019, so less proven.",
+      rule:["Deep bear market: 50%+ below the all-time high.","A weekly close breaks BELOW a bullish weekly zone (the sweep)…","…then within 4 weeks a weekly close gets back above its bottom (the reclaim).","Entry: the reclaim week's close. Stop: the lowest low since the break."]},
+  S2:{tier:"LOG ONLY",short:"Bear rally into resistance short",record:"Logged without alerts: it mostly fires on the same trades as S6.",
+      rule:["Bear phase, 20%+ below the all-time high.","Price rallies 10%+ off its 60-day low into a bearish weekly zone.","Entry: the first daily CHoCH down within 15 days."]},
+  S5:{tier:"LOG ONLY",short:"Cycle top short",record:"Logged without alerts: only 2 trades in 15 years.",
+      rule:["Within 10% of the all-time high, 12-24 months after the halving, 90%+ above the weekly EMA200, 20-day closing high.","Entry: the first daily CHoCH down within 15 days."]}
+};
+const ORDER=["S6","BD","S1","WR","S4","S2","S5"];
+const $=s=>document.querySelector(s);
+const fmt=v=>v>=1000?Math.round(v).toLocaleString("en-US"):(+v).toFixed(2);
+let cur="S6";
+function tabs(){const n=$("#tabs");n.innerHTML="";for(const k of ORDER){const b=document.createElement("button");b.setAttribute("aria-pressed",k===cur);b.innerHTML=`${k} <span class="tier">${META[k].tier==="LOG ONLY"?"log":META[k].tier.toLowerCase()}</span>`;b.onclick=()=>{cur=k;tabs();render();window.scrollTo({top:0})};n.append(b)}}
+function tagClass(t){return t.startsWith("live")?"live":t.startsWith("logged")?"logged":t==="filtered out"?"filtered":t}
+function render(){
+  const m=META[cur],cards=DATA[cur]||[];const main=$("#main");
+  const tc=m.tier==="CORE"?"core":m.tier==="SECONDARY"?"sec":"log";
+  main.innerHTML=`<section class="intro"><h2>${cur} - ${m.short}</h2><div class="chips"><span class="chip ${tc}">${m.tier}${m.tier==="SECONDARY"?" - less proven":""}</span><span class="chip">${cards[0]?cards[0].side:""}</span></div><ul class="rule">${m.rule.map(r=>`<li>${r}</li>`).join("")}</ul><div class="record">${m.record}</div></section>`;
+  cards.forEach((c,ix)=>{
+    const el=document.createElement("article");el.className="card";
+    el.innerHTML=`<div class="top"><span class="tag ${tagClass(c.tag)}">${c.tag}</span><span class="title">${c.entry_day} · ${c.side} at ${fmt(c.entry)}</span><span class="res">${c.result}</span></div>
+    <div class="body"><div class="chartwrap"><canvas></canvas><div class="read" hidden></div></div>
+    <div class="info"><ul class="story">${c.story.map(s=>`<li>${s}</li>`).join("")}</ul>
+    <dl><dt>Entry</dt><dd>${fmt(c.entry)} (${c.entry_day})</dd><dt>Stop</dt><dd>${fmt(c.stop)} (${c.stop_pct}% away)</dd><dt>Targets</dt><dd>${fmt(c.tp1)} (+10%) · ${fmt(c.tp2)} (3R)</dd>${c.zone?`<dt>Zone</dt><dd>${fmt(c.zone[0])}–${fmt(c.zone[1])}</dd>`:""}<dt>Trend</dt><dd>${c.trend}</dd><dt>Bias</dt><dd>${c.bias}</dd><dt>Cycle</dt><dd>${c.phase}; ${c.below_ath}% below the high</dd><dt>Structure</dt><dd>weekly ${c.wstruct}, daily ${c.dstruct}</dd>${c.grade?`<dt>Grade</dt><dd>${c.grade}</dd>`:""}</dl>
+    <div class="verdict"><b>System verdict:</b> ${c.verdict}</div></div></div>
+    <div class="legend"><span><i style="background:var(--amber)"></i>entry</span><span><i style="background:var(--dn)"></i>stop</span><span><i style="background:var(--up)"></i>targets (+10%, 3R)</span><span><i style="background:${c.side==="short"?"rgba(239,83,80,.5)":"rgba(38,166,154,.5)"}"></i>zone</span><span><i style="background:var(--blue)"></i>weekly EMA50</span><span><i style="background:var(--violet)"></i>weekly EMA200</span><span>▲▼ CHoCH / BOS (daily structure breaks)</span></div>`;
+    main.append(el);draw(el.querySelector("canvas"),c,el.querySelector(".read"));
+  });
+  main.insertAdjacentHTML("beforeend",`<div class="foot">How to read a card: the shaded box is the zone the setup trades from; the gold line and dot mark the entry close; red dashed = the stop (a daily close beyond it ends the trade); green dashed = the two targets. Markers show where each target or the stop was hit. Tap or hover the chart for the candle's date and prices.</div>`);
+}
+function draw(cv,c,read){
+  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);
+  const P={l:8,r:64,t:14,b:24},n=c.candles.length,pw=W-P.l-P.r,ph=H-P.t-P.b,bw=pw/n;
+  let lo=Infinity,hi=-Infinity;for(const k of c.candles){lo=Math.min(lo,k[3]);hi=Math.max(hi,k[2])}
+  for(const v of [c.stop,c.tp1,c.tp2,c.entry].concat(c.zone||[])){lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  lo=Math.log(lo);hi=Math.log(hi);const pad=(hi-lo)*.05;lo-=pad;hi+=pad;
+  const X=i=>P.l+(i+.5)*bw,Y=v=>P.t+(hi-Math.log(v))/(hi-lo)*ph;
+  g.fillStyle="#0f1115";g.fillRect(0,0,W,H);
+  g.strokeStyle="#20252e";g.lineWidth=1;g.font="11px system-ui";g.fillStyle="#8a93a3";
+  for(let k=0;k<=5;k++){const v=Math.exp(lo+(hi-lo)*k/5),y=Y(v);g.beginPath();g.moveTo(P.l,y);g.lineTo(W-P.r,y);g.stroke();g.fillText(fmt(v),W-P.r+6,y+4)}
+  const step=Math.max(1,Math.round(n/6));for(let i=0;i<n;i+=step){g.fillText(c.candles[i][0].slice(2),X(i)-20,H-7)}
+  if(c.zone){const s=c.side==="short";g.fillStyle=s?"rgba(239,83,80,.16)":"rgba(38,166,154,.16)";const x0=X(Math.max(0,c.i_setup-25))-bw/2;g.fillRect(x0,Y(c.zone[1]),W-P.r-x0,Y(c.zone[0])-Y(c.zone[1]));g.strokeStyle=s?"rgba(239,83,80,.55)":"rgba(38,166,154,.55)";g.strokeRect(x0,Y(c.zone[1]),W-P.r-x0,Y(c.zone[0])-Y(c.zone[1]))}
+  const line=(arr,col)=>{g.strokeStyle=col;g.lineWidth=1.3;g.beginPath();arr.forEach((v,i)=>{if(!v)return;const y=Y(v);if(y<P.t||y>P.t+ph)return;i?g.lineTo(X(i),y):g.moveTo(X(i),y)});g.stroke()};
+  line(c.e50,"#5b9cf5");line(c.e200,"#b48cf2");
+  for(let i=0;i<n;i++){const[d,o,h,l,cl]=c.candles[i];const up=cl>=o;g.strokeStyle=g.fillStyle=up?"#26a69a":"#ef5350";g.beginPath();g.moveTo(X(i),Y(h));g.lineTo(X(i),Y(l));g.stroke();const y1=Y(Math.max(o,cl)),y2=Y(Math.min(o,cl));g.fillRect(X(i)-Math.max(1,bw*.35),y1,Math.max(2,bw*.7),Math.max(1,y2-y1))}
+  const hl=(v,col,lab,from)=>{g.setLineDash([5,4]);g.strokeStyle=col;g.lineWidth=1.3;g.beginPath();g.moveTo(X(from),Y(v));g.lineTo(W-P.r,Y(v));g.stroke();g.setLineDash([]);g.fillStyle=col;g.fillRect(W-P.r,Y(v)-8,P.r,16);g.fillStyle="#0f1115";g.font="bold 10px system-ui";g.fillText(lab,W-P.r+4,Y(v)+4);g.font="11px system-ui"};
+  hl(c.stop,"#ef5350","STOP",c.i_entry);hl(c.tp1,"#26a69a","+10%",c.i_entry);hl(c.tp2,"#1f8f84","3R",c.i_entry);
+  g.fillStyle="#f5b942";g.beginPath();g.arc(X(c.i_entry),Y(c.entry),5,0,7);g.fill();g.strokeStyle="#f5b942";g.lineWidth=1;g.setLineDash([2,3]);g.beginPath();g.moveTo(X(c.i_entry),P.t);g.lineTo(X(c.i_entry),P.t+ph);g.stroke();g.setLineDash([]);
+  g.font="bold 11px system-ui";g.fillText("ENTRY",X(c.i_entry)+6,P.t+11);
+  if(c.i_setup!==c.i_entry){g.fillStyle="#8a93a3";g.fillText("setup",X(c.i_setup)-14,P.t+ph-4);g.strokeStyle="#5a6372";g.setLineDash([2,3]);g.beginPath();g.moveTo(X(c.i_setup),P.t+16);g.lineTo(X(c.i_setup),P.t+ph-14);g.stroke();g.setLineDash([])}
+  for(const[i,kind,dir,lev] of c.events){const up=dir==="up";g.fillStyle=up?"#26a69a":"#ef5350";const y=up?Y(c.candles[i][3])+12:Y(c.candles[i][2])-6;g.font="10px system-ui";g.fillText((up?"▲":"▼")+(kind==="CHoCH"?"CH":"BOS"),X(i)-10,Math.min(P.t+ph-2,Math.max(P.t+8,y)))}
+  const mk=(i,v,col,lab)=>{if(i==null)return;g.fillStyle=col;g.beginPath();g.arc(X(i),Y(v),5,0,7);g.fill();g.font="bold 11px system-ui";g.fillText(lab,X(i)+7,Y(v)-6)};
+  mk(c.i_t1,c.tp1,"#26a69a","+10% hit");mk(c.i_t2,c.tp2,"#1f8f84","3R hit");if(c.i_st!=null)mk(c.i_st,c.candles[c.i_st][4],"#ef5350",c.i_t1!=null?"runner out":"stopped");
+  const show=e=>{const r=cv.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;const i=Math.max(0,Math.min(n-1,Math.floor((x-P.l)/bw)));const k=c.candles[i];read.hidden=false;read.textContent=`${k[0]}  O ${fmt(k[1])}  H ${fmt(k[2])}  L ${fmt(k[3])}  C ${fmt(k[4])}`};
+  cv.onmousemove=show;cv.ontouchstart=show;cv.onmouseleave=()=>read.hidden=true;
+}
+tabs();render();
+let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150)});
+</script>
+</body>
+</html>

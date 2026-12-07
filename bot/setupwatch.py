@@ -85,7 +85,7 @@ def _verdict(s):
         return f"NO TRADE (against the bias: {c['bias']})"
     if c["bias_with"]:
         return "VALID SETUP - with the bias (strongest group: 94% / 87% tested)"
-    return "VALID SETUP" + (" - with the trend" if c["trend_score"] == 2 else " - mixed trend")
+    return "VALID SETUP" + (" - with the trend" if c["trend_score"] == 2 else " - mixed trend" if c["trend_score"] == 1 else " - against the trend, allowed: S4 is judged by the bias only")
 
 
 def key(s):
