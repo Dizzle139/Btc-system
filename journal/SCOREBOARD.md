@@ -13,18 +13,19 @@ Filtered out on the day but would have won: 1 (S6 2026-12-03)
 
 ## Whole history 2011-2026 (current rules, as tested)
 
-**System Score 26** (accuracy 90%, capture 11% = 32 of 279 moves of 10%+, filter 66%). Trades 4.8 a year; high grade 1.2 a year at 94%.
+**System Score 32** (accuracy 92%, capture 15% = 41 of 279 moves of 10%+, filter 69%). Trades 6.1 a year; high grade 1.2 a year at 95%.
 
 | | Spotted | Passed | Won | Failed | Win rate | Filtered out | ...would have won | High grade | ...won |
 |---|---|---|---|---|---|---|---|---|---|
-| ALL | 178 | 73 | 66 | 7 | 90% | 105 | 53 | 18 | 17 |
+| ALL | 204 | 93 | 86 | 7 | 92% | 111 | 57 | 19 | 18 |
 | S1 | 5 | 5 | 5 | 0 | 100% | 0 | 0 | 0 | 0 |
 | S2 | 3 | 0 | 0 | 0 | - | 3 | 2 | 0 | 0 |
 | S4 | 18 | 12 | 11 | 1 | 92% | 6 | 5 | 0 | 0 |
 | S5 | 2 | 0 | 0 | 0 | - | 2 | 1 | 0 | 0 |
-| S6 | 47 | 11 | 9 | 2 | 82% | 36 | 22 | 5 | 5 |
+| S6 | 47 | 10 | 9 | 1 | 90% | 37 | 22 | 5 | 5 |
 | WR | 25 | 19 | 17 | 2 | 89% | 6 | 4 | 0 | 0 |
-| BD | 78 | 26 | 24 | 2 | 92% | 52 | 19 | 13 | 12 |
+| BD | 78 | 21 | 20 | 1 | 95% | 57 | 23 | 13 | 12 |
+| TH | 26 | 26 | 24 | 2 | 92% | 0 | 0 | 1 | 1 |
 
 ## Version log
 
@@ -40,3 +41,4 @@ Filtered out on the day but would have won: 1 (S6 2026-12-03)
 | v7 | 2026-12-07 | QC: no halving phase before Nov 2012; zones under 0.5% not traded; chasing warning; all results measured from the signal close | 25 | 90% | 11% | 4.4 | 1.1 |
 | v8 | 2026-12-07 | stops: daily close beyond the level + a real safety stop order 8% beyond (accuracy 90%, worst loss -38.6% vs -42.5%) | 25 | 90% | 11% | 4.4 | 1.1 |
 | v9 | 2026-12-07 | stop cap 25% -> 30% + risk-based size (10% / stop distance, max 1x) | 26 | 90% | 11% | 4.7 | 1.1 |
+| v10 | 2026-12-07 | no shorts in a leaning-up market; + TH volume-thrust long (SECONDARY) | 32 | 92% | 15% | 6.1 | 1.2 |
