@@ -1,0 +1,3450 @@
+{
+ "S6 daily": [
+  {
+   "setup": "S6",
+   "t": "2017-01-11 20:00:00+00:00",
+   "day": "2017-01-11",
+   "px": 778.62,
+   "stop": 1132.01,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 1,055-1,132"
+  },
+  {
+   "setup": "S6",
+   "t": "2017-03-18 20:00:00+00:00",
+   "day": "2017-03-18",
+   "px": 969.4,
+   "stop": 1278.49,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 1,270-1,278"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-01-30 20:00:00+00:00",
+   "day": "2018-01-30",
+   "px": 9971.0,
+   "stop": 13429.25,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 11,794-13,429"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-03-09 20:00:00+00:00",
+   "day": "2018-03-09",
+   "px": 9230.0,
+   "stop": 11685.58,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 11,447-11,686"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-03-26 20:00:00+00:00",
+   "day": "2018-03-26",
+   "px": 8149.66,
+   "stop": 9142.32,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 9,115-9,142"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-06-10 20:00:00+00:00",
+   "day": "2018-06-10",
+   "px": 6781.17,
+   "stop": 7951.41,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 7,734-7,951"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-10-11 20:00:00+00:00",
+   "day": "2018-10-11",
+   "px": 6152.76,
+   "stop": 7231.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 6,706-7,231"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-10-29 20:00:00+00:00",
+   "day": "2018-10-29",
+   "px": 6266.52,
+   "stop": 6604.75,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 6,574-6,605"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-11-19 20:00:00+00:00",
+   "day": "2018-11-19",
+   "px": 4735.44,
+   "stop": 6244.35,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 5,641-6,244"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-12-06 20:00:00+00:00",
+   "day": "2018-12-06",
+   "px": 3437.26,
+   "stop": 4288.26,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish OB 4,268-4,288"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-01-21 20:00:00+00:00",
+   "day": "2019-01-21",
+   "px": 3531.51,
+   "stop": 3948.44,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 3,705-3,948"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-03-25 20:00:00+00:00",
+   "day": "2019-03-25",
+   "px": 3910.51,
+   "stop": 4113.53,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 3,940-4,114"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-06-04 20:00:00+00:00",
+   "day": "2019-06-04",
+   "px": 7665.53,
+   "stop": 8987.74,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 8,653-8,988"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-07-14 20:00:00+00:00",
+   "day": "2019-07-14",
+   "px": 10191.87,
+   "stop": 13429.25,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 11,794-13,429"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-08-28 20:00:00+00:00",
+   "day": "2019-08-28",
+   "px": 9711.78,
+   "stop": 11194.04,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 10,862-11,194"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-10-23 20:00:00+00:00",
+   "day": "2019-10-23",
+   "px": 7470.77,
+   "stop": 9606.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 8,747-9,606"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-11-08 20:00:00+00:00",
+   "day": "2019-11-08",
+   "px": 8767.37,
+   "stop": 9606.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 8,747-9,606"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-12-14 20:00:00+00:00",
+   "day": "2019-12-14",
+   "px": 7059.03,
+   "stop": 8027.28,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 7,715-8,027"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-01-23 20:00:00+00:00",
+   "day": "2020-01-23",
+   "px": 8378.44,
+   "stop": 9606.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 8,747-9,606"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-02-25 20:00:00+00:00",
+   "day": "2020-02-25",
+   "px": 9305.4,
+   "stop": 10364.04,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 10,229-10,364"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-06-11 20:00:00+00:00",
+   "day": "2020-06-11",
+   "px": 9264.26,
+   "stop": 10364.04,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish OB 10,229-10,364"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-06-27 20:00:00+00:00",
+   "day": "2020-06-27",
+   "px": 9009.3,
+   "stop": 9894.32,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 9,782-9,894"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-08-25 20:00:00+00:00",
+   "day": "2020-08-25",
+   "px": 11328.88,
+   "stop": 13429.25,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 11,794-13,429"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-05-12 20:00:00+00:00",
+   "day": "2021-05-12",
+   "px": 49386.56,
+   "stop": 59676.67,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 57,633-59,677"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-09-08 20:00:00+00:00",
+   "day": "2021-09-08",
+   "px": 46091.94,
+   "stop": 54500.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 51,421-54,500"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-12-04 20:00:00+00:00",
+   "day": "2021-12-04",
+   "px": 49234.97,
+   "stop": 58990.14,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 57,169-58,990"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-01-05 20:00:00+00:00",
+   "day": "2022-01-05",
+   "px": 43435.8,
+   "stop": 50479.44,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG+OB 48,157-50,479"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-02-17 20:00:00+00:00",
+   "day": "2022-02-17",
+   "px": 40556.11,
+   "stop": 45539.05,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 43,783-45,539"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-04-06 20:00:00+00:00",
+   "day": "2022-04-06",
+   "px": 43191.59,
+   "stop": 47777.42,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 46,230-47,777"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-04-26 20:00:00+00:00",
+   "day": "2022-04-26",
+   "px": 38137.67,
+   "stop": 41888.88,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 40,691-41,889"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-06-10 20:00:00+00:00",
+   "day": "2022-06-10",
+   "px": 29065.66,
+   "stop": 31762.76,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 31,677-31,763"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-08-19 20:00:00+00:00",
+   "day": "2022-08-19",
+   "px": 20841.0,
+   "stop": 26500.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 23,289-26,500"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-09-06 20:00:00+00:00",
+   "day": "2022-09-06",
+   "px": 18789.0,
+   "stop": 21319.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 20,376-21,319"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-11-08 20:00:00+00:00",
+   "day": "2022-11-08",
+   "px": 18550.0,
+   "stop": 21565.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 20,526-21,565"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-02-09 20:00:00+00:00",
+   "day": "2023-02-09",
+   "px": 21802.0,
+   "stop": 26500.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 23,289-26,500"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-03-03 20:00:00+00:00",
+   "day": "2023-03-03",
+   "px": 22359.0,
+   "stop": 26500.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 23,289-26,500"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-05-09 20:00:00+00:00",
+   "day": "2023-05-09",
+   "px": 27650.0,
+   "stop": 30395.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 29,452-30,395"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-07-18 20:00:00+00:00",
+   "day": "2023-07-18",
+   "px": 29868.0,
+   "stop": 31762.76,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 31,677-31,763"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-08-15 20:00:00+00:00",
+   "day": "2023-08-15",
+   "px": 29172.0,
+   "stop": 30085.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 29,790-30,085"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-09-01 20:00:00+00:00",
+   "day": "2023-09-01",
+   "px": 25798.0,
+   "stop": 28693.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 26,813-28,693"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-09-24 20:00:00+00:00",
+   "day": "2023-09-24",
+   "px": 26248.0,
+   "stop": 28693.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 26,813-28,693"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-10-11 20:00:00+00:00",
+   "day": "2023-10-11",
+   "px": 26874.0,
+   "stop": 28693.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 26,813-28,693"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-01-12 20:00:00+00:00",
+   "day": "2024-01-12",
+   "px": 42778.0,
+   "stop": 47777.42,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 46,230-47,777"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-04-13 20:00:00+00:00",
+   "day": "2024-04-13",
+   "px": 64054.0,
+   "stop": 73121.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 71,473-73,121"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-06-11 20:00:00+00:00",
+   "day": "2024-06-11",
+   "px": 67306.0,
+   "stop": 73121.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 71,473-73,121"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-07-04 20:00:00+00:00",
+   "day": "2024-07-04",
+   "px": 57045.0,
+   "stop": 63136.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 62,395-63,136"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-08-02 20:00:00+00:00",
+   "day": "2024-08-02",
+   "px": 61421.0,
+   "stop": 69640.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 69,306-69,640"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-09-01 20:00:00+00:00",
+   "day": "2024-09-01",
+   "px": 57310.0,
+   "stop": 65293.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 64,612-65,293"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-02-02 20:00:00+00:00",
+   "day": "2025-02-02",
+   "px": 97675.0,
+   "stop": 106187.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 106,109-106,187"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-03-09 20:00:00+00:00",
+   "day": "2025-03-09",
+   "px": 80708.0,
+   "stop": 95260.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 92,512-95,260"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-04-06 20:00:00+00:00",
+   "day": "2025-04-06",
+   "px": 78342.0,
+   "stop": 90611.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 87,262-90,611"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-06-20 20:00:00+00:00",
+   "day": "2025-06-20",
+   "px": 103316.0,
+   "stop": 108113.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG+OB 106,209-108,113"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-09-22 20:00:00+00:00",
+   "day": "2025-09-22",
+   "px": 112741.0,
+   "stop": 117490.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 117,451-117,490"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-11-04 20:00:00+00:00",
+   "day": "2025-11-04",
+   "px": 101466.0,
+   "stop": 119736.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 113,444-119,736"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-01-20 20:00:00+00:00",
+   "day": "2026-01-20",
+   "px": 88316.0,
+   "stop": 97950.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 96,736-97,950"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-02-23 20:00:00+00:00",
+   "day": "2026-02-23",
+   "px": 64630.0,
+   "stop": 71704.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 71,673-71,704"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-05-28 20:00:00+00:00",
+   "day": "2026-05-28",
+   "px": 73519.16,
+   "stop": 77554.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 77,483-77,554"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-10-08 20:00:00+00:00",
+   "day": "2026-10-08",
+   "px": 81676.02,
+   "stop": 88722.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 84,599-88,722"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-10-25 20:00:00+00:00",
+   "day": "2026-10-25",
+   "px": 80048.21,
+   "stop": 85120.53,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG+OB 83,462-85,121"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-12-03 20:00:00+00:00",
+   "day": "2026-12-03",
+   "px": 52758.53,
+   "stop": 61365.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 60,883-61,365"
+  }
+ ],
+ "S6 4H": [
+  {
+   "setup": "S6",
+   "t": "2017-01-05 16:00:00+00:00",
+   "day": "2017-01-05",
+   "px": 961.65,
+   "stop": 1132.01,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 1,055-1,132"
+  },
+  {
+   "setup": "S6",
+   "t": "2017-02-09 12:00:00+00:00",
+   "day": "2017-02-09",
+   "px": 979.04,
+   "stop": 1114.92,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 1,036-1,115"
+  },
+  {
+   "setup": "S6",
+   "t": "2017-03-10 20:00:00+00:00",
+   "day": "2017-03-10",
+   "px": 1116.97,
+   "stop": 1278.49,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 1,270-1,278"
+  },
+  {
+   "setup": "S6",
+   "t": "2017-04-08 16:00:00+00:00",
+   "day": "2017-04-08",
+   "px": 1178.89,
+   "stop": 1238.32,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 1,173-1,238"
+  },
+  {
+   "setup": "S6",
+   "t": "2017-06-14 12:00:00+00:00",
+   "day": "2017-06-14",
+   "px": 2617.95,
+   "stop": 2861.53,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 2,784-2,862"
+  },
+  {
+   "setup": "S6",
+   "t": "2017-07-14 12:00:00+00:00",
+   "day": "2017-07-14",
+   "px": 2259.0,
+   "stop": 2500.5,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 2,399-2,500"
+  },
+  {
+   "setup": "S6",
+   "t": "2017-08-01 12:00:00+00:00",
+   "day": "2017-08-01",
+   "px": 2676.0,
+   "stop": 2954.22,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 2,899-2,954"
+  },
+  {
+   "setup": "S6",
+   "t": "2017-10-03 04:00:00+00:00",
+   "day": "2017-10-03",
+   "px": 4284.36,
+   "stop": 4475.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 4,380-4,475"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-01-22 12:00:00+00:00",
+   "day": "2018-01-22",
+   "px": 10481.08,
+   "stop": 13429.25,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 11,794-13,429"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-02-22 08:00:00+00:00",
+   "day": "2018-02-22",
+   "px": 10255.51,
+   "stop": 11685.58,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 11,447-11,686"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-03-17 12:00:00+00:00",
+   "day": "2018-03-17",
+   "px": 7897.82,
+   "stop": 8830.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 8,425-8,830"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-04-06 08:00:00+00:00",
+   "day": "2018-04-06",
+   "px": 6622.34,
+   "stop": 7723.03,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 7,302-7,723"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-05-16 00:00:00+00:00",
+   "day": "2018-05-16",
+   "px": 8164.79,
+   "stop": 8987.74,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 8,653-8,988"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-06-04 04:00:00+00:00",
+   "day": "2018-06-04",
+   "px": 7617.04,
+   "stop": 7951.41,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 7,734-7,951"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-06-26 20:00:00+00:00",
+   "day": "2018-06-26",
+   "px": 6068.0,
+   "stop": 6677.85,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 6,261-6,678"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-07-20 20:00:00+00:00",
+   "day": "2018-07-20",
+   "px": 7330.84,
+   "stop": 7689.28,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish OB 7,659-7,689"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-08-07 20:00:00+00:00",
+   "day": "2018-08-07",
+   "px": 6717.68,
+   "stop": 7286.41,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 7,087-7,286"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-08-30 08:00:00+00:00",
+   "day": "2018-08-30",
+   "px": 6867.12,
+   "stop": 7286.41,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 7,087-7,286"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-09-24 08:00:00+00:00",
+   "day": "2018-09-24",
+   "px": 6575.35,
+   "stop": 7231.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 6,706-7,231"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-10-18 16:00:00+00:00",
+   "day": "2018-10-18",
+   "px": 6399.93,
+   "stop": 6604.75,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 6,574-6,605"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-11-03 08:00:00+00:00",
+   "day": "2018-11-03",
+   "px": 6325.12,
+   "stop": 6383.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 6,289-6,383"
+  },
+  {
+   "setup": "S6",
+   "t": "2018-11-19 04:00:00+00:00",
+   "day": "2018-11-19",
+   "px": 5375.56,
+   "stop": 6244.35,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 5,641-6,244"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-01-20 12:00:00+00:00",
+   "day": "2019-01-20",
+   "px": 3521.25,
+   "stop": 3948.44,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 3,705-3,948"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-02-12 00:00:00+00:00",
+   "day": "2019-02-12",
+   "px": 3573.44,
+   "stop": 3948.44,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 3,705-3,948"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-03-04 04:00:00+00:00",
+   "day": "2019-03-04",
+   "px": 3717.73,
+   "stop": 3905.63,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 3,862-3,906"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-03-25 16:00:00+00:00",
+   "day": "2019-03-25",
+   "px": 3897.69,
+   "stop": 4113.53,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 3,940-4,114"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-04-11 08:00:00+00:00",
+   "day": "2019-04-11",
+   "px": 5048.12,
+   "stop": 5500.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 4,897-5,500"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-05-22 20:00:00+00:00",
+   "day": "2019-05-22",
+   "px": 7624.95,
+   "stop": 8208.69,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 7,992-8,209"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-06-08 16:00:00+00:00",
+   "day": "2019-06-08",
+   "px": 7834.93,
+   "stop": 8546.01,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 8,104-8,546"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-06-27 12:00:00+00:00",
+   "day": "2019-06-27",
+   "px": 11632.09,
+   "stop": 14197.78,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 13,829-14,198"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-07-13 08:00:00+00:00",
+   "day": "2019-07-13",
+   "px": 11309.38,
+   "stop": 13429.25,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 11,794-13,429"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-08-06 20:00:00+00:00",
+   "day": "2019-08-06",
+   "px": 11470.0,
+   "stop": 13429.25,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 11,794-13,429"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-08-24 08:00:00+00:00",
+   "day": "2019-08-24",
+   "px": 10027.56,
+   "stop": 10549.74,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG+OB 10,238-10,550"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-10-13 20:00:00+00:00",
+   "day": "2019-10-13",
+   "px": 8282.96,
+   "stop": 9606.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 8,747-9,606"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-11-07 04:00:00+00:00",
+   "day": "2019-11-07",
+   "px": 9250.8,
+   "stop": 9842.35,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 9,782-9,842"
+  },
+  {
+   "setup": "S6",
+   "t": "2019-12-01 00:00:00+00:00",
+   "day": "2019-12-01",
+   "px": 7301.67,
+   "stop": 8027.28,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 7,715-8,027"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-01-09 08:00:00+00:00",
+   "day": "2020-01-09",
+   "px": 7869.08,
+   "stop": 8375.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 8,198-8,375"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-02-02 00:00:00+00:00",
+   "day": "2020-02-02",
+   "px": 9248.9,
+   "stop": 9606.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 8,747-9,606"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-02-19 20:00:00+00:00",
+   "day": "2020-02-19",
+   "px": 9595.72,
+   "stop": 10364.04,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 10,229-10,364"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-03-07 16:00:00+00:00",
+   "day": "2020-03-07",
+   "px": 8895.0,
+   "stop": 9234.21,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 8,975-9,234"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-03-22 20:00:00+00:00",
+   "day": "2020-03-22",
+   "px": 5813.15,
+   "stop": 7591.99,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 5,990-7,592"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-05-04 04:00:00+00:00",
+   "day": "2020-05-04",
+   "px": 8668.82,
+   "stop": 9153.79,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 9,059-9,154"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-06-02 12:00:00+00:00",
+   "day": "2020-06-02",
+   "px": 9460.2,
+   "stop": 10364.04,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish OB 10,229-10,364"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-06-24 04:00:00+00:00",
+   "day": "2020-06-24",
+   "px": 9499.94,
+   "stop": 9894.32,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish OB 9,782-9,894"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-07-09 12:00:00+00:00",
+   "day": "2020-07-09",
+   "px": 9205.0,
+   "stop": 9571.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG+OB 9,343-9,571"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-08-02 08:00:00+00:00",
+   "day": "2020-08-02",
+   "px": 11108.61,
+   "stop": 13429.25,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 11,794-13,429"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-08-19 04:00:00+00:00",
+   "day": "2020-08-19",
+   "px": 11817.52,
+   "stop": 13429.25,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 11,794-13,429"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-09-20 12:00:00+00:00",
+   "day": "2020-09-20",
+   "px": 10836.29,
+   "stop": 11155.32,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 10,647-11,155"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-10-06 16:00:00+00:00",
+   "day": "2020-10-06",
+   "px": 10575.02,
+   "stop": 11155.32,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 10,647-11,155"
+  },
+  {
+   "setup": "S6",
+   "t": "2020-11-02 08:00:00+00:00",
+   "day": "2020-11-02",
+   "px": 13421.33,
+   "stop": 14197.78,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 13,829-14,198"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-05-02 00:00:00+00:00",
+   "day": "2021-05-02",
+   "px": 56511.25,
+   "stop": 59676.67,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 57,633-59,677"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-06-25 16:00:00+00:00",
+   "day": "2021-06-25",
+   "px": 32261.63,
+   "stop": 35589.77,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 35,495-35,590"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-08-22 12:00:00+00:00",
+   "day": "2021-08-22",
+   "px": 48565.54,
+   "stop": 49880.43,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 49,712-49,880"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-09-07 08:00:00+00:00",
+   "day": "2021-09-07",
+   "px": 50956.27,
+   "stop": 54500.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 51,421-54,500"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-09-26 04:00:00+00:00",
+   "day": "2021-09-26",
+   "px": 41275.25,
+   "stop": 46860.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 43,643-46,860"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-10-12 12:00:00+00:00",
+   "day": "2021-10-12",
+   "px": 56276.05,
+   "stop": 59676.67,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 57,633-59,677"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-11-18 12:00:00+00:00",
+   "day": "2021-11-18",
+   "px": 58114.3,
+   "stop": 63348.91,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 60,888-63,349"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-12-10 20:00:00+00:00",
+   "day": "2021-12-10",
+   "px": 47142.42,
+   "stop": 51556.01,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 49,778-51,556"
+  },
+  {
+   "setup": "S6",
+   "t": "2021-12-31 16:00:00+00:00",
+   "day": "2021-12-31",
+   "px": 45703.05,
+   "stop": 50479.44,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG+OB 48,157-50,479"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-01-17 16:00:00+00:00",
+   "day": "2022-01-17",
+   "px": 42271.56,
+   "stop": 45539.05,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 43,783-45,539"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-02-11 20:00:00+00:00",
+   "day": "2022-02-11",
+   "px": 42406.19,
+   "stop": 45539.05,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 43,783-45,539"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-03-03 12:00:00+00:00",
+   "day": "2022-03-03",
+   "px": 42559.31,
+   "stop": 44582.48,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB+FVG 42,567-44,582"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-03-31 12:00:00+00:00",
+   "day": "2022-03-31",
+   "px": 46472.91,
+   "stop": 50479.44,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG+OB 48,157-50,479"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-04-17 20:00:00+00:00",
+   "day": "2022-04-17",
+   "px": 39691.27,
+   "stop": 41888.88,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 40,691-41,889"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-05-05 12:00:00+00:00",
+   "day": "2022-05-05",
+   "px": 36920.32,
+   "stop": 40441.11,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 39,465-40,441"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-06-10 12:00:00+00:00",
+   "day": "2022-06-10",
+   "px": 29422.67,
+   "stop": 31762.76,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 31,677-31,763"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-07-10 00:00:00+00:00",
+   "day": "2022-07-10",
+   "px": 21294.0,
+   "stop": 22555.27,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 22,078-22,555"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-07-30 20:00:00+00:00",
+   "day": "2022-07-30",
+   "px": 23644.58,
+   "stop": 26500.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 23,289-26,500"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-08-26 08:00:00+00:00",
+   "day": "2022-08-26",
+   "px": 21193.0,
+   "stop": 23103.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 21,368-23,103"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-09-13 12:00:00+00:00",
+   "day": "2022-09-13",
+   "px": 20834.0,
+   "stop": 23103.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 21,368-23,103"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-10-31 12:00:00+00:00",
+   "day": "2022-10-31",
+   "px": 20400.0,
+   "stop": 21565.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 20,526-21,565"
+  },
+  {
+   "setup": "S6",
+   "t": "2022-12-19 16:00:00+00:00",
+   "day": "2022-12-19",
+   "px": 16557.0,
+   "stop": 17288.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 16,794-17,288"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-01-06 08:00:00+00:00",
+   "day": "2023-01-06",
+   "px": 16733.0,
+   "stop": 17288.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 16,794-17,288"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-01-30 16:00:00+00:00",
+   "day": "2023-01-30",
+   "px": 22788.0,
+   "stop": 26500.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 23,289-26,500"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-02-19 20:00:00+00:00",
+   "day": "2023-02-19",
+   "px": 24296.0,
+   "stop": 26500.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 23,289-26,500"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-04-24 12:00:00+00:00",
+   "day": "2023-04-24",
+   "px": 27266.0,
+   "stop": 28005.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 27,883-28,005"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-07-14 16:00:00+00:00",
+   "day": "2023-07-14",
+   "px": 30122.0,
+   "stop": 31762.76,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 31,677-31,763"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-07-30 16:00:00+00:00",
+   "day": "2023-07-30",
+   "px": 29197.0,
+   "stop": 29742.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 29,362-29,742"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-08-15 16:00:00+00:00",
+   "day": "2023-08-15",
+   "px": 29149.0,
+   "stop": 30085.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 29,790-30,085"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-09-10 08:00:00+00:00",
+   "day": "2023-09-10",
+   "px": 25797.0,
+   "stop": 27006.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG+OB 26,134-27,006"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-10-03 16:00:00+00:00",
+   "day": "2023-10-03",
+   "px": 27267.0,
+   "stop": 28693.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 26,813-28,693"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-11-13 20:00:00+00:00",
+   "day": "2023-11-13",
+   "px": 36485.0,
+   "stop": 37665.46,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 36,648-37,665"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-12-07 08:00:00+00:00",
+   "day": "2023-12-07",
+   "px": 43189.0,
+   "stop": 45342.33,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 43,896-45,342"
+  },
+  {
+   "setup": "S6",
+   "t": "2023-12-24 20:00:00+00:00",
+   "day": "2023-12-24",
+   "px": 43033.0,
+   "stop": 45342.33,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 43,896-45,342"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-01-12 12:00:00+00:00",
+   "day": "2024-01-12",
+   "px": 44336.0,
+   "stop": 47777.42,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 46,230-47,777"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-02-01 00:00:00+00:00",
+   "day": "2024-02-01",
+   "px": 41978.0,
+   "stop": 45600.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 43,246-45,600"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-03-03 04:00:00+00:00",
+   "day": "2024-03-03",
+   "px": 61644.0,
+   "stop": 63348.91,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 60,888-63,349"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-03-22 08:00:00+00:00",
+   "day": "2024-03-22",
+   "px": 64233.0,
+   "stop": 68352.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 65,245-68,352"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-04-12 12:00:00+00:00",
+   "day": "2024-04-12",
+   "px": 69316.0,
+   "stop": 73121.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 71,473-73,121"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-05-22 20:00:00+00:00",
+   "day": "2024-05-22",
+   "px": 69118.0,
+   "stop": 73121.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 71,473-73,121"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-06-07 16:00:00+00:00",
+   "day": "2024-06-07",
+   "px": 69228.0,
+   "stop": 73121.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 71,473-73,121"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-06-28 16:00:00+00:00",
+   "day": "2024-06-28",
+   "px": 59969.0,
+   "stop": 63136.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 62,395-63,136"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-07-30 00:00:00+00:00",
+   "day": "2024-07-30",
+   "px": 66610.0,
+   "stop": 69640.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 69,306-69,640"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-08-26 04:00:00+00:00",
+   "day": "2024-08-26",
+   "px": 63657.0,
+   "stop": 65293.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 64,612-65,293"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-09-15 20:00:00+00:00",
+   "day": "2024-09-15",
+   "px": 59130.0,
+   "stop": 62826.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 60,212-62,826"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-10-07 20:00:00+00:00",
+   "day": "2024-10-07",
+   "px": 62212.0,
+   "stop": 65450.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 64,122-65,450"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-10-31 12:00:00+00:00",
+   "day": "2024-10-31",
+   "px": 70553.0,
+   "stop": 73121.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 71,473-73,121"
+  },
+  {
+   "setup": "S6",
+   "t": "2024-12-02 08:00:00+00:00",
+   "day": "2024-12-02",
+   "px": 95143.0,
+   "stop": 98007.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 97,765-98,007"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-01-07 16:00:00+00:00",
+   "day": "2025-01-07",
+   "px": 96394.0,
+   "stop": 105363.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 102,747-105,363"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-01-26 20:00:00+00:00",
+   "day": "2025-01-26",
+   "px": 102573.0,
+   "stop": 106187.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish OB 106,109-106,187"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-03-04 00:00:00+00:00",
+   "day": "2025-03-04",
+   "px": 83920.0,
+   "stop": 95260.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 92,512-95,260"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-03-21 12:00:00+00:00",
+   "day": "2025-03-21",
+   "px": 83513.0,
+   "stop": 90611.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 87,262-90,611"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-06-20 16:00:00+00:00",
+   "day": "2025-06-20",
+   "px": 103377.0,
+   "stop": 108113.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG+OB 106,209-108,113"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-08-05 04:00:00+00:00",
+   "day": "2025-08-05",
+   "px": 113965.0,
+   "stop": 115512.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 114,008-115,512"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-09-04 04:00:00+00:00",
+   "day": "2025-09-04",
+   "px": 110506.0,
+   "stop": 112581.0,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish OB 111,272-112,581"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-09-25 16:00:00+00:00",
+   "day": "2025-09-25",
+   "px": 109389.0,
+   "stop": 115258.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 113,344-115,258"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-10-14 00:00:00+00:00",
+   "day": "2025-10-14",
+   "px": 113557.0,
+   "stop": 119736.0,
+   "keep": false,
+   "win": true,
+   "zone": "daily bearish FVG 113,444-119,736"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-10-29 12:00:00+00:00",
+   "day": "2025-10-29",
+   "px": 111506.0,
+   "stop": 119736.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 113,444-119,736"
+  },
+  {
+   "setup": "S6",
+   "t": "2025-12-01 00:00:00+00:00",
+   "day": "2025-12-01",
+   "px": 86342.0,
+   "stop": 92911.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish OB 92,112-92,911"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-01-15 16:00:00+00:00",
+   "day": "2026-01-15",
+   "px": 95486.0,
+   "stop": 97950.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 96,736-97,950"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-02-09 08:00:00+00:00",
+   "day": "2026-02-09",
+   "px": 68863.0,
+   "stop": 71704.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish FVG 71,673-71,704"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-04-19 20:00:00+00:00",
+   "day": "2026-04-19",
+   "px": 73825.0,
+   "stop": 78666.0,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish OB 76,888-78,666"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-05-26 16:00:00+00:00",
+   "day": "2026-05-26",
+   "px": 75914.0,
+   "stop": 77554.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish OB 77,483-77,554"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-07-31 12:00:00+00:00",
+   "day": "2026-07-31",
+   "px": 62633.54,
+   "stop": 65338.88,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish OB 64,307-65,339"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-08-16 20:00:00+00:00",
+   "day": "2026-08-16",
+   "px": 62831.66,
+   "stop": 65338.88,
+   "keep": true,
+   "win": false,
+   "zone": "daily bearish OB 64,307-65,339"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-09-23 12:00:00+00:00",
+   "day": "2026-09-23",
+   "px": 84012.03,
+   "stop": 88722.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 84,599-88,722"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-10-12 12:00:00+00:00",
+   "day": "2026-10-12",
+   "px": 82634.26,
+   "stop": 85120.53,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG+OB 83,462-85,121"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-11-02 12:00:00+00:00",
+   "day": "2026-11-02",
+   "px": 77395.85,
+   "stop": 80297.16,
+   "keep": false,
+   "win": false,
+   "zone": "daily bearish FVG 78,644-80,297"
+  },
+  {
+   "setup": "S6",
+   "t": "2026-11-30 16:00:00+00:00",
+   "day": "2026-11-30",
+   "px": 58028.24,
+   "stop": 61365.0,
+   "keep": true,
+   "win": true,
+   "zone": "daily bearish FVG 60,883-61,365"
+  }
+ ],
+ "BD daily": [
+  {
+   "setup": "BD",
+   "t": "2017-01-11 20:00:00+00:00",
+   "day": "2017-01-11",
+   "px": 778.62,
+   "stop": 1139.89,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 803-827; daily bullish FVG 835-859"
+  },
+  {
+   "setup": "BD",
+   "t": "2017-03-18 20:00:00+00:00",
+   "day": "2017-03-18",
+   "px": 969.4,
+   "stop": 1350.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 1,090-1,098; daily bullish OB 1,052-1,056"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-01-16 20:00:00+00:00",
+   "day": "2018-01-16",
+   "px": 11386.34,
+   "stop": 17234.99,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 11,850-13,086"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-05-11 20:00:00+00:00",
+   "day": "2018-05-11",
+   "px": 8411.42,
+   "stop": 9948.98,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB 8,790-8,925"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-07-31 20:00:00+00:00",
+   "day": "2018-07-31",
+   "px": 7725.43,
+   "stop": 8496.96,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 7,800-8,049"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-10-11 20:00:00+00:00",
+   "day": "2018-10-11",
+   "px": 6152.76,
+   "stop": 6656.63,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB 6,255-6,499"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-10-29 20:00:00+00:00",
+   "day": "2018-10-29",
+   "px": 6266.52,
+   "stop": 6473.0,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish FVG 6,349-6,386"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-11-19 20:00:00+00:00",
+   "day": "2018-11-19",
+   "px": 4735.44,
+   "stop": 6418.18,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 4,749-4,762; daily bullish FVG 4,870-5,380"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-12-06 20:00:00+00:00",
+   "day": "2018-12-06",
+   "px": 3437.26,
+   "stop": 4409.77,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish FVG+OB 3,834-4,087"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-06-04 20:00:00+00:00",
+   "day": "2019-06-04",
+   "px": 7665.53,
+   "stop": 9096.79,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 8,158-8,654"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-07-14 20:00:00+00:00",
+   "day": "2019-07-14",
+   "px": 10191.87,
+   "stop": 13200.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 10,943-11,053; daily bullish OB 10,577-10,759"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-09-24 20:00:00+00:00",
+   "day": "2019-09-24",
+   "px": 8536.82,
+   "stop": 10441.47,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 9,832-10,286; daily bullish OB 9,079-9,333"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-10-23 20:00:00+00:00",
+   "day": "2019-10-23",
+   "px": 7470.77,
+   "stop": 8474.48,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 8,097-8,156; daily bullish FVG 7,494-7,581"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-11-08 20:00:00+00:00",
+   "day": "2019-11-08",
+   "px": 8767.37,
+   "stop": 9586.5,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 8,784-9,093"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-01-02 20:00:00+00:00",
+   "day": "2020-01-02",
+   "px": 6950.56,
+   "stop": 7692.98,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB+FVG 7,147-7,194"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-02-17 20:00:00+00:00",
+   "day": "2020-02-17",
+   "px": 9697.15,
+   "stop": 10500.5,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 10,200-10,247; daily bullish OB 9,850-10,174"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-03-08 20:00:00+00:00",
+   "day": "2020-03-08",
+   "px": 8033.7,
+   "stop": 9219.13,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 8,105-8,181; daily bullish FVG 8,197-8,555"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-06-11 20:00:00+00:00",
+   "day": "2020-06-11",
+   "px": 9264.26,
+   "stop": 10429.26,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 9,446-9,705"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-06-27 20:00:00+00:00",
+   "day": "2020-06-27",
+   "px": 9009.3,
+   "stop": 9798.76,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 9,421-9,571; daily bullish OB 9,283-9,356"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-09-03 20:00:00+00:00",
+   "day": "2020-09-03",
+   "px": 10160.0,
+   "stop": 12065.82,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 10,200-10,583; daily bullish OB 10,939-11,049"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-11-26 20:00:00+00:00",
+   "day": "2020-11-26",
+   "px": 17160.09,
+   "stop": 19490.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 18,190-18,333; daily bullish OB 18,383-18,433"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-01-21 20:00:00+00:00",
+   "day": "2021-01-21",
+   "px": 30818.18,
+   "stop": 40112.78,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 32,006-33,069; daily bullish OB 34,035-35,450"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-04-23 20:00:00+00:00",
+   "day": "2021-04-23",
+   "px": 51176.65,
+   "stop": 64895.22,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 53,272-53,948; daily bullish OB 51,326-52,282"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-05-12 20:00:00+00:00",
+   "day": "2021-05-12",
+   "px": 49386.56,
+   "stop": 59603.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 50,609-53,326"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-06-21 20:00:00+00:00",
+   "day": "2021-06-21",
+   "px": 31634.16,
+   "stop": 41341.57,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 37,446-38,758; daily bullish FVG+OB 34,086-35,825"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-08-03 20:00:00+00:00",
+   "day": "2021-08-03",
+   "px": 38177.07,
+   "stop": 42614.85,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 40,663-41,008"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-09-20 20:00:00+00:00",
+   "day": "2021-09-20",
+   "px": 43035.99,
+   "stop": 48834.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 44,444-45,537; daily bullish OB 44,694-45,930"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-10-27 20:00:00+00:00",
+   "day": "2021-10-27",
+   "px": 58465.9,
+   "stop": 67016.5,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 58,550-60,100"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-11-16 20:00:00+00:00",
+   "day": "2021-11-16",
+   "px": 60142.31,
+   "stop": 69000.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB 61,032-61,430; daily bullish FVG 63,300-66,250"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-12-04 20:00:00+00:00",
+   "day": "2021-12-04",
+   "px": 49234.97,
+   "stop": 59445.45,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 51,915-53,290"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-01-05 20:00:00+00:00",
+   "day": "2022-01-05",
+   "px": 43435.8,
+   "stop": 52098.6,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 44,118-47,468"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-02-17 20:00:00+00:00",
+   "day": "2022-02-17",
+   "px": 40556.11,
+   "stop": 45850.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 42,872-43,313; daily bullish OB 42,078-42,233"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-04-06 20:00:00+00:00",
+   "day": "2022-04-06",
+   "px": 43191.59,
+   "stop": 48234.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 44,815-46,672"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-04-30 20:00:00+00:00",
+   "day": "2022-04-30",
+   "px": 37639.8,
+   "stop": 42978.95,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB 37,713-39,147"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-06-10 20:00:00+00:00",
+   "day": "2022-06-10",
+   "px": 29065.66,
+   "stop": 32375.81,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 29,561-31,181"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-08-19 20:00:00+00:00",
+   "day": "2022-08-19",
+   "px": 20841.0,
+   "stop": 25212.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 21,344-22,600; daily bullish OB 21,260-21,314"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-11-08 20:00:00+00:00",
+   "day": "2022-11-08",
+   "px": 18550.0,
+   "stop": 21473.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB 19,332-19,576; daily bullish FVG 19,588-20,062"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-12-16 20:00:00+00:00",
+   "day": "2022-12-16",
+   "px": 16633.0,
+   "stop": 18373.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 17,091-17,128; daily bullish FVG 17,240-17,667"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-03-08 20:00:00+00:00",
+   "day": "2023-03-08",
+   "px": 21704.0,
+   "stop": 23990.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 22,316-23,520; daily bullish OB 21,789-21,868"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-06-05 20:00:00+00:00",
+   "day": "2023-06-05",
+   "px": 25739.0,
+   "stop": 28452.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB+FVG 26,325-27,225"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-08-15 20:00:00+00:00",
+   "day": "2023-08-15",
+   "px": 29172.0,
+   "stop": 30210.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 29,244-29,352"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-09-01 20:00:00+00:00",
+   "day": "2023-09-01",
+   "px": 25798.0,
+   "stop": 28142.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 26,008-26,050; daily bullish FVG 26,223-27,006"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-10-11 20:00:00+00:00",
+   "day": "2023-10-11",
+   "px": 26874.0,
+   "stop": 28592.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 26,911-27,029; daily bullish FVG 27,093-27,333"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-01-12 20:00:00+00:00",
+   "day": "2024-01-12",
+   "px": 42778.0,
+   "stop": 49048.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 43,944-43,988; daily bullish FVG 44,500-44,903"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-06-14 20:00:00+00:00",
+   "day": "2024-06-14",
+   "px": 65996.0,
+   "stop": 71949.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 66,275-66,923"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-07-04 20:00:00+00:00",
+   "day": "2024-07-04",
+   "px": 57045.0,
+   "stop": 63794.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 57,615-60,365; daily bullish FVG+OB 59,623-62,585"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-08-02 20:00:00+00:00",
+   "day": "2024-08-02",
+   "px": 61421.0,
+   "stop": 70016.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 65,108-66,284; daily bullish FVG 61,424-62,446"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-10-01 20:00:00+00:00",
+   "day": "2024-10-01",
+   "px": 60807.0,
+   "stop": 66508.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 64,795-64,840; daily bullish OB 63,147-64,291"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-02-02 20:00:00+00:00",
+   "day": "2025-02-02",
+   "px": 97675.0,
+   "stop": 107149.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG+OB 100,860-102,238; daily bullish OB 99,975-100,512"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-03-09 20:00:00+00:00",
+   "day": "2025-03-09",
+   "px": 80708.0,
+   "stop": 95152.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 81,482-85,121"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-05-29 20:00:00+00:00",
+   "day": "2025-05-29",
+   "px": 105578.0,
+   "stop": 112000.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 105,622-106,520"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-08-18 20:00:00+00:00",
+   "day": "2025-08-18",
+   "px": 116265.0,
+   "stop": 124517.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 117,929-118,043; daily bullish OB 116,495-116,675"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-10-16 20:00:00+00:00",
+   "day": "2025-10-16",
+   "px": 108206.0,
+   "stop": 126272.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 113,444-113,751; daily bullish FVG 109,789-111,597"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-11-04 20:00:00+00:00",
+   "day": "2025-11-04",
+   "px": 101466.0,
+   "stop": 116381.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 103,387-104,695; daily bullish OB 105,709-107,164"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-01-20 20:00:00+00:00",
+   "day": "2026-01-20",
+   "px": 88316.0,
+   "stop": 97939.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB 90,382-90,510; daily bullish FVG 92,392-94,249"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-06-01 20:00:00+00:00",
+   "day": "2026-06-01",
+   "px": 71313.86,
+   "stop": 78002.74,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 73,166-73,861"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-10-25 20:00:00+00:00",
+   "day": "2026-10-25",
+   "px": 80048.21,
+   "stop": 84842.65,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 81,152-81,235"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-11-19 20:00:00+00:00",
+   "day": "2026-11-19",
+   "px": 61914.05,
+   "stop": 75500.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 63,310-63,982; daily bullish OB 62,257-63,744"
+  }
+ ],
+ "BD 4H": [
+  {
+   "setup": "BD",
+   "t": "2017-01-06 08:00:00+00:00",
+   "day": "2017-01-06",
+   "px": 898.98,
+   "stop": 1139.89,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 905-929"
+  },
+  {
+   "setup": "BD",
+   "t": "2017-03-17 20:00:00+00:00",
+   "day": "2017-03-17",
+   "px": 1071.02,
+   "stop": 1350.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 1,090-1,098"
+  },
+  {
+   "setup": "BD",
+   "t": "2017-05-13 00:00:00+00:00",
+   "day": "2017-05-13",
+   "px": 1642.22,
+   "stop": 1892.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 1,654-1,682"
+  },
+  {
+   "setup": "BD",
+   "t": "2017-05-28 12:00:00+00:00",
+   "day": "2017-05-28",
+   "px": 2143.01,
+   "stop": 2760.1,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 2,230-2,265"
+  },
+  {
+   "setup": "BD",
+   "t": "2017-09-14 16:00:00+00:00",
+   "day": "2017-09-14",
+   "px": 3359.0,
+   "stop": 4679.97,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 3,448-3,587"
+  },
+  {
+   "setup": "BD",
+   "t": "2017-10-24 00:00:00+00:00",
+   "day": "2017-10-24",
+   "px": 5658.82,
+   "stop": 6180.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 5,735-5,871"
+  },
+  {
+   "setup": "BD",
+   "t": "2017-11-12 20:00:00+00:00",
+   "day": "2017-11-12",
+   "px": 5870.37,
+   "stop": 7888.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 5,876-6,024"
+  },
+  {
+   "setup": "BD",
+   "t": "2017-12-19 08:00:00+00:00",
+   "day": "2017-12-19",
+   "px": 17759.44,
+   "stop": 19666.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 17,934-18,465"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-01-08 12:00:00+00:00",
+   "day": "2018-01-08",
+   "px": 14500.0,
+   "stop": 17234.99,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 15,430-16,220"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-02-05 16:00:00+00:00",
+   "day": "2018-02-05",
+   "px": 6630.03,
+   "stop": 11989.15,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 6,750-7,121"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-05-11 04:00:00+00:00",
+   "day": "2018-05-11",
+   "px": 8740.2,
+   "stop": 9948.98,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB 8,790-8,925"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-06-11 00:00:00+00:00",
+   "day": "2018-06-11",
+   "px": 6776.2,
+   "stop": 7790.69,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB+FVG 6,780-7,027"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-07-31 12:00:00+00:00",
+   "day": "2018-07-31",
+   "px": 7754.61,
+   "stop": 8496.96,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 7,800-8,049"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-09-25 00:00:00+00:00",
+   "day": "2018-09-25",
+   "px": 6456.6,
+   "stop": 6826.28,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 6,535-6,625"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-10-11 00:00:00+00:00",
+   "day": "2018-10-11",
+   "px": 6221.55,
+   "stop": 6656.63,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB 6,255-6,499"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-10-29 08:00:00+00:00",
+   "day": "2018-10-29",
+   "px": 6333.05,
+   "stop": 6473.0,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish FVG 6,349-6,386"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-11-14 12:00:00+00:00",
+   "day": "2018-11-14",
+   "px": 6057.97,
+   "stop": 6544.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB 6,183-6,201"
+  },
+  {
+   "setup": "BD",
+   "t": "2018-12-03 12:00:00+00:00",
+   "day": "2018-12-03",
+   "px": 3823.02,
+   "stop": 4409.77,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG+OB 3,834-4,087"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-02-24 12:00:00+00:00",
+   "day": "2019-02-24",
+   "px": 3778.27,
+   "stop": 4157.87,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 3,900-3,937"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-05-17 00:00:00+00:00",
+   "day": "2019-05-17",
+   "px": 7285.0,
+   "stop": 8390.95,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 7,585-7,619"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-06-04 16:00:00+00:00",
+   "day": "2019-06-04",
+   "px": 7602.6,
+   "stop": 9096.79,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 7,625-7,949"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-06-27 16:00:00+00:00",
+   "day": "2019-06-27",
+   "px": 10818.1,
+   "stop": 13880.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG+OB 11,099-11,647"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-07-14 08:00:00+00:00",
+   "day": "2019-07-14",
+   "px": 10671.14,
+   "stop": 13200.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 10,943-11,053"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-08-13 12:00:00+00:00",
+   "day": "2019-08-13",
+   "px": 10902.34,
+   "stop": 12325.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 11,086-11,200"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-09-19 00:00:00+00:00",
+   "day": "2019-09-19",
+   "px": 9812.97,
+   "stop": 10542.93,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 9,832-10,286"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-10-11 08:00:00+00:00",
+   "day": "2019-10-11",
+   "px": 8305.98,
+   "stop": 8707.8,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 8,344-8,451"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-11-08 20:00:00+00:00",
+   "day": "2019-11-08",
+   "px": 8767.37,
+   "stop": 9586.5,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 8,784-9,093"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-11-24 20:00:00+00:00",
+   "day": "2019-11-24",
+   "px": 6908.36,
+   "stop": 8799.03,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 6,974-7,214"
+  },
+  {
+   "setup": "BD",
+   "t": "2019-12-27 08:00:00+00:00",
+   "day": "2019-12-27",
+   "px": 7101.05,
+   "stop": 7692.98,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB+FVG 7,147-7,194"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-02-13 08:00:00+00:00",
+   "day": "2020-02-13",
+   "px": 10137.52,
+   "stop": 10495.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 10,200-10,247"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-03-08 16:00:00+00:00",
+   "day": "2020-03-08",
+   "px": 8287.29,
+   "stop": 9219.13,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 8,330-8,436"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-04-10 08:00:00+00:00",
+   "day": "2020-04-10",
+   "px": 6904.9,
+   "stop": 7469.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 6,914-7,077"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-05-10 00:00:00+00:00",
+   "day": "2020-05-10",
+   "px": 8629.04,
+   "stop": 10074.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 9,418-9,725"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-06-11 16:00:00+00:00",
+   "day": "2020-06-11",
+   "px": 9279.88,
+   "stop": 10429.26,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 9,446-9,705"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-07-10 04:00:00+00:00",
+   "day": "2020-07-10",
+   "px": 9146.46,
+   "stop": 9479.57,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 9,147-9,202"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-08-11 16:00:00+00:00",
+   "day": "2020-08-11",
+   "px": 11393.07,
+   "stop": 12100.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 11,420-11,576"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-09-03 12:00:00+00:00",
+   "day": "2020-09-03",
+   "px": 10674.59,
+   "stop": 12065.82,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 10,939-11,049"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-10-02 04:00:00+00:00",
+   "day": "2020-10-02",
+   "px": 10490.71,
+   "stop": 10950.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 10,541-10,553"
+  },
+  {
+   "setup": "BD",
+   "t": "2020-11-22 08:00:00+00:00",
+   "day": "2020-11-22",
+   "px": 17884.18,
+   "stop": 18977.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 18,190-18,333"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-01-11 04:00:00+00:00",
+   "day": "2021-01-11",
+   "px": 34319.39,
+   "stop": 42000.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 34,500-36,328"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-02-23 00:00:00+00:00",
+   "day": "2021-02-23",
+   "px": 51836.17,
+   "stop": 58354.14,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 52,567-54,000"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-04-16 08:00:00+00:00",
+   "day": "2021-04-16",
+   "px": 60895.51,
+   "stop": 64895.22,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 61,235-61,327"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-05-04 12:00:00+00:00",
+   "day": "2021-05-04",
+   "px": 53851.38,
+   "stop": 59000.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 55,239-57,050"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-06-18 12:00:00+00:00",
+   "day": "2021-06-18",
+   "px": 36382.16,
+   "stop": 41341.57,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 37,446-38,758"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-07-20 00:00:00+00:00",
+   "day": "2021-07-20",
+   "px": 29602.04,
+   "stop": 34677.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 29,700-31,977"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-08-19 00:00:00+00:00",
+   "day": "2021-08-19",
+   "px": 44060.5,
+   "stop": 48190.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 44,444-45,537"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-09-13 00:00:00+00:00",
+   "day": "2021-09-13",
+   "px": 44636.28,
+   "stop": 52956.47,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 44,694-45,930"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-10-27 20:00:00+00:00",
+   "day": "2021-10-27",
+   "px": 58465.9,
+   "stop": 67016.5,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 58,550-60,100"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-11-12 12:00:00+00:00",
+   "day": "2021-11-12",
+   "px": 63183.33,
+   "stop": 69000.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 63,300-66,250"
+  },
+  {
+   "setup": "BD",
+   "t": "2021-12-04 04:00:00+00:00",
+   "day": "2021-12-04",
+   "px": 47337.89,
+   "stop": 59445.45,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 51,915-53,290"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-01-05 20:00:00+00:00",
+   "day": "2022-01-05",
+   "px": 43435.8,
+   "stop": 52098.6,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 44,118-47,468"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-01-22 04:00:00+00:00",
+   "day": "2022-01-22",
+   "px": 35398.6,
+   "stop": 44456.34,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish FVG 35,449-36,386"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-02-17 12:00:00+00:00",
+   "day": "2022-02-17",
+   "px": 41958.26,
+   "stop": 45850.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 42,872-43,313"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-03-04 16:00:00+00:00",
+   "day": "2022-03-04",
+   "px": 39773.94,
+   "stop": 45332.38,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish FVG 39,887-42,848"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-04-01 00:00:00+00:00",
+   "day": "2022-04-01",
+   "px": 44625.63,
+   "stop": 48234.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 44,815-46,672"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-05-09 16:00:00+00:00",
+   "day": "2022-05-09",
+   "px": 30958.65,
+   "stop": 40050.19,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 31,069-31,703"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-06-03 12:00:00+00:00",
+   "day": "2022-06-03",
+   "px": 29462.54,
+   "stop": 32375.81,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 29,561-31,181"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-07-11 00:00:00+00:00",
+   "day": "2022-07-11",
+   "px": 20530.03,
+   "stop": 22401.0,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish FVG 20,649-21,164"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-07-26 12:00:00+00:00",
+   "day": "2022-07-26",
+   "px": 20758.2,
+   "stop": 24280.3,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish OB 20,802-21,198"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-08-19 16:00:00+00:00",
+   "day": "2022-08-19",
+   "px": 21334.0,
+   "stop": 25212.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 21,344-22,600"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-09-19 00:00:00+00:00",
+   "day": "2022-09-19",
+   "px": 18779.0,
+   "stop": 22781.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB+FVG 18,789-19,799"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-10-07 12:00:00+00:00",
+   "day": "2022-10-07",
+   "px": 19580.0,
+   "stop": 20469.0,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish FVG 19,715-19,735"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-11-08 00:00:00+00:00",
+   "day": "2022-11-08",
+   "px": 20130.0,
+   "stop": 21473.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish OB+FVG 20,154-20,480"
+  },
+  {
+   "setup": "BD",
+   "t": "2022-12-16 08:00:00+00:00",
+   "day": "2022-12-16",
+   "px": 17027.0,
+   "stop": 18373.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 17,240-17,667"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-02-24 12:00:00+00:00",
+   "day": "2023-02-24",
+   "px": 23355.0,
+   "stop": 25270.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 23,521-24,332"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-04-20 12:00:00+00:00",
+   "day": "2023-04-20",
+   "px": 28509.0,
+   "stop": 31035.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 28,544-29,617"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-06-05 12:00:00+00:00",
+   "day": "2023-06-05",
+   "px": 25999.0,
+   "stop": 28452.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB+FVG 26,325-27,225"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-07-14 16:00:00+00:00",
+   "day": "2023-07-14",
+   "px": 30122.0,
+   "stop": 31818.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 30,382-30,631"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-08-15 16:00:00+00:00",
+   "day": "2023-08-15",
+   "px": 29149.0,
+   "stop": 30210.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 29,244-29,352"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-08-31 16:00:00+00:00",
+   "day": "2023-08-31",
+   "px": 26181.0,
+   "stop": 28142.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 26,223-27,006"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-10-11 00:00:00+00:00",
+   "day": "2023-10-11",
+   "px": 27023.0,
+   "stop": 28592.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 27,093-27,333"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-11-14 16:00:00+00:00",
+   "day": "2023-11-14",
+   "px": 35298.0,
+   "stop": 37978.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 36,150-36,343"
+  },
+  {
+   "setup": "BD",
+   "t": "2023-12-11 00:00:00+00:00",
+   "day": "2023-12-11",
+   "px": 42324.0,
+   "stop": 44729.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 42,404-43,419"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-01-03 16:00:00+00:00",
+   "day": "2024-01-03",
+   "px": 42627.0,
+   "stop": 45922.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 42,867-44,167"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-01-22 16:00:00+00:00",
+   "day": "2024-01-22",
+   "px": 39798.0,
+   "stop": 46516.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 40,210-41,415"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-03-05 16:00:00+00:00",
+   "day": "2024-03-05",
+   "px": 61443.0,
+   "stop": 68577.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 62,042-62,433"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-05-01 04:00:00+00:00",
+   "day": "2024-05-01",
+   "px": 57441.0,
+   "stop": 67241.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 57,615-60,365"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-05-23 16:00:00+00:00",
+   "day": "2024-05-23",
+   "px": 67114.0,
+   "stop": 71958.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 67,654-69,156"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-06-11 12:00:00+00:00",
+   "day": "2024-06-11",
+   "px": 66220.0,
+   "stop": 71949.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 66,275-66,923"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-07-05 04:00:00+00:00",
+   "day": "2024-07-05",
+   "px": 54400.0,
+   "stop": 63794.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 54,969-56,724"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-07-25 00:00:00+00:00",
+   "day": "2024-07-25",
+   "px": 64075.0,
+   "stop": 68486.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 65,108-66,284"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-08-15 16:00:00+00:00",
+   "day": "2024-08-15",
+   "px": 57051.0,
+   "stop": 62729.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 57,737-59,571"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-09-06 12:00:00+00:00",
+   "day": "2024-09-06",
+   "px": 54015.0,
+   "stop": 63236.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 55,136-56,048"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-09-30 00:00:00+00:00",
+   "day": "2024-09-30",
+   "px": 64539.0,
+   "stop": 66508.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 64,795-64,840"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-10-31 16:00:00+00:00",
+   "day": "2024-10-31",
+   "px": 69951.0,
+   "stop": 73600.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 70,218-71,313"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-11-25 16:00:00+00:00",
+   "day": "2024-11-25",
+   "px": 94670.0,
+   "stop": 99800.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 94,942-97,236"
+  },
+  {
+   "setup": "BD",
+   "t": "2024-12-19 16:00:00+00:00",
+   "day": "2024-12-19",
+   "px": 97080.0,
+   "stop": 108364.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 98,300-99,309"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-01-27 04:00:00+00:00",
+   "day": "2025-01-27",
+   "px": 99025.0,
+   "stop": 109356.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG+OB 100,860-102,238"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-02-25 04:00:00+00:00",
+   "day": "2025-02-25",
+   "px": 89342.0,
+   "stop": 99508.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 89,861-90,643"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-04-07 04:00:00+00:00",
+   "day": "2025-04-07",
+   "px": 75049.0,
+   "stop": 88563.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish FVG 76,941-80,280"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-05-29 20:00:00+00:00",
+   "day": "2025-05-29",
+   "px": 105578.0,
+   "stop": 112000.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 105,622-106,520"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-06-22 12:00:00+00:00",
+   "day": "2025-06-22",
+   "px": 98980.0,
+   "stop": 108990.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 101,559-104,734"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-08-14 12:00:00+00:00",
+   "day": "2025-08-14",
+   "px": 118318.0,
+   "stop": 123715.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB 118,712-119,312"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-08-29 16:00:00+00:00",
+   "day": "2025-08-29",
+   "px": 108236.0,
+   "stop": 117421.0,
+   "keep": false,
+   "win": false,
+   "zone": "broke below daily bullish OB+FVG 108,287-109,231"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-10-10 20:00:00+00:00",
+   "day": "2025-10-10",
+   "px": 112996.0,
+   "stop": 126272.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish FVG 114,842-118,355"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-11-04 12:00:00+00:00",
+   "day": "2025-11-04",
+   "px": 103140.0,
+   "stop": 116381.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 103,387-104,695"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-11-20 16:00:00+00:00",
+   "day": "2025-11-20",
+   "px": 86804.0,
+   "stop": 107465.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 88,527-91,970"
+  },
+  {
+   "setup": "BD",
+   "t": "2025-12-15 16:00:00+00:00",
+   "day": "2025-12-15",
+   "px": 86133.0,
+   "stop": 94652.0,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish OB 86,291-90,369"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-01-20 00:00:00+00:00",
+   "day": "2026-01-20",
+   "px": 92360.0,
+   "stop": 97939.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 92,392-94,249"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-02-05 08:00:00+00:00",
+   "day": "2026-02-05",
+   "px": 70198.0,
+   "stop": 90438.0,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 70,538-74,479"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-02-28 04:00:00+00:00",
+   "day": "2026-02-28",
+   "px": 63832.0,
+   "stop": 70038.0,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish FVG 64,984-66,511"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-05-28 00:00:00+00:00",
+   "day": "2026-05-28",
+   "px": 73126.41,
+   "stop": 78122.49,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 73,166-73,861"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-06-24 12:00:00+00:00",
+   "day": "2026-06-24",
+   "px": 60186.01,
+   "stop": 67253.17,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish OB 60,278-60,589"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-09-10 12:00:00+00:00",
+   "day": "2026-09-10",
+   "px": 77213.98,
+   "stop": 82280.62,
+   "keep": true,
+   "win": false,
+   "zone": "broke below daily bullish FVG 77,747-78,645"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-10-08 12:00:00+00:00",
+   "day": "2026-10-08",
+   "px": 80979.22,
+   "stop": 87219.4,
+   "keep": true,
+   "win": true,
+   "zone": "broke below daily bullish FVG 81,452-85,094"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-11-08 20:00:00+00:00",
+   "day": "2026-11-08",
+   "px": 74742.52,
+   "stop": 81888.33,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB+FVG 75,577-78,185"
+  },
+  {
+   "setup": "BD",
+   "t": "2026-12-04 04:00:00+00:00",
+   "day": "2026-12-04",
+   "px": 50542.25,
+   "stop": 62125.0,
+   "keep": false,
+   "win": true,
+   "zone": "broke below daily bullish OB 50,743-51,252"
+  }
+ ]
+}
