@@ -52,6 +52,7 @@ Entry: 2026-12-03 close 52,759 (setup day 2026-11-26)
 Stop: a daily close above 61,365 (14.0% away)
 Plan (split exit): take half at 47,483, the other half at 30,560 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: daily bearish FVG 60,883-61,365
+CAUTION: entry is 15.4% away from the zone (chasing). Such trades won 80% in testing vs 90% for entries near the zone.
 
 CONTEXT
 Trend: MIXED (one of phase / weekly structure agrees)
