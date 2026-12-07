@@ -6,7 +6,10 @@ _Updated 2026-12-06. Reference metric for our progress. A trade WINS if it reach
 
 | Spotted | Passed (traded) | Won | Failed | Open | Filtered out |
 |---|---|---|---|---|---|
-| 1 | 1 | 1 | -1 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 0 | 1 |
+
+Verdicts are frozen as they were on the day; later rule changes do not rewrite this record.
+Filtered out on the day but would have won: 1 (S6 2026-12-03)
 
 ## Whole history 2011-2026 (current rules, as tested)
 
