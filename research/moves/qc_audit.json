@@ -1,0 +1,2313 @@
+[
+ {
+  "setup":"S6",
+  "entry":"2011-10-07",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2011-10-20",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2011-11-05",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 18.3% below the zone (price had already fallen far before the break)",
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2011-11-14",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2012-01-17",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+   "traded outside the bear phase"
+  ],
+  "qflags":[
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2012-02-14",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 28.0% below the zone (price had already fallen far before the break)",
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2012-03-18",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2012-03-19",
+  "side":"short",
+  "traded":true,
+  "won":false,
+  "breaks":[
+   "traded outside the bear phase"
+  ],
+  "qflags":[
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2012-04-22",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2012-05-06",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2012-05-10",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone is only 0.39% tall",
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2012-05-20",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2012-08-19",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "before the first halving (Nov 2012): the halving clock has no phase"
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2013-06-28",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone is only 0.50% tall",
+   "entry is 19.9% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2013-07-14",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2013-08-09",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2013-10-02",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2013-12-07",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2013-12-26",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2014-03-27",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2014-04-20",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2014-04-25",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2014-06-24",
+  "side":"short",
+  "traded":true,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone is only 0.49% tall"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2014-07-24",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2014-08-18",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2014-08-31",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 8.9% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2014-09-28",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2014-10-12",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2014-10-23",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 11.9% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2014-11-09",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2014-11-20",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2014-12-16",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2015-01-03",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "flipped zone formed 421 days earlier"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2015-03-18",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2015-04-10",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2015-07-16",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2015-08-08",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2015-08-16",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2015-08-24",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2015-09-25",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2015-11-10",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone formed 406 days before the setup",
+   "entry is 18.7% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2015-12-26",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 9.1% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2016-01-07",
+  "side":"long",
+  "traded":true,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2016-01-15",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2016-01-24",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2016-02-13",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2016-02-14",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2016-03-04",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2016-05-19",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2016-07-07",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2016-07-31",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 8.6% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2016-09-03",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2016-09-20",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2017-01-11",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2017-01-31",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 8.6% above the zone"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2017-03-18",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2017-09-27",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 10.5% above the zone"
+  ]
+ },
+ {
+  "setup":"S5",
+  "entry":"2017-11-10",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2018-01-16",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2018-01-30",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 18.3% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2018-03-09",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 24.0% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2018-03-26",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone is only 0.30% tall",
+   "entry is 11.8% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2018-04-12",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2018-04-15",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2018-05-11",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2018-06-10",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 14.1% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2018-07-31",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2018-10-11",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2018-10-29",
+  "side":"short",
+  "traded":true,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2018-11-19",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 19.1% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2018-12-06",
+  "side":"short",
+  "traded":true,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2018-12-18",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 15.4% above the zone"
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2018-12-23",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2019-01-21",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2019-03-25",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2019-06-04",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2019-07-14",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2019-08-01",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2019-08-28",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 11.8% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2019-09-24",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2019-10-23",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 17.1% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2019-10-27",
+  "side":"long",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2019-11-08",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2019-12-14",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 9.3% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2020-01-02",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2020-01-23",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2020-02-17",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2020-02-25",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 9.9% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2020-03-08",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2020-03-29",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2020-06-11",
+  "side":"short",
+  "traded":true,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 10.4% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2020-06-27",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2020-08-25",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone formed 940 days before the setup"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2020-09-03",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2020-11-26",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2021-01-21",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2021-04-23",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2021-05-12",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S1",
+  "entry":"2021-06-07",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2021-06-13",
+  "side":"long",
+  "traded":true,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 8.9% above the zone"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2021-06-21",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2021-08-03",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2021-09-08",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 11.6% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2021-09-20",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2021-10-27",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2021-11-16",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2021-12-04",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2021-12-23",
+  "side":"long",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2022-01-05",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2022-02-17",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2022-04-06",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2022-04-26",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2022-04-30",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2022-06-10",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2022-07-10",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2022-08-19",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2022-09-06",
+  "side":"short",
+  "traded":true,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 8.4% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S2",
+  "entry":"2022-09-20",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2022-10-09",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2022-10-23",
+  "side":"long",
+  "traded":true,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2022-11-08",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2022-12-16",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2023-02-09",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2023-03-03",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2023-03-08",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2023-05-09",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2023-05-28",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2023-06-05",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2023-06-17",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2023-07-18",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone formed 408 days before the setup",
+   "zone is only 0.27% tall"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2023-08-15",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2023-09-01",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2023-09-14",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S4",
+  "entry":"2023-09-17",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2023-09-24",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2023-10-01",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2023-10-11",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2024-01-12",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2024-04-13",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 11.6% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2024-06-11",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2024-06-14",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2024-07-04",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2024-07-15",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 9.2% above the zone"
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2024-08-02",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone is only 0.48% tall",
+   "entry is 12.8% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S1",
+  "entry":"2024-08-05",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2024-08-23",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 8.0% above the zone"
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2024-09-01",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 12.7% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S1",
+  "entry":"2024-09-06",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2024-09-18",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2024-10-01",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2024-10-14",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 11.4% above the zone"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2025-02-02",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2025-03-09",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S1",
+  "entry":"2025-03-10",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2025-03-19",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 8.2% above the zone"
+  ]
+ },
+ {
+  "setup":"S1",
+  "entry":"2025-04-06",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2025-04-06",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 11.4% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2025-04-21",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "entry is 9.0% above the zone"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2025-05-29",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2025-06-20",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2025-06-25",
+  "side":"long",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S5",
+  "entry":"2025-08-01",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2025-08-18",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2025-09-22",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone is only 0.03% tall"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2025-10-16",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2025-11-04",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2026-01-20",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2026-02-23",
+  "side":"short",
+  "traded":true,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone is only 0.04% tall",
+   "entry is 10.9% below the zone (price had already fallen far before the break)"
+  ]
+ },
+ {
+  "setup":"S2",
+  "entry":"2026-05-15",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2026-05-28",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "zone is only 0.09% tall"
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2026-06-01",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2026-06-13",
+  "side":"long",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+   "weekly zone formed 830 days before the setup",
+   "entry is 8.6% above the zone"
+  ]
+ },
+ {
+  "setup":"S2",
+  "entry":"2026-09-15",
+  "side":"short",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"WR",
+  "entry":"2026-09-18",
+  "side":"long",
+  "traded":false,
+  "won":false,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"S6",
+  "entry":"2026-10-08",
+  "side":"short",
+  "traded":true,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2026-10-25",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ },
+ {
+  "setup":"BD",
+  "entry":"2026-11-19",
+  "side":"short",
+  "traded":false,
+  "won":true,
+  "breaks":[
+
+  ],
+  "qflags":[
+
+  ]
+ }
+]
