@@ -38,3 +38,4 @@ Filtered out on the day but would have won: 1 (S6 2026-12-03)
 | v5 | 2026-12-07 | bias steps aside when today has no precedent (no-precedent guard) | 28 | 88% | 13% | 6.8 | 2.1 |
 | v6 | 2026-12-07 | tiers (S2, S5 log only); one trade per day per direction (48 duplicates merged) | 28 | 87% | 12% | 5.1 | 1.2 |
 | v7 | 2026-12-07 | QC: no halving phase before Nov 2012; zones under 0.5% not traded; chasing warning; all results measured from the signal close | 25 | 90% | 11% | 4.4 | 1.1 |
+| v8 | 2026-12-07 | stops: daily close beyond the level + a real safety stop order 8% beyond (accuracy 90%, worst loss -38.6% vs -42.5%) | 25 | 90% | 11% | 4.4 | 1.1 |

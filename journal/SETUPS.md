@@ -49,7 +49,7 @@ Every approved setup signal since Sep 1, 2026, newest first, with its context an
 S6 | 2026-11-26
 [SETUP S6] FVG/OB retest short (SHORT) - grade B
 Entry: 2026-12-03 close 52,759 (setup day 2026-11-26)
-Stop: a daily close above 61,365 (14.0% away)
+Stop: a daily close above 61,365 (14.0% away). Safety stop order (fills on any wick): 66,274
 Plan (split exit): take half at 47,483, the other half at 30,560 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: daily bearish FVG 60,883-61,365
 CAUTION: entry is 15.4% away from the zone (chasing). Such trades won 80% in testing vs 90% for entries near the zone.
@@ -78,7 +78,7 @@ Outcome so far: WON - +10% taken, runner open, best 22.7%
 BD | 2026-11-19
 [SETUP BD] Breakdown short (SHORT)
 Entry: 2026-11-19 close 61,914
-Stop: a daily close above 75,500 (18.0% away)
+Stop: a daily close above 75,500 (18.0% away). Safety stop order (fills on any wick): 81,540
 Plan (split exit): take half at 55,723, the other half at 28,490 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: broke below daily bullish FVG 63,310-63,982; daily bullish OB 62,257-63,744
 
@@ -106,7 +106,7 @@ Outcome so far: WON - +10% taken, runner open, best 34.1%
 BD | 2026-10-25
 [SETUP BD] Breakdown short (SHORT)
 Entry: 2026-10-25 close 80,048
-Stop: a daily close above 84,843 (5.7% away)
+Stop: a daily close above 84,843 (5.7% away). Safety stop order (fills on any wick): 91,630
 Plan (split exit): take half at 72,043, the other half at 66,478 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: broke below daily bullish OB 81,152-81,235
 
@@ -134,7 +134,7 @@ Outcome so far: WON - +10% and 3R taken, best 20.9%
 S6 | 2026-10-11
 [SETUP S6] FVG/OB retest short (SHORT) - grade no trade
 Entry: 2026-10-25 close 80,048 (setup day 2026-10-11)
-Stop: a daily close above 85,121 (6.0% away)
+Stop: a daily close above 85,121 (6.0% away). Safety stop order (fills on any wick): 91,930
 Plan (split exit): take half at 72,043, the other half at 65,738 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: daily bearish FVG+OB 83,462-85,121
 
@@ -162,7 +162,7 @@ Outcome so far: WON - +10% and 3R taken, best 20.9%
 S6 | 2026-09-27
 [SETUP S6] FVG/OB retest short (SHORT) - grade A
 Entry: 2026-10-08 close 81,676 (setup day 2026-09-27)
-Stop: a daily close above 88,722 (7.9% away)
+Stop: a daily close above 88,722 (7.9% away). Safety stop order (fills on any wick): 95,820
 Plan (split exit): take half at 73,508, the other half at 62,217 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: daily bearish FVG 84,599-88,722
 
@@ -190,7 +190,7 @@ Outcome so far: WON - +10% and 3R taken, best 24.2%
 WR | 2026-09-10
 [SETUP WR] Weekly zone repeat retest (LONG)
 Entry: 2026-09-18 close 80,879 (setup day 2026-09-10)
-Stop: a daily close below 65,333 (23.8% away)
+Stop: a daily close below 65,333 (23.8% away). Safety stop order (fills on any wick): 60,107
 Plan (split exit): take half at 88,967, the other half at 138,611 (3x the stop distance); once the first half is taken, move the stop to the entry.
 Zone: weekly bullish FVG 65,333-76,664
 
@@ -218,7 +218,7 @@ Outcome so far: FAILED - stopped, best 8.0%
 S2 | 2026-09-04
 [SETUP S2] Bear rally into resistance (SHORT)
 Entry: 2026-09-15 close 75,577 (setup day 2026-09-04)
-Stop: a daily close above 86,000 (12.1% away)
+Stop: a daily close above 86,000 (12.1% away). Safety stop order (fills on any wick): 92,880
 Plan (split exit): take half at 68,020, the other half at 48,099 (3x the stop distance); once the first half is taken, move the stop to the entry.
 
 CONTEXT
