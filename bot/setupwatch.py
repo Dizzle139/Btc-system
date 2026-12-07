@@ -19,7 +19,7 @@ import setuplib
 
 ROOT = Path(__file__).resolve().parent.parent
 JDIR = ROOT / "journal"
-COLS = ["key", "setup", "name", "side", "grade", "verdict", "trend", "setup_day", "entry_day", "entry", "stop", "stop_pct",
+COLS = ["key", "setup", "name", "side", "grade", "verdict", "verdict_live", "trend", "setup_day", "entry_day", "entry", "stop", "stop_pct",
         "zone", "phase", "below_ath", "weekly_structure", "daily_structure", "targets", "status", "best_pct", "hit10", "hit20",
         "closed_day", "source", "logged"]
 RECORD = {  # tested record, research/moves strict_test.py / confirm_test.py / trend_test.py (+10% before the stop)
@@ -170,12 +170,20 @@ def scoreboard(M, S, J):
                     filtered=len(sk), filtered_would_win=sum(s["_hit"] for s in sk), high_grade=len(hg), high_grade_won=sum(s["_hit"] for s in hg))
     allc = counts(sig)
     per = {k: counts([s for s in sig if s["setup"] == k]) for k in setuplib.SETUPS}
-    live = J[(J.entry_day >= GO_LIVE) & (J.entry_day != "")]
-    lp = live[live.verdict.str.startswith("VALID")]
-    res = lp.status.str.startswith("WON").sum(), lp.status.str.startswith("FAILED").sum() + lp.status.str.startswith("time out").sum() - lp.status.str.contains("10% taken").sum()
+    live = J[(J.entry_day >= GO_LIVE) & (J.entry_day != "")].copy()
+    if "verdict_live" not in live:
+        live["verdict_live"] = live.verdict
+    live["verdict_live"] = live.verdict_live.fillna("").where(live.verdict_live.fillna("") != "", live.verdict)
+    lp = live[live.verdict_live.str.startswith("VALID")]
+    won = lp.status.str.startswith("WON")
+    failed = lp.status.str.startswith("FAILED") | (lp.status.str.startswith("time out") & ~lp.status.str.contains("10% taken"))
+    res = int(won.sum()), int(failed.sum())
+    missed = live[~live.verdict_live.str.startswith("VALID") & live.status.str.startswith("WON")]
     lines = ["# Scoreboard", "", f"_Updated {M.dates[-1]}. Reference metric for our progress. A trade WINS if it reaches +10% before a daily close beyond the stop._", "",
              f"## Live (since v4 went live, {GO_LIVE})", "", "| Spotted | Passed (traded) | Won | Failed | Open | Filtered out |", "|---|---|---|---|---|---|",
              f"| {len(live)} | {len(lp)} | {int(res[0])} | {int(res[1])} | {len(lp) - int(res[0]) - int(res[1])} | {len(live) - len(lp)} |", "",
+             "Verdicts are frozen as they were on the day; later rule changes do not rewrite this record.",
+             (f"Filtered out on the day but would have won: {len(missed)} (" + ", ".join(f"{r.setup} {r.entry_day}" for r in missed.itertuples()) + ")") if len(missed) else "", "",
              "## Whole history 2011-2026 (current rules, as tested)", "",
              f"**System Score {sc['all']['score']}** (accuracy {sc['all']['accuracy']}%, capture {sc['all']['capture']}% = {sc['all']['caught']} of {sc['all']['moves']} moves of 10%+, filter {sc['all']['filter']}%). "
              f"Trades {sc['all']['trades_per_year']} a year; high grade {sc['all']['high_grade_per_year']} a year at {sc['all']['high_grade_acc']}%.", "",
@@ -235,7 +243,10 @@ def process(d, days, source, send=None, since="2026-09-01"):
         prev = J[J.key == k]
         src = prev.source.iloc[0] if len(prev) else (source if day in days else "backfill")
         logged = prev.logged.iloc[0] if len(prev) else today
-        keep.append(row(s, out, src, logged))
+        r_ = row(s, out, src, logged)
+        # what the system said on the day is frozen (later rule changes do not rewrite the live record)
+        r_["verdict_live"] = (prev.verdict_live.iloc[0] if len(prev) and "verdict_live" in prev and prev.verdict_live.iloc[0] else r_["verdict"])
+        keep.append(r_)
         live_keys.add(k)
         txt = message(s, out)
         details[k] = f"{k.split('|')[0]} | {s['setup_day']}\n" + txt + (f"\nOutcome so far: {out.get('status')}, best {out.get('best')}%" if not s["pending"] else "")
