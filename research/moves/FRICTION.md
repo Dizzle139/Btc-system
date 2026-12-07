@@ -1,10 +1,10 @@
 # Friction report — live system
 
-_Data to 2026-11-30. Regenerate: `python research/moves/friction_report.py`._
+_Data to 2026-12-06. Regenerate: `python research/moves/friction_report.py`._
 
 ## 1. Summary
 
-System Score **25** (2011–18: 20, 2019–26: 31) · accuracy 90% · capture 11% (30 of 279 moves) · filter 64% · 4.4 trades/yr · high grade 17 (94%)
+System Score **25** (2011–18: 20, 2019–26: 31) · accuracy 90% · capture 11% (30 of 279 moves) · filter 64% · 4.5 trades/yr · high grade 17 (94%)
 
 ## 2. Where it works — by market setting (traded signals)
 
@@ -13,6 +13,7 @@ System Score **25** (2011–18: 20, 2019–26: 31) · accuracy 90% · capture 11
 | BEARISH | long | 1 | 1 | 100% |
 | BEARISH | short | 27 | 26 | 96% |
 | BULLISH | long | 1 | 1 | 100% |
+| BULLISH | short | 1 | 1 | 100% |
 | LEANING | long | 6 | 5 | 83% |
 | LEANING | short | 6 | 4 | 67% |
 | NEUTRAL | long | 25 | 23 | 92% |
@@ -37,7 +38,7 @@ System Score **25** (2011–18: 20, 2019–26: 31) · accuracy 90% · capture 11
 | 2023 | 5 | 5 | 0 | 6 | 2 |
 | 2024 | 6 | 6 | 0 | 14 | 2 |
 | 2025 | 6 | 6 | 0 | 10 | 2 |
-| 2026 | 3 | 3 | 0 | 7 | 3 |
+| 2026 | 4 | 4 | 0 | 7 | 3 |
 
 ## 4. Every failed trade
 
