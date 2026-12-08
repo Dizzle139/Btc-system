@@ -127,6 +127,14 @@ def message(s, out):
                       tp1=fmt(setuplib.plan(s)["tp1"]), tp2=fmt(setuplib.plan(s)["tp2"]))]
         if s["zone"]:
             lines.append(f"Zone: {s['zone']}")
+        if s["setup"] == "TH" and s["entry_day"] >= (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=3)).strftime("%Y-%m-%d"):
+            try:                                   # live alerts only; info line, never changes the verdict
+                import re, xvol
+                m = re.search(r"on ([\d.]+)x volume", s["zone"] or "")
+                xl = xvol.line(s["entry_day"], float(m.group(1)) if m else None)
+                if xl: lines.append(xl)
+            except Exception:
+                pass
     zb = zone_bounds(s)
     if zb and not s["pending"] and s["setup"] in ("S6", "WR"):
         dist = (zb[0] / s["entry"] - 1) * 100 if s["side"] < 0 else (s["entry"] / zb[1] - 1) * 100
