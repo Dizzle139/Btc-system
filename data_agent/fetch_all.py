@@ -21,6 +21,9 @@ Runs on GitHub Actions (its servers can reach these sites; Claude's workspace ca
     data/btc_marketcap.csv     Coin Metrics community API (free, no key): BTC market cap (supply x price), daily
     data/fed_funds.csv         New York Fed markets API (free, no key): effective federal funds rate, daily
     data/fear_greed.csv        alternative.me (free, no key): Crypto Fear & Greed Index, daily from 2018
+  Independent exchanges (added Dec 7, 2026; mode "exchanges" fetches only these)
+    data/coinbase_1D.csv       Coinbase Exchange public API, BTC-USD daily from Jul 2015
+    data/bitfinex_1D.csv       Bitfinex public API, tBTCUSD daily from 2013
 Every file gets a validation line in data/DATA_REPORT.md (rows, range, gaps).
 """
 import io, os, time, zipfile, sys
@@ -253,6 +256,37 @@ def fear_greed():
     return d
 
 
+def coinbase_1d(start="2015-07-20"):
+    """Coinbase Exchange public candles, BTC-USD daily (UTC days), 300 per request. Independent check on Bitstamp."""
+    rows, t = [], pd.Timestamp(start, tz="UTC")
+    end_all = pd.Timestamp.now(tz="UTC").normalize()
+    while t < end_all:
+        e = min(t + pd.Timedelta(days=299), end_all)
+        r = get("https://api.exchange.coinbase.com/products/BTC-USD/candles",
+                params={"granularity": 86400, "start": t.isoformat(), "end": e.isoformat()})
+        rows += r.json(); t = e + pd.Timedelta(days=1); time.sleep(0.4)
+    d = pd.DataFrame(rows, columns=["ts", "low", "high", "open", "close", "volume"]).drop_duplicates("ts").sort_values("ts")
+    d["time"] = pd.to_datetime(d.ts, unit="s", utc=True)
+    d = d[d.time < end_all]
+    return d[["time", "open", "high", "low", "close", "volume"]].reset_index(drop=True)
+
+
+def bitfinex_1d(start="2013-01-01"):
+    """Bitfinex public candles, tBTCUSD daily (UTC days). Independent check on Bitstamp."""
+    rows, ms = [], int(pd.Timestamp(start, tz="UTC").timestamp() * 1000)
+    end_all = pd.Timestamp.now(tz="UTC").normalize()
+    for _ in range(10):
+        r = get("https://api-pub.bitfinex.com/v2/candles/trade:1D:tBTCUSD/hist", params={"limit": 10000, "sort": 1, "start": ms})
+        b = r.json()
+        if not b: break
+        rows += b; ms = b[-1][0] + 1; time.sleep(2)
+        if len(b) < 10000: break
+    d = pd.DataFrame(rows, columns=["ts", "open", "close", "high", "low", "volume"]).drop_duplicates("ts").sort_values("ts")
+    d["time"] = pd.to_datetime(d.ts, unit="ms", utc=True)
+    d = d[d.time < end_all]
+    return d[["time", "open", "high", "low", "close", "volume"]].reset_index(drop=True)
+
+
 def run(name, fn, path, step=None):
     try:
         d = fn()
@@ -269,6 +303,12 @@ def run(name, fn, path, step=None):
 
 if __name__ == "__main__":
   only = sys.argv[1] if len(sys.argv) > 1 else "all"      # "macro" = only the macro/other-market files
+  if only in ("all", "exchanges"):        # added 2026-12-07: independent exchanges to check the system's data
+    run("coinbase 1D", coinbase_1d, "coinbase_1D.csv", pd.Timedelta(days=1))
+    run("bitfinex 1D", bitfinex_1d, "bitfinex_1D.csv", pd.Timedelta(days=1))
+  if only == "exchanges":
+    (OUT / "DATA_REPORT_exchanges.md").write_text("| file | rows | from | to | gaps |\n|---|---|---|---|---|\n" + "\n".join(report) + "\n")
+    sys.exit(0)
   if only != "macro":
     run("bitstamp 1D", lambda: bitstamp(86400, "2011-08-01"), "btc_1D.csv", pd.Timedelta(days=1))
     run("bitstamp 4H", lambda: bitstamp(14400, "2014-01-01"), "btc_4H.csv", pd.Timedelta(hours=4))
