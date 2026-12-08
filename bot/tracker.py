@@ -60,22 +60,22 @@ def updates(M, send):
         ev = [x for x in r["events"].split(";") if x]
         side, px, now = s["side"], s["entry"], float(M.C[-1])
         pnl = lambda price: (price / px - 1) * side * 100
-        tag = f"{r['setup']} {r['side'].upper()}"
+        import tgfmt
         new = []
         if o.get("hit10") and "tp1" not in ev:
-            new.append(("tp1", f"✅ {tag} · +10% hit at {fmt(float(r['tp1']))}\nTake half. Move stop to {fmt(px)}. Now {pnl(now):+.1f}%"))
+            new.append(("tp1", tgfmt.tp1(r["setup"], r["side"].upper(), float(r["tp1"]), px, pnl(now))))
         if o.get("result") in ("won", "failed") and o.get("day") and "closed" not in ev:
             st = o["status"]
             if st.startswith("FAILED - safety"):
-                txt = f"🛑 {tag} closed · safety order hit · {o.get('ret', 0):+.1f}%"
+                txt = tgfmt.closed(r["setup"], r["side"].upper(), "safety", o.get("ret", 0), "The safety stop order was hit.")
             elif st.startswith("FAILED - stopped"):
-                txt = f"🛑 {tag} closed · stop hit (daily close) · {o.get('ret', 0):+.1f}%\nClose the trade."
+                txt = tgfmt.closed(r["setup"], r["side"].upper(), "stop", o.get("ret", 0), f"Daily close beyond {fmt(float(r['stop']))}. Close the trade.")
             elif "3R" in st:
-                txt = f"🏁 {tag} closed · 3x target hit · {o.get('ret', 0):+.1f}%\nClose the rest."
+                txt = tgfmt.closed(r["setup"], r["side"].upper(), "3R", o.get("ret", 0), "Close the rest. Half at +10%, half at Target 2.")
             elif "runner stopped" in st:
-                txt = f"🏁 {tag} closed · rest stopped at entry · +{setuplib.TP1 * 50:.0f}%"
+                txt = tgfmt.closed(r["setup"], r["side"].upper(), "runner", setuplib.TP1 * 50, "The rest closed at your entry. Half was taken at +10%.")
             else:
-                txt = f"⏱ {tag} · 120-day limit reached\nClose what is left at {fmt(float(M.C[M.pos[o['day']]]))}."
+                txt = tgfmt.closed(r["setup"], r["side"].upper(), "time", float(o.get("ret", 0) or 0), f"Close what is left at {fmt(float(M.C[M.pos[o['day']]]))}.")
             new.append(("closed", txt))
             T.at[k, "state"], T.at[k, "result"], T.at[k, "closed_day"] = "closed", o["result"], o["day"]
             T.at[k, "ret_pct"] = str(o.get("ret", ""))
@@ -95,39 +95,40 @@ def updates(M, send):
     return out
 
 
-def record_text(T, since="2026-12-03"):
+SINCE = "2026-12-03"      # live record start (go-live); replays may change it
+
+
+def record_text(T, since=None):
+    since = since or SINCE
     t = T[T.entry_day >= since] if len(T) else T
     closed = t[t.state == "closed"] if len(t) else t
     won = int((closed.result == "won").sum()) if len(closed) else 0
     rets = pd.to_numeric(closed.ret_pct, errors="coerce").dropna() if len(closed) else pd.Series(dtype=float)
-    return (f"Live record: {len(closed)} closed ({won} won)" + (f", avg {rets.mean():+.1f}%" if len(rets) else "") + f" · {len(t) - len(closed)} open")
+    return (f"{len(closed)} closed ({won} won)" + (f", avg {rets.mean():+.1f}%" if len(rets) else "") + f"  ·  {len(t) - len(closed)} open")
 
 
 def weekly_summary(M, B, J):
-    """One clean Sunday message: bias, open trades, live record, zones and blocked signals of the week."""
+    """Easy-to-read Sunday message (tgfmt layout)."""
+    import tgfmt
     T = load()
     day, now = M.dates[-1], float(M.C[-1])
     wk0 = M.dates[max(0, M.n - 7)]
-    lab = B["label"].split(" - ")[0].split(" (")[0].title()
-    L = [f"📊 Week to {pd.Timestamp(day):%b %-d} · BTC {fmt(now)}",
-         f"Bias: {lab} · {'bull' if M.bull_phase[-1] else 'bear'} phase" + (" · no precedent" if "NO PRECEDENT" in B["label"] else "")]
+    lab = B["label"].split(" - ")[0].split(" (")[0].title() + (" (no precedent)" if "NO PRECEDENT" in B["label"] else "")
     op = T[T.state != "closed"] if len(T) else T
+    ol = []
     for _, r in op.iterrows():
         side = 1 if r["side"] == "long" else -1
         px = float(r["entry"])
         stop = px if r["state"] == "half taken" else float(r["stop"])
         nxt = float(r["tp2"]) if r["state"] == "half taken" else float(r["tp1"])
-        L.append(f"Open: {r['setup']} {r['side']} {(now / px - 1) * side * 100:+.1f}% · stop {fmt(stop)} · next {fmt(nxt)}" + (" · ½ taken" if r["state"] == "half taken" else ""))
-    if not len(op):
-        L.append("Open: none")
+        ol += [f"{tgfmt.NAMES.get(r['setup'], r['setup'])} {r['side']}  <b>{(now / px - 1) * side * 100:+.1f}%</b>",
+               f"<i>stop {fmt(stop)}  ·  next {fmt(nxt)}" + ("  ·  half taken" if r["state"] == "half taken" else "") + "</i>"]
     cl = T[(T.state == "closed") & (T.closed_day >= wk0)] if len(T) else T
-    for _, r in cl.iterrows():
-        L.append(f"Closed: {r['setup']} {r['side']} {r['result']} ({float(r['ret_pct']):+.1f}%)")
-    L.append(record_text(T))
+    cls = [f"{tgfmt.NAMES.get(r['setup'], r['setup'])} {r['side']}  <b>{float(r['ret_pct']):+.1f}%</b>" for _, r in cl.iterrows()]
+    wl = None
     if len(J):
         wk = J[(J.setup_day >= wk0) | (J.entry_day >= wk0)]
         nw, nf = int((wk.verdict == "watching").sum()), int(wk.verdict.str.startswith("NO TRADE").sum())
         if nw or nf:
-            L.append(f"This week: {nw} zone(s) reached, {nf} signal(s) blocked by the filter")
-    L.append("Quiet weeks are normal. Research, not financial advice.")
-    return "\n".join(L)
+            wl = f"This week: {nw} zone(s) reached, {nf} signal(s) blocked by the filter"
+    return tgfmt.weekly(f"{pd.Timestamp(day):%b %-d}", now, lab, "Bull" if M.bull_phase[-1] else "Bear", ol, cls, record_text(T), wl)

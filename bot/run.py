@@ -135,10 +135,9 @@ def turn_short(m):
         drop = re.search(r"Extended (?:drop|rise): ([+-]?[\d.]+%) in 30 days", m) or re.search(r"Sharp (?:drop|rise): ([+-]?[\d.]+%) in 7 days", m)
         items = re.search(r"(\d) of 4 items", m).group(1)
         past = re.search(r"all past alerts on this side: (\d+) alerts: (\d+)%", m)
-        lines = [f"🔔 TURN WATCH · possible {side}",
-                 (f"{'Down' if side == 'BOTTOM' else 'Up'} {drop.group(1).lstrip('+-')} " + ("in 30 days" if "30 days" in drop.group(0) else "in 7 days") + " · " if drop else "") + f"{items} of 4 signs",
-                 (f"Past alerts: {past.group(2)}% saw a 10% {'bounce' if side == 'BOTTOM' else 'pullback'} (not a trade)" if past else "Not a trade")]
-        return "\n".join(lines)
+        import tgfmt
+        mv = (f"{'Down' if side == 'BOTTOM' else 'Up'} {drop.group(1).lstrip('+-')} " + ("in 30 days" if "30 days" in drop.group(0) else "in 7 days")) if drop else "Sharp move"
+        return tgfmt.turn(side, mv, items, past.group(2) if past else "?")
     except Exception:
         return m
 

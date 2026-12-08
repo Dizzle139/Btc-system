@@ -129,32 +129,24 @@ def _why(s):
     return z
 
 
-def short_message(s, out):
-    """Clean phone-first Telegram alert (user 2026-12-08). The full text stays in journal/SETUPS.md."""
+def short_message(s, out, market_vol=None):
+    """Easy-to-read Telegram alert (user 2026-12-08): bold layout + Quality stars. Full text stays in journal/SETUPS.md."""
+    import tgfmt
     c = s["ctx"]
-    side = "LONG" if s["side"] > 0 else "SHORT"
     if s["pending"]:
-        trig = "daily trend breaks " + ("up" if s["side"] > 0 else "down")
-        return "\n".join([f"👀 WATCH · possible {s['setup']} {side}",
-                          f"Zone {s['zone'].split(' ')[-1] if s['zone'] else ''} reached. Trade only if the {trig} within 15 days"
-                          + (f" (no close {'below' if s['side'] > 0 else 'above'} {fmt(s['stop'])})." if s["stop"] else ".")])
+        return tgfmt.watch(s["setup"], s["side"], (s["zone"] or "").split(" ")[-1], s["stop"])
     p = setuplib.plan(s)
-    L = [f"{'🟢' if s['side'] > 0 else '🔴'} {side} BTC · {s['setup']} {s['name']}" + (f" · grade {s['grade']}" if s["grade"] else ""),
-         f"Entry  {fmt(s['entry'])}",
-         f"Stop   {fmt(s['stop'])} (daily close {'below' if s['side'] > 0 else 'above'}) · {'-' if s['side'] > 0 else '+'}{c['stop_pct']}%",
-         f"Safety {fmt(p['safety'])}",
-         f"Take ½ {fmt(p['tp1'])} ({'+' if s['side'] > 0 else '-'}10%) → stop to entry",
-         f"Rest   {fmt(p['tp2'])} (3x stop)",
-         f"Size   {int(p['size'] * 100)}%" + (f" · Record: {RECORD10[s['setup']].split(' (')[0].replace('trades, ', 'trades, ')}" if s["setup"] in RECORD10 else "")]
-    L.append(f"Why: {_why(s)}")
     zb = zone_bounds(s)
+    chasing = False
     if zb and s["setup"] in ("S6", "WR"):
         dist = (zb[0] / s["entry"] - 1) * 100 if s["side"] < 0 else (s["entry"] / zb[1] - 1) * 100
-        if dist > 8:
-            L.append(f"⚠️ Chasing: entry {dist:.0f}% from the zone (80% won vs 90% near it)")
-    if TIER[s["setup"]] == "SECONDARY":
-        L.append("Less proven setup")
-    return "\n".join(L)
+        chasing = dist > 8
+    why = _why(s)
+    if market_vol and s["setup"] == "TH":
+        why = why.replace(" volume,", f" volume ({market_vol} across exchanges),", 1)
+    return tgfmt.trade(s["setup"], s["side"], s["entry"], s["stop"], c["stop_pct"] or 0, p["safety"], p["tp1"], p["tp2"], p["size"],
+                       why=why[:1].upper() + why[1:], grade=s["grade"], core=TIER[s["setup"]] == "CORE", chasing=chasing,
+                       with_bias=bool(c["bias_with"]))
 
 
 def message(s, out):
@@ -349,14 +341,13 @@ def process(d, days, source, send=None, since="2026-09-01"):
                     continue
                 with open(JDIR / "watch_sent.csv", "a") as f_:
                     f_.write(f"{s['setup']}|{s['zone']}\n")
-            tg = short_message(s, out)
+            mv = None
             if s["setup"] == "TH" and not s["pending"]:
+                import re as _re
                 xl = [l for l in txt.splitlines() if l.startswith("Market-wide volume")]
-                if xl:
-                    import re as _re
-                    mm = _re.search(r"median ([\d.]+)x the 20-day average - (.*)\.$", xl[0])
-                    if mm:
-                        tg = tg.replace("\nWhy:", f"\nMarket volume {mm.group(1)}x · {mm.group(2).split(' - ')[0]}\nWhy:", 1)
+                mm = _re.search(r"median ([\d.]+)x", xl[0]) if xl else None
+                mv = f"{mm.group(1)}x" if mm else None
+            tg = short_message(s, out, mv)
             msgs.append(tg)
             if not s["pending"] and source == "live":
                 tracker.open_trade(s, today)
@@ -377,9 +368,8 @@ def process(d, days, source, send=None, since="2026-09-01"):
         BL.to_csv(bp, index=False)
         base = lambda x: x.split(" - ")[0].split(" (")[0]
         if B["date"] in days and prev_bias and base(prev_bias) != base(B["label"]):      # option C: real changes only (not the no-precedent note); Sunday is in the weekly summary
-            msgs.insert(0, f"🔄 Bias: {base(prev_bias).title()} → {base(B['label']).title()}\n"
-                           f"Historically up 10% first {B['up_first'][0]}% / {B['up_first'][1]}% of the time"
-                           + (" (no precedent today: it does not block or upgrade trades)" if "NO PRECEDENT" in B["label"] else ""))
+            import tgfmt
+            msgs.insert(0, tgfmt.bias(base(prev_bias), base(B["label"]), B["up_first"][0], B["up_first"][1], "NO PRECEDENT" in B["label"]))
     # context alerts (not trades)
     cp = JDIR / "context.csv"
     CX = pd.read_csv(cp, dtype=str).fillna("") if cp.exists() else pd.DataFrame(columns=["day", "kind", "close", "note"])
