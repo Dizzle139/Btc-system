@@ -1,6 +1,10 @@
 [
  {
-  "label": "Target 1 hit (real: Nov 11 2024)",
-  "text": "✅ <b>Volume Thrust long  ·  Target 1 hit</b>\n\nTake half at <b>83,201</b>\nMove the stop to <b>75,637</b> (entry)\n\n<i>Now +17.4%</i>"
+  "label": "Scenario A: Target 2 hit (what really happened, Nov 21 2024)",
+  "text": "🏁 <b>Volume Thrust long  ·  Target 2 hit</b>\n\nTrade closed  ·  <b>+18.8%</b>\n\n<i>Close the rest. Half at +10%, half at Target 2.</i>"
+ },
+ {
+  "label": "Scenario B: price falls back, rest stopped at entry (made-up alternative)",
+  "text": "🏁 <b>Volume Thrust long  ·  rest stopped at entry</b>\n\nTrade closed  ·  <b>+5.0%</b>\n\n<i>The rest closed at your entry. Half was taken at +10%, so the trade still made money.</i>"
  }
 ]
