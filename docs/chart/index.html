@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTC System Trades</title>
+<meta name="claude:search" content="An interactive Bitcoin daily candle chart with every trade a rules-based signal system took drawn on it. Tap a trade to see its entry, stop, safety stop and two targets as lines, and how it ended. Filter the trade list by open, live, losses, longs, shorts or top-rated. Dark navy trading-desk look, like a marked-up TradingView chart.">
+<meta name="description" content="Every trade the BTC system has taken, drawn on the daily Bitcoin chart: entries, stops, targets and results, plus live trades.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm trading desk - what the system did, on the price itself
+   IDEA: the trader's own chart with the system's trades drawn on it, like a marked-up printout
+   PICTURE: the candle chart, large, with entries, stops and targets of the chosen trade
+   COLOUR/TYPE: deep sea ground, white ink, teal for longs and wins, pink-red for shorts and losses, amber for open; Hanken Grotesk
+   LAYOUT: status strip, chart, chosen-trade card, filters, trade list */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2f50;--line:#1e4570;--ink:#f3f7fb;--mute:#9db4cc;--win:#2bd4a4;--loss:#ff5c8a;--open:#ffc857;--sky:#8fd3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px)}
+</style>
+</head>
+<body>
+<style>
+header{padding:18px 0 10px}
+h1{font-weight:300;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.strip{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:15px}
+.strip b{color:var(--ink);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+</style>
+<header class="wrap">
+  <h1>BTC System — trades on the chart</h1>
+  <div class="strip" id="strip"><span>Loading the latest data…</span></div>
+</header>
+
+<style>
+#chartBox{position:relative;height:min(62vh,620px);min-height:340px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#chart{position:absolute;inset:0}
+#legend{position:absolute;left:10px;top:8px;z-index:3;font-size:13px;color:var(--mute);pointer-events:none;line-height:1.35}
+#legend b{color:var(--ink)}
+</style>
+<div id="chartBox"><div id="legend"></div><div id="chart"></div></div>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.card h2{font-size:20px;font-weight:600;margin:0 0 4px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 18px;margin:10px 0}
+.lv div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}
+.lv span{color:var(--mute)} .lv b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl{color:var(--mute);font-size:15px}
+.win{color:var(--win)}.loss{color:var(--loss)}.open{color:var(--open)}
+.stars{color:var(--open);letter-spacing:1px}
+</style>
+<main class="wrap">
+  <section class="card" id="sel"><h2>Tap a trade below (or a marker) to draw it on the chart</h2>
+    <div class="tl">Teal arrows are longs, pink arrows are shorts. Circles mark where a trade ended: teal won, pink lost, amber still open.</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+.chips button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.sum{color:var(--mute);font-size:15px;margin:4px 0 8px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;min-height:48px}
+.list li:hover,.list li.on{background:#123a63}
+.list .d{color:var(--mute);font-variant-numeric:tabular-nums;font-size:15px}
+.list .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .r{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;padding:1px 7px;border-radius:999px;background:var(--open);color:#0a2540;margin-left:6px;vertical-align:2px}
+@media(max-width:600px){.list li{grid-template-columns:5.6em minmax(0,1fr) auto}}
+</style>
+  <div class="chips" id="chips"></div>
+  <div class="sum" id="sum"></div>
+  <ul class="list" id="list"></ul>
+
+<style>
+footer{color:var(--mute);font-size:14px;padding:22px 0 40px}
+</style>
+  <footer id="foot">Tested history (2011 to today, same rules as the bot) plus live trades the bot has alerted since Dec 3, 2026. Updated after every daily close. Research, not financial advice.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const n = x => x == null ? "–" : Math.abs(x) >= 1000 ? Math.round(x).toLocaleString("en-US") : (+x).toFixed(2);
+const t = d => Date.parse(d + "T00:00:00Z") / 1000;
+const fmtD = d => d ? new Date(d + "T00:00:00Z").toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"}) : "";
+const STARS = {3: "★★★", 2: "★★☆", 1: "★☆☆"}, WON = {3: 96, 2: 93, 1: 85};
+let D, chart, candles, segs = {}, sel = null, filter = "all";
+
+function resText(r) {
+  if (r.result === "won") return {txt: r.ret != null ? `${r.ret >= 0 ? "+" : ""}${(+r.ret).toFixed(1)}%` : "won", cls: "win"};
+  if (r.result === "failed") return {txt: r.ret != null ? `${(+r.ret).toFixed(1)}%` : "lost", cls: "loss"};
+  return {txt: r.half ? "open · ½ taken" : "open", cls: "open"};
+}
+const sideWord = r => r.side > 0 ? "long" : "short";
+
+function strip() {
+  const live = D.trades.filter(r => r.source === "live");
+  const op = D.trades.filter(r => r.result === "open");
+  $("strip").innerHTML = `<span>BTC <b>${n(D.close)}</b> · close of ${esc(fmtD(D.updated))}</span>` +
+    `<span>Bias <b>${esc(D.bias)}</b>${D.no_precedent ? " (no precedent)" : ""} · ${esc(D.phase_now)} phase</span>` +
+    `<span class="pill">Live record: ${esc(D.record_live)}</span>` +
+    `<span>${op.length ? `<b class="open">${op.length} open trade${op.length > 1 ? "s" : ""}</b>` : "No open trades"}</span>`;
+}
+
+function build() {
+  const el = $("chart");
+  chart = LightweightCharts.createChart(el, {
+    autoSize: true,
+    layout: {background: {color: "transparent"}, textColor: "#9db4cc", fontFamily: "Hanken Grotesk, system-ui, sans-serif"},
+    grid: {vertLines: {color: "rgba(30,69,112,.45)"}, horzLines: {color: "rgba(30,69,112,.45)"}},
+    rightPriceScale: {borderColor: "#1e4570", mode: LightweightCharts.PriceScaleMode.Logarithmic},
+    timeScale: {borderColor: "#1e4570", rightOffset: 8},
+    crosshair: {mode: LightweightCharts.CrosshairMode.Normal},
+  });
+  const ph = chart.addHistogramSeries({priceScaleId: "ph", priceLineVisible: false, lastValueVisible: false,
+    autoscaleInfoProvider: () => ({priceRange: {minValue: 0, maxValue: 1}})});
+  chart.priceScale("ph").applyOptions({scaleMargins: {top: 0, bottom: 0}, visible: false});
+  ph.setData(D.phase.map(([tm, v]) => ({time: tm, value: v === 0 ? 1 : 0, color: "rgba(255,92,138,.07)"})));
+  candles = chart.addCandlestickSeries({upColor: "#2bd4a4", downColor: "#ff5c8a", borderVisible: false, wickUpColor: "#2bd4a4", wickDownColor: "#ff5c8a"});
+  candles.setData(D.candles.map(([tm, o, h, l, c]) => ({time: tm, open: o, high: h, low: l, close: c})));
+  const ema = chart.addLineSeries({color: "#b8a6e8", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false});
+  ema.setData(D.ema.map(([tm, v]) => ({time: tm, value: v})));
+  const mk = (color, style, w) => chart.addLineSeries({color, lineStyle: style, lineWidth: w, priceLineVisible: false, lastValueVisible: true, crosshairMarkerVisible: false});
+  segs = {t2: mk("#2bd4a4", 0, 2), t1: mk("#2bd4a4", 2, 2), entry: mk("#ffc857", 0, 2), stop: mk("#ff5c8a", 2, 2), safety: mk("#ff5c8a", 1, 1)};
+  markers();
+  chart.subscribeClick(p => {
+    if (!p.time) return;
+    const hit = D.trades.find(r => t(r.day) === p.time) || D.trades.find(r => r.end && t(r.end) === p.time);
+    if (hit) pick(D.trades.indexOf(hit), true);
+  });
+  chart.subscribeCrosshairMove(p => {
+    const b = p.time && p.seriesData.get(candles);
+    $("legend").innerHTML = b ? `${esc(fmtD(new Date(p.time * 1000).toISOString().slice(0, 10)))} · O <b>${n(b.open)}</b> H <b>${n(b.high)}</b> L <b>${n(b.low)}</b> C <b>${n(b.close)}</b>` : "Daily · Bitstamp · purple line = weekly EMA200 · pink tint = halving bear phase";
+  });
+  $("legend").textContent = "Daily · Bitstamp · purple line = weekly EMA200 · pink tint = halving bear phase";
+  chart.timeScale().setVisibleRange({from: t(D.updated) - 400 * 86400, to: t(D.updated) + 10 * 86400});
+}
+
+function markers() {
+  const m = [];
+  D.trades.forEach((r, i) => {
+    const col = r.result === "won" ? "#2bd4a4" : r.result === "failed" ? "#ff5c8a" : "#ffc857";
+    m.push({time: t(r.day), position: r.side > 0 ? "belowBar" : "aboveBar", shape: r.side > 0 ? "arrowUp" : "arrowDown",
+            color: r.side > 0 ? "#2bd4a4" : "#ff5c8a", text: r.setup + (i === sel ? " ◀" : ""), size: i === sel ? 2 : 1});
+    if (r.end) m.push({time: t(r.end), position: r.side > 0 ? "aboveBar" : "belowBar", shape: "circle", color: col, text: "", size: 1});
+  });
+  m.sort((a, b) => a.time - b.time);
+  candles.setMarkers(m);
+}
+
+function pick(i, fromChart) {
+  sel = i;
+  const r = D.trades[i];
+  const a = t(r.day), last = D.candles[D.candles.length - 1][0];
+  const b = r.end ? t(r.end) : last;
+  const seg = v => [{time: a, value: v}, {time: Math.max(b, a + 86400), value: v}];
+  segs.entry.setData(seg(r.entry)); segs.stop.setData(seg(r.stop)); segs.safety.setData(seg(r.safety));
+  segs.t1.setData(seg(r.tp1)); segs.t2.setData(seg(r.tp2));
+  markers();
+  const span = Math.max(b - a, 20 * 86400);
+  chart.timeScale().setVisibleRange({from: a - span * .9, to: b + span * .6});
+  const rs = resText(r);
+  const steps = [`Entry ${fmtD(r.day)}`];
+  if (r.t1) steps.push(`Target 1 ${fmtD(r.t1)} (half taken, stop to entry)`);
+  if (r.end) steps.push(`${r.result === "won" ? (r.status.includes("3R") ? "Target 2" : "Rest closed") : "Stopped"} ${fmtD(r.end)}`);
+  else steps.push("still open");
+  $("sel").innerHTML = `<h2>${r.side > 0 ? "🟢" : "🔴"} ${esc(r.name)} ${sideWord(r)} · <span class="${rs.cls}">${esc(rs.txt)}</span></h2>
+    <div class="tl"><span class="stars">${STARS[r.stars]}</span> ${WON[r.stars]}% won in testing · ${esc(r.why)}${r.source === "live" ? ' · <b class="open">LIVE</b>' : ""}</div>
+    <div class="lv"><div><span>Entry</span><b>${n(r.entry)}</b></div><div><span>Stop</span><b class="loss">${n(r.stop)}</b></div>
+    <div><span>Target 1</span><b class="win">${n(r.tp1)}</b></div><div><span>Target 2</span><b class="win">${n(r.tp2)}</b></div>
+    <div><span>Safety</span><b>${n(r.safety)}</b></div><div><span>Size</span><b>${Math.round(r.size * 100)}%</b></div></div>
+    <div class="tl">${steps.map(esc).join(" → ")}</div>`;
+  document.querySelectorAll("#list li").forEach(li => li.classList.toggle("on", +li.dataset.i === i));
+  if (fromChart) document.querySelector(`#list li[data-i="${i}"]`)?.scrollIntoView({block: "nearest"});
+  else $("chartBox").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+const FILTERS = [["all", "All trades"], ["open", "Open"], ["live", "Live"], ["loss", "Losses"], ["long", "Longs"], ["short", "Shorts"], ["s3", "★★★ only"]];
+function list() {
+  $("chips").innerHTML = FILTERS.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${l}</button>`).join("");
+  const keep = r => filter === "all" || (filter === "open" && r.result === "open") || (filter === "live" && r.source === "live") ||
+    (filter === "loss" && r.result === "failed") || (filter === "long" && r.side > 0) || (filter === "short" && r.side < 0) || (filter === "s3" && r.stars === 3);
+  const rows = D.trades.map((r, i) => [r, i]).filter(([r]) => keep(r)).reverse();
+  const done = rows.filter(([r]) => r.result !== "open");
+  const won = done.filter(([r]) => r.result === "won").length;
+  $("sum").textContent = rows.length ? `${rows.length} trades · ${done.length ? Math.round(100 * won / done.length) : 0}% of closed trades won` : "";
+  $("list").innerHTML = rows.length ? rows.map(([r, i]) => {
+    const rs = resText(r);
+    return `<li data-i="${i}" class="${i === sel ? "on" : ""}"><span class="d">${esc(fmtD(r.day))}</span>
+      <span class="n">${r.side > 0 ? "🟢" : "🔴"} ${esc(r.name)} <span class="stars">${STARS[r.stars]}</span>${r.source === "live" ? '<span class="tag">LIVE</span>' : ""}</span>
+      <span class="r ${rs.cls}">${esc(rs.txt)}</span></li>`;
+  }).join("") : `<li style="cursor:default"><span></span><span class="n">${filter === "live" ? "No live trades yet. The first alert will appear here." : "None"}</span><span></span></li>`;
+}
+
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; list(); });
+$("list").addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) pick(+li.dataset.i, false); });
+
+fetch("data.json?v=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(j => {
+  D = j; strip(); build(); list();
+  const op = D.trades.map((r, i) => [r, i]).filter(([r]) => r.result === "open");
+  if (op.length) pick(op[op.length - 1][1], true);
+}).catch(() => { $("strip").textContent = "Could not load the data. Refresh the page in a minute."; });
+}
+</script>
+</body>
+</html>

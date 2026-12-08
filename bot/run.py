@@ -154,6 +154,12 @@ def daily(closed, send_fn, mac=None, asof=None):
     print(f"turn watch {day}: {len(msgs)} alert(s); journal updated")
     smsgs, _ = setupwatch.process(closed, [day], "live", send=send_fn)
     print(f"setup watch {day}: {len(smsgs)} message(s); journal updated")
+    try:                                            # live trade chart data (docs/chart/data.json, GitHub Pages)
+        import chartdata
+        chartdata.write_from(closed)
+        print("chart data updated")
+    except Exception as ex:
+        print("chart data not updated:", ex)
 
 
 if __name__ == "__main__":
