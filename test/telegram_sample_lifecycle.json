@@ -1,0 +1,22 @@
+[
+ {
+  "label": "1 of 5 - the trade alert (after the 2024-11-06 close)",
+  "text": "[TRADE] LONG BTC - TH Volume thrust (less proven setup)\nEntry: 75,637 (daily close 2024-11-06)\nStop: a daily close below 69,284 (9.2% away); safety stop order 63,741\nSize: 100% of a normal position\nTake half at 83,201 (+10%), then move the stop to the entry\nRest at 96,444 (3x the stop distance)\nWhy: thrust day: +9.0% on 4.3x volume, new 20-day closing high\nBias: NEUTRAL - Trend: WITH the trend\nRecord: TH 26 trades, 92% won (random 68%)\nTracking this trade: you will get an update at +10%, at the 3x target, or if the stop closes. Research, not financial advice."
+ },
+ {
+  "label": "2 of 5 - Sunday summary while the trade is open",
+  "text": "[WEEKLY SUMMARY] week ending 2024-11-10 - BTC close 80,425\nBias: NEUTRAL (up 10% first 68% / 60% historically) - no precedent, so it does not block or upgrade trades\nHalving phase: bull; close above the weekly EMA200 (39,707).\n\nOpen trades:\n- TH long from 75,637 (2024-11-06): now +6.3%; stop (daily close) 69,284; next target 83,201\nLive record since 2026-12-03: 0 closed (0 won, 0 lost); 0 open. Tested history: 92% won.\n\nQuiet weeks are normal: about 6 trades a year. Research, not financial advice."
+ },
+ {
+  "label": "3 of 5 - update: +10% target hit",
+  "text": "[TRADE UPDATE] TH LONG from 75,637 (2024-11-06)\n+10% TARGET HIT on 2024-11-11 (83,201).\nAction: take HALF the position at 83,201; move the stop on the rest to the entry 75,637.\nRunner target: 96,444 (3x the stop distance). Close now 88,770 (+17.4%)."
+ },
+ {
+  "label": "4 of 5 - update: 3x target hit, trade closed",
+  "text": "[TRADE UPDATE] TH LONG from 75,637 (2024-11-06)\n3R TARGET HIT on 2024-11-21 (96,444). Action: close the rest. Trade result about +18.8% (half at +10%, half at 3R).\nBest move in the trade: +31.0%."
+ },
+ {
+  "label": "5 of 5 - a WATCH message (zone reached, not a trade yet)",
+  "text": "[WATCH] possible S6 SHORT - FVG/OB retest short (core setup)\nPrice reached the daily bearish FVG 60,883-61,365 on 2026-11-26.\nBecomes a trade only on a daily CHoCH or BOS down within 15 days, with no daily close above 61,365.\nBias: BULLISH - Trend: MIXED\nNo action yet. Research, not financial advice."
+ }
+]
