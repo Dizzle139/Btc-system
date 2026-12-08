@@ -1,0 +1,44 @@
+{
+ "2.0": {
+  "system": 90,
+  "halves": [
+   89,
+   91
+  ],
+  "trades": 102,
+  "score": 31,
+  "capture": 15,
+  "TH": [
+   35,
+   86
+  ]
+ },
+ "2.5": {
+  "system": 92,
+  "halves": [
+   95,
+   91
+  ],
+  "trades": 92,
+  "score": 30,
+  "capture": 14,
+  "TH": [
+   25,
+   92
+  ]
+ },
+ "3.0": {
+  "system": 93,
+  "halves": [
+   94,
+   92
+  ],
+  "trades": 87,
+  "score": 29,
+  "capture": 13,
+  "TH": [
+   20,
+   95
+  ]
+ }
+}

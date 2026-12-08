@@ -69,6 +69,7 @@ def bitstamp(step, since):
     d = pd.concat(parts).drop_duplicates("timestamp").sort_values("timestamp")
     d = d.rename(columns={"timestamp": "time"})[["time", "open", "high", "low", "close", "volume"]]
     d["time"] = pd.to_datetime(d["time"].astype("int64"), unit="s", utc=True)
+    d = d[d["time"] + pd.Timedelta(seconds=step) <= pd.Timestamp.now(tz="UTC")]   # never save a candle that is still forming (fix 2026-12-08)
     return d.reset_index(drop=True)
 
 
@@ -290,9 +291,9 @@ def bitfinex_1d(start="2013-01-01"):
 def run(name, fn, path, step=None):
     try:
         d = fn()
-        if (OUT / path).exists():   # never replace a file with a shorter one
+        if (OUT / path).exists():   # never replace a file with a shorter one (one row shorter is allowed: an old forming candle dropped)
             prev = pd.read_csv(OUT / path)
-            if len(d) < len(prev):
+            if len(d) < len(prev) - 1:
                 raise RuntimeError(f"new download has {len(d)} rows, existing file has {len(prev)}: kept the existing file")
         d.to_csv(OUT / path, index=False)
         note(path, d, step)
