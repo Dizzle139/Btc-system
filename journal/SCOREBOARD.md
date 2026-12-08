@@ -1,6 +1,6 @@
 # Scoreboard
 
-_Updated 2026-12-06. Reference metric for our progress. A trade WINS if it reaches +10% before a daily close beyond the stop._
+_Updated 2026-12-07. Reference metric for our progress. A trade WINS if it reaches +10% before a daily close beyond the stop._
 
 ## Live (since v4 went live, 2026-12-03)
 
@@ -13,11 +13,11 @@ Filtered out on the day but would have won: 1 (S6 2026-12-03)
 
 ## Whole history 2011-2026 (current rules, as tested)
 
-**System Score 32** (accuracy 92%, capture 15% = 41 of 279 moves of 10%+, filter 69%). Trades 6.1 a year; high grade 1.2 a year at 95%.
+**System Score 32** (accuracy 92%, capture 15% = 41 of 280 moves of 10%+, filter 63%). Trades 6.1 a year; high grade 1.2 a year at 95%.
 
 | | Spotted | Passed | Won | Failed | Win rate | Filtered out | ...would have won | High grade | ...won |
 |---|---|---|---|---|---|---|---|---|---|
-| ALL | 204 | 93 | 86 | 7 | 92% | 111 | 57 | 19 | 18 |
+| ALL | 230 | 93 | 86 | 7 | 92% | 137 | 79 | 19 | 18 |
 | S1 | 5 | 5 | 5 | 0 | 100% | 0 | 0 | 0 | 0 |
 | S2 | 3 | 0 | 0 | 0 | - | 3 | 2 | 0 | 0 |
 | S4 | 18 | 12 | 11 | 1 | 92% | 6 | 5 | 0 | 0 |
@@ -26,6 +26,7 @@ Filtered out on the day but would have won: 1 (S6 2026-12-03)
 | WR | 25 | 19 | 17 | 2 | 89% | 6 | 4 | 0 | 0 |
 | BD | 78 | 21 | 20 | 1 | 95% | 57 | 23 | 13 | 12 |
 | TH | 26 | 26 | 24 | 2 | 92% | 0 | 0 | 1 | 1 |
+| DP | 26 | 0 | 0 | 0 | - | 26 | 22 | 0 | 0 |
 
 ## Version log
 
