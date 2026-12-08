@@ -101,7 +101,7 @@ class Market:
                 kd = k
             else:
                 kd = int(np.searchsorted(dday, (W.time[k] + W1).tz_convert(None).normalize().to_datetime64()))
-            inv = n
+            inv = n + 1                       # n + 1 = never broken (fix 2026-12-08: with inv = n the live bot treated every unbroken zone as broken today, so BD fired falsely)
             for j in range(k + 1, len(fr)):
                 if (z["side"] == "bull" and fr.close[j] < z["bottom"]) or (z["side"] == "bear" and fr.close[j] > z["top"]):
                     inv = j + 1 if tf == "D" else int(np.searchsorted(dday, (W.time[j] + W1).tz_convert(None).normalize().to_datetime64()))

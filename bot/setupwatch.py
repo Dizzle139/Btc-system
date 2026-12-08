@@ -252,6 +252,18 @@ def write_md(J, details, B=None):
     (JDIR / "SETUPS.md").write_text("\n".join(lines))
 
 
+def watch_worth_sending(s, J):
+    """A WATCH (zone reached, waiting for confirmation) is sent only if the trade could pass the filter once confirmed
+    (not against the trend, the bias or a leaning-up market; stop within the cap) and only the first time for that zone."""
+    c = s["ctx"]
+    if c["trend_score"] == 0 and s["setup"] != "S4": return False
+    if c["bias_against"]: return False
+    if s["side"] < 0 and c.get("leaning_up"): return False
+    if c["stop_pct"] is not None and c["stop_pct"] > setuplib.STOP_CAP: return False
+    f = JDIR / "watch_sent.csv"
+    return f"{s['setup']}|{s['zone']}" not in (set(f.read_text().splitlines()) if f.exists() else set())
+
+
 def process(d, days, source, send=None, since="2026-09-01"):
     """d: closed daily candles. days: candle dates to alert on (normally the last closed day).
     Logs every signal with a setup or entry day on/after `since`; alerts only for `days`."""
@@ -282,6 +294,11 @@ def process(d, days, source, send=None, since="2026-09-01"):
         txt = message(s, out)
         details[k] = f"{k.split('|')[0]} | {s['setup_day']}\n" + txt + (f"\nOutcome so far: {out.get('status')}, best {out.get('best')}%" if not s["pending"] else "")
         if day in days and not len(prev) and TIER[s["setup"]] != "LOG ONLY" and not s.get("dup_of"):
+            if s["pending"]:
+                if not watch_worth_sending(s, J):     # user 2026-12-08: watches only if the trade could pass, once per zone
+                    continue
+                with open(JDIR / "watch_sent.csv", "a") as f_:
+                    f_.write(f"{s['setup']}|{s['zone']}\n")
             msgs.append(txt)
     # watches that were confirmed or dropped stay in the file as history
     old = J[~J.key.isin(live_keys)].copy()
