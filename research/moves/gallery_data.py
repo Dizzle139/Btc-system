@@ -6,10 +6,9 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.path.
 from btcdata import load
 import setuplib, setupwatch, system_score
 from zones import find_fvgs, find_obs, dedupe
-d = load(utc=True); d = d[d.time < pd.Timestamp("2026-11-30", tz="UTC")]
-tv = pd.read_csv(HERE.parent.parent / "data/tradingview/btc_1d.csv"); tv["time"] = pd.to_datetime(tv.time, utc=True)
-ex = tv[(tv.time >= pd.Timestamp("2026-11-30", tz="UTC")) & (tv.time < pd.Timestamp("2026-12-07", tz="UTC"))].copy(); ex["ts"] = (ex.time.astype("int64") // 10**12).astype(int)
-d = pd.concat([d, ex[d.columns]], ignore_index=True)
+d = load(utc=True)
+DDS = pd.read_csv(HERE / "drawdown_study.csv")      # run drawdown_study.py first
+DDK = {(r.setup, r.day): r for r in DDS.itertuples()}
 M, S = setuplib.all_signals(d)
 ZD = dedupe(find_fvgs(d, 2.0) + find_obs(d, 2.0)); WW = M.W.reset_index(drop=True); ZW = dedupe(find_fvgs(WW, 2.0) + find_obs(WW, 2.0))
 def zone_form(s, z):
@@ -68,6 +67,12 @@ def card(s, tag):
     elif s["setup"] == "S4":
         story.append(f"Deep in a bear market (50%+ below the high), a weekly close broke below a bullish weekly zone, then within 4 weeks a weekly close reclaimed it: {s['zone']}.")
         story.append(f"Entry at the reclaim week's close ({px:,.0f}); stop: the lowest low since the break, {s['stop']:,.0f}.")
+    elif s["setup"] == "TH":
+        story.append(f"Bull phase. On {M.dates[e]} the day closed up strongly on heavy volume at a new 20-day closing high ({s['zone']}): buyers stepping in as price leaves its base.")
+        story.append(f"Entry on that close ({px:,.0f}); stop: a daily close below the thrust day's low, {s['stop']:,.0f}.")
+    elif s["setup"] == "DP":
+        story.append(f"Bull phase: price fell 20%+ from its 60-day high, then the daily structure turned up (CHoCH or BOS) on {M.dates[e]}.")
+        story.append(f"Entry {px:,.0f}; stop: a daily close below the dip low, {s['stop']:,.0f}. Logged only - no alert.")
     elif s["setup"] == "S2":
         story.append(f"In a bear phase, price rallied 10%+ off its 60-day low into a bearish weekly zone ({M.dates[i0]}); entry on the first daily CHoCH down ({M.dates[e]}, {px:,.0f}).")
     elif s["setup"] == "S5":
@@ -79,15 +84,19 @@ def card(s, tag):
                 trend=c["trend"], bias=c["bias"], phase=c["phase_text"], below_ath=c["below_ath"], wstruct=c["weekly_structure"], dstruct=c["daily_structure"],
                 stop_pct=c["stop_pct"], story=story,
                 i_zone=(zf - a) if zf is not None else None, zone_formed=M.dates[zf] if zf is not None else None,
+                dd=(lambda r: None if r is None else dict(against=r.worst_against, used_wick=int(r.stop_used_wick), used_close=int(r.stop_used_close), bucket=r.bucket, days_under=int(r.days_under_entry)))(DDK.get((s["setup"], M.dates[e]))),
                 nearest_stop=None if near is None else [round(near[0], 2), near[1]], wick_touch=touched, candles=cand, events=ev,
                 e50=[round(M.we50[j], 2) for j in range(a, b + 1)], e200=[round(M.we200[j], 2) for j in range(a, b + 1)])
 sig = [s for s in S if s["entry_i"] is not None and not s.get("dup_of")]
 OUT = {}
-for key in ("S6", "BD", "S1", "WR", "S4", "S2", "S5"):
+for key in ("S6", "BD", "TH", "S1", "WR", "S4", "DP", "S2", "S5"):
     x = [s for s in sig if s["setup"] == key and s.get("_hit") is not None]
     valid = [s for s in x if setupwatch.verdict(s).startswith("VALID")]
     wins = [s for s in valid if s["_hit"] and s["entry_day"] != "2026-12-03"][-2:]; fails = [s for s in valid if not s["_hit"]][-1:]
     cards = [card(s, "winner") for s in wins] + [card(s, "failure") for s in fails]
+    if key in ("S2", "S5", "DP") and not cards:
+        x2 = [s for s in x if "LOG ONLY" in setupwatch.verdict(s)]
+        cards = [card(s, "logged (no alert)") for s in [t for t in x2 if t["_hit"]][-2:] + [t for t in x2 if not t["_hit"]][-1:]]
     if key in ("S2", "S5") and not cards:
         cards = [card(s, "logged (no alert)") for s in x[-2:]]
     blocked = [s for s in x if not setupwatch.verdict(s).startswith("VALID") and "LOG ONLY" not in setupwatch.verdict(s) and "DUPLICATE" not in setupwatch.verdict(s)][-1:]
@@ -97,6 +106,17 @@ for key in ("S6", "BD", "S1", "WR", "S4", "S2", "S5"):
 # the live Dec 3 S6
 live = [s for s in S if s["setup"] == "S6" and s["entry_day"] == "2026-12-03"]
 if live:
-    c_ = card(live[0], "live (Dec 3)"); c_["verdict"] = "On the day: NO TRADE (against the bias: BULLISH). Under v5 it is a valid trade."; OUT["S6"].insert(0, c_)
+    c_ = card(live[0], "live (Dec 3)"); c_["verdict"] = "On the day (v4): NO TRADE (against the bias: BULLISH). Under v5+ rules it is a valid trade."; OUT["S6"].insert(0, c_)
+# close calls: every trade that used 80%+ of its stop distance, had a wick through the stop, or lost
+risky = DDS[DDS.bucket.isin(["close call (80-100%)", "wick through the stop", "lost"])].sort_values("stop_used_wick", ascending=False)
+bykey = {(s["setup"], s["entry_day"]): s for s in sig}
+OUT["CC"] = []
+for r in risky.itertuples():
+    s = bykey.get((r.setup, r.day))
+    if s is None: continue
+    tag = "failure" if r.bucket == "lost" else "wick through" if r.bucket.startswith("wick") else "close call"
+    OUT["CC"].append(card(s, tag))
+OUT["CC_TABLE"] = pd.crosstab(DDS.setup, DDS.bucket).reset_index().to_dict("records")
 json.dump(OUT, open("/home/claude/gallery/examples.json", "w"))
-for k, v in OUT.items(): print(k, [(c["tag"], c["entry_day"], c["result"][:24]) for c in v])
+for k, v in OUT.items():
+    if k != "CC_TABLE": print(k, [(c["tag"], c["entry_day"], c["result"][:24]) for c in v])

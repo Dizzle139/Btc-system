@@ -28,6 +28,9 @@ main{max-width:1180px;margin:0 auto;padding:14px 20px 60px}
 .tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
 .tag.winner{background:#173b37;color:#7fe0d4}.tag.failure{background:#40191b;color:#ff9b98}.tag.filtered{background:#2a2e36;color:#b9c0cc}.tag.live{background:#45360f;color:#ffd27a}.tag.logged{background:#2a2e36;color:#b9c0cc}
 .card .title{font-weight:600}
+.tag.closecall{background:#45360f;color:#ffd27a}.tag.wick{background:#4a2a12;color:#ffb27a}
+table.cc{border-collapse:collapse;width:100%;margin:10px 0 4px;font-size:13px}table.cc th,table.cc td{border-bottom:1px solid var(--rule);padding:5px 6px;text-align:right}table.cc th:first-child,table.cc td:first-child{text-align:left}table.cc th{color:var(--mute);font-weight:500}table.cc tr.tot td{font-weight:600}
+.chip.rev{color:#ffd27a;border-color:#6b5524}
 .card .res{margin-left:auto;font-size:13px;color:var(--mute)}
 .body{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0}
 @media (max-width:860px){.body{grid-template-columns:1fr}}
@@ -48,44 +51,54 @@ canvas{display:block;width:100%;height:380px;touch-action:pan-y}
 <body>
 <header>
   <h1>BTC Setup Gallery</h1>
-  <div class="sub">Every setup the system trades, drawn on real BITSTAMP:BTCUSD daily candles, with recent winners, a failure and one the filter turned down. Zones are drawn from the candle that formed them; each card shows how close price came to the stop. System v7, data to Dec 6 2026. Research, not financial advice.</div>
+  <div class="sub">Every setup the system trades, drawn on real BITSTAMP:BTCUSD daily candles, with recent winners, a failure and one the filter turned down. Zones are drawn from the candle that formed them; each card shows how close price came to the stop. System v10, data to Dec 7 2026. Start with the Close calls tab: every trade that came near its stop. Research, not financial advice.</div>
 </header>
 <nav id="tabs" aria-label="Setups"></nav>
 <main id="main"></main>
 <script>
 const DATA = __DATA__;
 const META = {
-  S6:{tier:"CORE",short:"FVG/OB retest short",record:"History (v6): 19 traded, 15 won (79%); beats matched random in both halves. Grade A (bear phase + 1.5x volume) is strongest.",
+  S6:{tier:"CORE",short:"FVG/OB retest short",record:"History (v10): 10 traded, 89% won (random 74%). Drawdown: median 3.8% against us, 33% of the stop distance used.",
       rule:["Price comes back UP into an active daily bearish FVG or order block (resistance).","The daily close holds at or below the zone top (the zone rejects).","Entry: the first daily CHoCH or BOS DOWN within 15 days, with no close above the zone first.","Stop: a daily close above the zone top. Targets: half at +10%, rest at 3x the stop distance (stop then moves to entry).","Grade: A = bear phase AND confirmation-day volume 1.5x its 20-day average; B = one of them; neither = no trade."]},
-  BD:{tier:"CORE",short:"Breakdown short",record:"History (v6): 27 traded, 24 won (89%). Only in the bear phase: in a bull phase it won 5 of 12.",
+  BD:{tier:"CORE",short:"Breakdown short",record:"History (v10): 21 traded, 95% won (random 79%). Drawdown: median 3.4% against us, 28% of the stop used. Only in the bear phase; no shorts when the market leans up.",
       rule:["The daily structure breaks DOWN (CHoCH or BOS)…","…and price closes BELOW an active daily bullish FVG/order block (support flips to resistance), the same day or within 3 days.","Only in the bear phase of the halving clock.","Entry: that close. Stop: a daily close above the highest high of the 10 days before."]},
-  S1:{tier:"SECONDARY",short:"Bull pullback long",record:"History (v6): 5 traded, 5 won - all since 2019, so less proven.",
+  S1:{tier:"SECONDARY",short:"Bull pullback long",record:"History (v10): 5 traded, 5 won (random 51%) - all since 2019, so less proven. Drawdown: median 2.5%, 40% of the stop used.",
       rule:["Bull market: bull phase, weekly EMA50 above EMA200, close above the weekly EMA200, no 50%+ fall since the all-time high.","Price pulls back 10%+ from its 60-day high into a bullish weekly FVG/OB, within 3% of the weekly EMA50.","Entry: that close. Stop: a daily close below the zone."]},
-  WR:{tier:"SECONDARY",short:"Weekly zone repeat retest long",record:"History (v6): 18 traded, 16 won (89%) - found and checked on the same data, so less proven.",
+  WR:{tier:"SECONDARY",short:"Weekly zone repeat retest long",record:"History (v10): 19 traded, 89% won (random 78%). Drawdown: median 2.1%, 24% of the stop used - but 2 wicks went through the stop.",
       rule:["Price returns to a bullish WEEKLY FVG/OB for the second time or more (a first touch from above is a warning: it fails more often than random).","Entry: the first daily CHoCH or BOS UP within 15 days, no close below the zone first.","Stop: a daily close below the zone bottom."]},
-  S4:{tier:"SECONDARY",short:"Sweep & reclaim long (cycle bottoms)",record:"History (v6): 10 traded, 9 won - rare and mixed since 2019, so less proven.",
+  S4:{tier:"SECONDARY",short:"Sweep & reclaim long (cycle bottoms)",record:"History (v10): 12 traded, 92% won (random 70%). The most painful to hold: median 6.8% against us, 70% of the stop used, 9-10 days below entry.",
       rule:["Deep bear market: 50%+ below the all-time high.","A weekly close breaks BELOW a bullish weekly zone (the sweep)…","…then within 4 weeks a weekly close gets back above its bottom (the reclaim).","Entry: the reclaim week's close. Stop: the lowest low since the break."]},
+  TH:{tier:"SECONDARY",short:"Volume thrust long",record:"History (v10): 26 traded, 92% won (random 68%). Drawdown: median 4.6% against us, 49% of the stop used. Volume setting picked after testing, so it must prove itself live.",
+      rule:["Bull phase of the halving clock.","A daily close up 5%+ on the day, on 2.5x+ the prior 20-day average volume…","…at a new 20-day closing high (price leaves its base - buy strength, not weakness).","Entry: that close. Stop: a daily close below the thrust day's low."]},
+  DP:{tier:"LOG ONLY",short:"Deep pullback long (watch list)",record:"Logged without alerts since Dec 7 2026. History: 19 would-be trades, 17 won (89%) vs ~76% random; wide stops (median ~17%). Collecting live evidence.",
+      rule:["Bull phase of the halving clock.","Within the last 10 days, a close 20%+ below the 60-day high.","Entry: the first daily CHoCH or BOS UP.","Stop: a daily close below the dip low (lowest low of the last 11 days)."]},
+  CC:{tier:"REVIEW",short:"Close calls - trades that came near the stop",record:"",
+      rule:["Every trade, from the entry close until +10% (or the exit), measured by how much of the stop distance price used against us (wicks).","Comfortable: under 50%. Heavy: 50-80%. Close call: 80-100%. Wick through: a wick went past the stop but no daily close did - a real stop order there would have lost; our close-based stop kept the trade.","Below: every close call, wick-through and loss, worst first."]},
   S2:{tier:"LOG ONLY",short:"Bear rally into resistance short",record:"Logged without alerts: it mostly fires on the same trades as S6.",
       rule:["Bear phase, 20%+ below the all-time high.","Price rallies 10%+ off its 60-day low into a bearish weekly zone.","Entry: the first daily CHoCH down within 15 days."]},
   S5:{tier:"LOG ONLY",short:"Cycle top short",record:"Logged without alerts: only 2 trades in 15 years.",
       rule:["Within 10% of the all-time high, 12-24 months after the halving, 90%+ above the weekly EMA200, 20-day closing high.","Entry: the first daily CHoCH down within 15 days."]}
 };
-const ORDER=["S6","BD","S1","WR","S4","S2","S5"];
+const ORDER=["CC","S6","BD","TH","S1","WR","S4","DP","S2","S5"];
 const $=s=>document.querySelector(s);
 const fmt=v=>v>=1000?Math.round(v).toLocaleString("en-US"):(+v).toFixed(2);
-let cur="S6";
-function tabs(){const n=$("#tabs");n.innerHTML="";for(const k of ORDER){const b=document.createElement("button");b.setAttribute("aria-pressed",k===cur);b.innerHTML=`${k} <span class="tier">${META[k].tier==="LOG ONLY"?"log":META[k].tier.toLowerCase()}</span>`;b.onclick=()=>{cur=k;tabs();render();window.scrollTo({top:0})};n.append(b)}}
-function tagClass(t){return t.startsWith("live")?"live":t.startsWith("logged")?"logged":t==="filtered out"?"filtered":t}
+let cur="CC";
+function tabs(){const n=$("#tabs");n.innerHTML="";for(const k of ORDER){const b=document.createElement("button");b.setAttribute("aria-pressed",k===cur);b.innerHTML=k==="CC"?`Close calls <span class="tier">review</span>`:`${k} <span class="tier">${META[k].tier==="LOG ONLY"?"log":META[k].tier.toLowerCase()}</span>`;b.onclick=()=>{cur=k;tabs();render();window.scrollTo({top:0})};n.append(b)}}
+function tagClass(t){return t.startsWith("live")?"live":t.startsWith("logged")?"logged":t==="filtered out"?"filtered":t==="close call"?"closecall":t==="wick through"?"wick":t}
+function ccTable(){const T=DATA.CC_TABLE||[];const cols=["comfortable (<50%)","heavy (50-80%)","close call (80-100%)","wick through the stop","lost"];
+  const tot=cols.map(c=>T.reduce((a,r)=>a+(r[c]||0),0));
+  return `<table class="cc"><thead><tr><th>Setup</th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${T.map(r=>`<tr><td>${r.setup}</td>${cols.map(c=>`<td>${r[c]||0}</td>`).join("")}</tr>`).join("")}<tr class="tot"><td>All</td>${tot.map(v=>`<td>${v}</td>`).join("")}</tr></tbody></table>
+  <div class="record">${tot[0]+tot[1]} of ${tot.reduce((a,b)=>a+b,0)} trades never used more than 80% of the stop. 14 came within 20% of it or wicked through and still won; 7 lost. S4 is the hardest to hold; TH has the most close calls in number (it trades most).</div>`}
 function render(){
   const m=META[cur],cards=DATA[cur]||[];const main=$("#main");
-  const tc=m.tier==="CORE"?"core":m.tier==="SECONDARY"?"sec":"log";
-  main.innerHTML=`<section class="intro"><h2>${cur} - ${m.short}</h2><div class="chips"><span class="chip ${tc}">${m.tier}${m.tier==="SECONDARY"?" - less proven":""}</span><span class="chip">${cards[0]?cards[0].side:""}</span></div><ul class="rule">${m.rule.map(r=>`<li>${r}</li>`).join("")}</ul><div class="record">${m.record}</div></section>`;
+  const tc=m.tier==="CORE"?"core":m.tier==="SECONDARY"?"sec":m.tier==="REVIEW"?"rev":"log";
+  main.innerHTML=`<section class="intro"><h2>${cur} - ${m.short}</h2><div class="chips"><span class="chip ${tc}">${m.tier}${m.tier==="SECONDARY"?" - less proven":""}</span>${cur==="CC"?"":`<span class="chip">${cards[0]?cards[0].side:""}</span>`}</div><ul class="rule">${m.rule.map(r=>`<li>${r}</li>`).join("")}</ul>${cur==="CC"?ccTable():`<div class="record">${m.record}</div>`}</section>`;
   cards.forEach((c,ix)=>{
     const el=document.createElement("article");el.className="card";
-    el.innerHTML=`<div class="top"><span class="tag ${tagClass(c.tag)}">${c.tag}</span><span class="title">${c.entry_day} · ${c.side} at ${fmt(c.entry)}</span><span class="res">${c.result}</span></div>
+    el.innerHTML=`<div class="top"><span class="tag ${tagClass(c.tag)}">${c.tag}</span><span class="title">${cur==="CC"?c.setup+" · ":""}${c.entry_day} · ${c.side} at ${fmt(c.entry)}</span><span class="res">${c.result}</span></div>
     <div class="body"><div class="chartwrap"><canvas></canvas><div class="read" hidden></div></div>
     <div class="info"><ul class="story">${c.story.map(s=>`<li>${s}</li>`).join("")}</ul>
-    <dl><dt>Entry</dt><dd>${fmt(c.entry)} (${c.entry_day})</dd><dt>Stop</dt><dd>${fmt(c.stop)} (${c.stop_pct}% away)</dd><dt>Targets</dt><dd>${fmt(c.tp1)} (+10%) · ${fmt(c.tp2)} (3R)</dd>${c.nearest_stop?`<dt>Closest to stop</dt><dd>${c.nearest_stop[0]<=0?`<b style="color:#ff9b98">a wick touched the stop on ${c.wick_touch}</b> (a real stop order would have closed the trade; the close-based rule kept it)`:`${c.nearest_stop[0]}% away (${c.nearest_stop[1]})`}</dd>`:""}${c.zone?`<dt>Zone</dt><dd>${fmt(c.zone[0])}–${fmt(c.zone[1])}${c.zone_formed?` (formed ${c.zone_formed})`:""}</dd>`:""}<dt>Trend</dt><dd>${c.trend}</dd><dt>Bias</dt><dd>${c.bias}</dd><dt>Cycle</dt><dd>${c.phase}; ${c.below_ath}% below the high</dd><dt>Structure</dt><dd>weekly ${c.wstruct}, daily ${c.dstruct}</dd>${c.grade?`<dt>Grade</dt><dd>${c.grade}</dd>`:""}</dl>
+    <dl><dt>Entry</dt><dd>${fmt(c.entry)} (${c.entry_day})</dd><dt>Stop</dt><dd>${fmt(c.stop)} (${c.stop_pct}% away)</dd><dt>Targets</dt><dd>${fmt(c.tp1)} (+10%) · ${fmt(c.tp2)} (3R)</dd>${c.dd?`<dt>Drawdown</dt><dd>${c.dd.against}% against us · <b>${c.dd.used_wick}%</b> of the stop distance used (closes: ${c.dd.used_close}%) · ${c.dd.days_under} days below entry</dd>`:""}${c.nearest_stop?`<dt>Closest to stop</dt><dd>${c.nearest_stop[0]<=0?`<b style="color:#ff9b98">a wick touched the stop on ${c.wick_touch}</b> (a real stop order would have closed the trade; the close-based rule kept it)`:`${c.nearest_stop[0]}% away (${c.nearest_stop[1]})`}</dd>`:""}${c.zone?`<dt>Zone</dt><dd>${fmt(c.zone[0])}–${fmt(c.zone[1])}${c.zone_formed?` (formed ${c.zone_formed})`:""}</dd>`:""}<dt>Trend</dt><dd>${c.trend}</dd><dt>Bias</dt><dd>${c.bias}</dd><dt>Cycle</dt><dd>${c.phase}; ${c.below_ath}% below the high</dd><dt>Structure</dt><dd>weekly ${c.wstruct}, daily ${c.dstruct}</dd>${c.grade?`<dt>Grade</dt><dd>${c.grade}</dd>`:""}</dl>
     <div class="verdict"><b>System verdict:</b> ${c.verdict}</div></div></div>
     <div class="legend"><span><i style="background:var(--amber)"></i>entry</span><span><i style="background:var(--dn)"></i>stop</span><span><i style="background:var(--up)"></i>targets (+10%, 3R)</span><span><i style="background:${c.side==="short"?"rgba(239,83,80,.5)":"rgba(38,166,154,.5)"}"></i>zone</span><span><i style="background:var(--blue)"></i>weekly EMA50</span><span><i style="background:var(--violet)"></i>weekly EMA200</span><span>▲▼ CHoCH / BOS (daily structure breaks)</span></div>`;
     main.append(el);draw(el.querySelector("canvas"),c,el.querySelector(".read"));

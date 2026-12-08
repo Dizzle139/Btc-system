@@ -23,6 +23,7 @@ COLS = ["key", "setup", "name", "side", "grade", "verdict", "verdict_live", "tre
         "zone", "phase", "below_ath", "weekly_structure", "daily_structure", "targets", "status", "best_pct", "hit10", "hit20",
         "closed_day", "source", "logged"]
 RECORD = {  # tested record, research/moves strict_test.py / confirm_test.py / trend_test.py (+10% before the stop)
+    "DP": "watch list (upmove_rules.py): 89% vs 78% random (9 trades, 2011-18), 81% vs 74% (16 trades, 2019-26); not proven, logged only",
     "TH": "tested (long_edge.py): 10/10 (2011-18) and 14/16 (2019-26) vs matched random 71%/65%; threshold picked after a grid (pre-set 2x version 80%/74%), so forward proof needed",
     "S1": "tested: 5/5 since 2019 (random in the same phase 52%); no signals before 2019, so forward proof needed",
     "S2": "tested: 2/2 (2011-18) and 4/5 (2019-26); too few to judge",
@@ -36,7 +37,7 @@ TREND_RECORD = ("all setups (2011-18 / 2019-26): kept by the trend + bias rule 8
                 "skipped by the rule 72% / 41%")
 
 
-TIER = {"TH": "SECONDARY", "S6": "CORE", "BD": "CORE", "S1": "SECONDARY", "WR": "SECONDARY", "S4": "SECONDARY", "S2": "LOG ONLY", "S5": "LOG ONLY"}
+TIER = {"DP": "LOG ONLY", "TH": "SECONDARY", "S6": "CORE", "BD": "CORE", "S1": "SECONDARY", "WR": "SECONDARY", "S4": "SECONDARY", "S2": "LOG ONLY", "S5": "LOG ONLY"}
 TIER_TEXT = {"CORE": "CORE signal (proven in both halves of history)",
              "SECONDARY": "SECONDARY signal - LESS PROVEN (good record, thinner evidence)",
              "LOG ONLY": "LOG ONLY - no alert (too rare or repeats S6)"}

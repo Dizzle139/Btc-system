@@ -34,7 +34,8 @@ STOP_ON = "close"     # "close": a daily close beyond the stop ends the trade; "
 NAMES = {"S1": "Bull pullback", "S2": "Bear rally into resistance", "S4": "Sweep & reclaim", "S5": "Cycle top",
          "S6": "FVG/OB retest short", "WR": "Weekly zone repeat retest", "BD": "Breakdown short"}
 NAMES["TH"] = "Volume thrust"
-STATUS = {"TH": "approved 2026-12-07 as SECONDARY (forward test)", "S1": "approved, forward-test only", "S2": "approved, too few signals so far", "S4": "approved, mixed results",
+NAMES["DP"] = "Deep pullback long"
+STATUS = {"DP": "LOG ONLY (watch list, 2026-12-07): no alerts, logged to collect live evidence", "TH": "approved 2026-12-07 as SECONDARY (forward test)", "S1": "approved, forward-test only", "S2": "approved, too few signals so far", "S4": "approved, mixed results",
           "S5": "approved, too few signals so far", "S6": "approved, tested in both halves", "WR": "candidate, forward-test only",
           "BD": "approved 2026-11-29, passes both halves only through the trend + bias filter"}
 
@@ -310,7 +311,27 @@ def th(M):
     return out
 
 
-SETUPS = {"S1": s1, "S2": s2, "S4": s4, "S5": s5, "S6": s6, "WR": wr, "BD": bd, "TH": th}
+def dp(M):
+    """Deep pullback long (LOG ONLY, user 2026-12-07; research/moves/upmove_rules.py watch list): in the halving bull phase,
+    within the last 10 days a close 20%+ below the 60-day high close; trigger: the first daily CHoCH/BOS up.
+    Entry: that close. Stop: a daily close below the lowest low of the last 11 days. One signal per 15 days. No alerts."""
+    C, L, n = M.C, M.L, M.n
+    up = set(M.ev["any"][1].tolist()); out, last = [], -10 ** 9
+    for e in range(420, n):
+        if e <= last or e not in up or M.hc[e] != M.hc[e] or not M.bull_phase[e]:
+            continue
+        w = range(e - 10, e)
+        if not any(C[k] <= 0.80 * M.hi60[k] for k in w):
+            continue
+        stop = float(L[e - 10:e + 1].min())
+        if stop >= C[e]:
+            continue
+        last = e + EPISODE
+        out.append(_sig(M, "DP", 1, int(e), int(e), stop, zone=f"pullback {(1 - min(C[k] for k in w) / max(M.hi60[k] for k in w)) * 100:.0f}% from the 60-day high, then a daily CHoCH/BOS up"))
+    return out
+
+
+SETUPS = {"S1": s1, "S2": s2, "S4": s4, "S5": s5, "S6": s6, "WR": wr, "BD": bd, "TH": th, "DP": dp}
 
 
 # ---------------------------------------------------------------- context

@@ -1,6 +1,6 @@
 # Quality control — every signal checked against its written rule
 
-_Data to 2026-12-06. Independent re-check from raw candles, the zone list and the structure events. Regenerate: `python research/moves/qc_audit.py`._
+_Data to 2026-12-07. Independent re-check from raw candles, the zone list and the structure events. Regenerate: `python research/moves/qc_audit.py`._
 
 | Setup | Signals | Pass | Rule breaks | Quality flags | Traded | Traded with a rule break |
 |---|---|---|---|---|---|---|

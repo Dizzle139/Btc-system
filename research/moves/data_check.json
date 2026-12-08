@@ -1,0 +1,555 @@
+{
+ "doc": "Independent data check (2026-12-07). Runs the whole live system (v10) on Coinbase and Bitfinex public daily candles and\ncompares each trade with the Bitstamp run. To keep indicators (weekly EMA200, zones, 60-day highs) warmed up, each test\nfeed = Bitstamp candles before that exchange's first day + the exchange's own candles after; trades are compared from\none year after the exchange's first day. Same trade = same setup, same direction, entry within 2 days.",
+ "bitstamp": {
+  "trades": 93,
+  "acc": 92
+ },
+ "Coinbase": {
+  "from_day": "2016-07-19",
+  "bitstamp_trades": 67,
+  "bitstamp_acc": 91,
+  "trades": 65,
+  "acc": 91,
+  "same": 58,
+  "same_result": 58,
+  "result_flips": [
+   {
+    "bitstamp": {
+     "setup": "S6",
+     "side": -1,
+     "day": "2019-10-23",
+     "won": true,
+     "entry": 7471,
+     "stop": 9606
+    },
+    "other": {
+     "setup": "S6",
+     "side": -1,
+     "day": "2019-10-23",
+     "won": false,
+     "entry": 7475,
+     "stop": 9609
+    }
+   }
+  ],
+  "only_on_bitstamp": [
+   {
+    "setup": "WR",
+    "side": 1,
+    "day": "2016-09-03",
+    "won": true,
+    "entry": 595,
+    "stop": 540
+   },
+   {
+    "setup": "WR",
+    "side": 1,
+    "day": "2017-01-31",
+    "won": true,
+    "entry": 964,
+    "stop": 793
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2017-05-08",
+    "won": true,
+    "entry": 1650,
+    "stop": 1554
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2018-06-10",
+    "won": true,
+    "entry": 6781,
+    "stop": 7951
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2019-02-18",
+    "won": true,
+    "entry": 3870,
+    "stop": 3615
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2020-01-07",
+    "won": true,
+    "entry": 8159,
+    "stop": 7697
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2023-06-21",
+    "won": false,
+    "entry": 30009,
+    "stop": 28280
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2026-12-03",
+    "won": true,
+    "entry": 52759,
+    "stop": 61365
+   }
+  ],
+  "only_on_this_feed": [
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2017-07-20",
+    "won": true,
+    "entry": 2873,
+    "stop": 2259
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2017-12-07",
+    "won": true,
+    "entry": 17390,
+    "stop": 13500
+   },
+   {
+    "setup": "BD",
+    "side": -1,
+    "day": "2018-06-10",
+    "won": true,
+    "entry": 6770,
+    "stop": 7777
+   },
+   {
+    "setup": "WR",
+    "side": 1,
+    "day": "2019-12-22",
+    "won": true,
+    "entry": 7513,
+    "stop": 5847
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2020-01-14",
+    "won": true,
+    "entry": 8816,
+    "stop": 8105
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2020-02-26",
+    "won": true,
+    "entry": 8778,
+    "stop": 10371
+   }
+  ]
+ },
+ "Bitfinex": {
+  "from_day": "2014-03-31",
+  "bitstamp_trades": 86,
+  "bitstamp_acc": 92,
+  "trades": 94,
+  "acc": 87,
+  "same": 66,
+  "same_result": 66,
+  "result_flips": [
+   {
+    "bitstamp": {
+     "setup": "BD",
+     "side": -1,
+     "day": "2018-10-11",
+     "won": true,
+     "entry": 6153,
+     "stop": 6657
+    },
+    "other": {
+     "setup": "BD",
+     "side": -1,
+     "day": "2018-10-11",
+     "won": false,
+     "entry": 6252,
+     "stop": 6741
+    }
+   },
+   {
+    "bitstamp": {
+     "setup": "S6",
+     "side": -1,
+     "day": "2019-10-23",
+     "won": true,
+     "entry": 7471,
+     "stop": 9606
+    },
+    "other": {
+     "setup": "S6",
+     "side": -1,
+     "day": "2019-10-23",
+     "won": false,
+     "entry": 7494,
+     "stop": 9610
+    }
+   }
+  ],
+  "only_on_bitstamp": [
+   {
+    "setup": "BD",
+    "side": -1,
+    "day": "2014-08-18",
+    "won": true,
+    "entry": 475,
+    "stop": 597
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2014-08-31",
+    "won": true,
+    "entry": 479,
+    "stop": 525
+   },
+   {
+    "setup": "S4",
+    "side": 1,
+    "day": "2014-11-09",
+    "won": true,
+    "entry": 365,
+    "stop": 317
+   },
+   {
+    "setup": "BD",
+    "side": -1,
+    "day": "2015-01-03",
+    "won": true,
+    "entry": 282,
+    "stop": 337
+   },
+   {
+    "setup": "WR",
+    "side": 1,
+    "day": "2015-09-25",
+    "won": true,
+    "entry": 235,
+    "stop": 223
+   },
+   {
+    "setup": "S4",
+    "side": 1,
+    "day": "2016-01-24",
+    "won": true,
+    "entry": 402,
+    "stop": 352
+   },
+   {
+    "setup": "WR",
+    "side": 1,
+    "day": "2016-02-13",
+    "won": true,
+    "entry": 391,
+    "stop": 319
+   },
+   {
+    "setup": "WR",
+    "side": 1,
+    "day": "2016-09-03",
+    "won": true,
+    "entry": 595,
+    "stop": 540
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2017-05-08",
+    "won": true,
+    "entry": 1650,
+    "stop": 1554
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2018-03-09",
+    "won": true,
+    "entry": 9230,
+    "stop": 11686
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2018-06-10",
+    "won": true,
+    "entry": 6781,
+    "stop": 7951
+   },
+   {
+    "setup": "BD",
+    "side": -1,
+    "day": "2018-10-29",
+    "won": false,
+    "entry": 6267,
+    "stop": 6473
+   },
+   {
+    "setup": "BD",
+    "side": -1,
+    "day": "2018-11-19",
+    "won": true,
+    "entry": 4735,
+    "stop": 6418
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2019-06-26",
+    "won": false,
+    "entry": 12921,
+    "stop": 11647
+   },
+   {
+    "setup": "WR",
+    "side": 1,
+    "day": "2019-08-01",
+    "won": true,
+    "entry": 10408,
+    "stop": 9392
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2021-07-26",
+    "won": true,
+    "entry": 37291,
+    "stop": 35283
+   },
+   {
+    "setup": "S4",
+    "side": 1,
+    "day": "2022-10-23",
+    "won": false,
+    "entry": 19574,
+    "stop": 18183
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2026-12-03",
+    "won": true,
+    "entry": 52759,
+    "stop": 61365
+   }
+  ],
+  "only_on_this_feed": [
+   {
+    "setup": "BD",
+    "side": -1,
+    "day": "2014-06-12",
+    "won": true,
+    "entry": 598,
+    "stop": 685
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2014-07-10",
+    "won": true,
+    "entry": 616,
+    "stop": 657
+   },
+   {
+    "setup": "S4",
+    "side": 1,
+    "day": "2014-08-24",
+    "won": false,
+    "entry": 511,
+    "stop": 443
+   },
+   {
+    "setup": "BD",
+    "side": -1,
+    "day": "2014-08-31",
+    "won": true,
+    "entry": 478,
+    "stop": 535
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2015-01-03",
+    "won": true,
+    "entry": 279,
+    "stop": 345
+   },
+   {
+    "setup": "S4",
+    "side": 1,
+    "day": "2015-05-03",
+    "won": true,
+    "entry": 241,
+    "stop": 214
+   },
+   {
+    "setup": "WR",
+    "side": 1,
+    "day": "2015-09-28",
+    "won": true,
+    "entry": 240,
+    "stop": 223
+   },
+   {
+    "setup": "S4",
+    "side": 1,
+    "day": "2016-03-13",
+    "won": true,
+    "entry": 412,
+    "stop": 389
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2016-06-13",
+    "won": true,
+    "entry": 706,
+    "stop": 658
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2017-07-20",
+    "won": true,
+    "entry": 2865,
+    "stop": 2253
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2018-05-23",
+    "won": true,
+    "entry": 7495,
+    "stop": 9003
+   },
+   {
+    "setup": "BD",
+    "side": -1,
+    "day": "2018-06-10",
+    "won": true,
+    "entry": 6758,
+    "stop": 7779
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2018-10-29",
+    "won": true,
+    "entry": 6346,
+    "stop": 7246
+   },
+   {
+    "setup": "BD",
+    "side": -1,
+    "day": "2018-11-14",
+    "won": true,
+    "entry": 5922,
+    "stop": 6615
+   },
+   {
+    "setup": "S4",
+    "side": 1,
+    "day": "2018-12-02",
+    "won": false,
+    "entry": 4173,
+    "stop": 3658
+   },
+   {
+    "setup": "S4",
+    "side": 1,
+    "day": "2019-01-06",
+    "won": true,
+    "entry": 4168,
+    "stop": 3215
+   },
+   {
+    "setup": "S4",
+    "side": 1,
+    "day": "2019-02-10",
+    "won": true,
+    "entry": 3748,
+    "stop": 3405
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2019-06-22",
+    "won": true,
+    "entry": 10744,
+    "stop": 10080
+   },
+   {
+    "setup": "WR",
+    "side": 1,
+    "day": "2019-12-22",
+    "won": true,
+    "entry": 7535,
+    "stop": 6190
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2020-02-26",
+    "won": true,
+    "entry": 8813,
+    "stop": 10335
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2023-03-17",
+    "won": true,
+    "entry": 27351,
+    "stop": 24954
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2023-12-05",
+    "won": true,
+    "entry": 44112,
+    "stop": 40849
+   },
+   {
+    "setup": "TH",
+    "side": 1,
+    "day": "2024-01-08",
+    "won": false,
+    "entry": 46946,
+    "stop": 43241
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2024-09-01",
+    "won": false,
+    "entry": 57469,
+    "stop": 65465
+   },
+   {
+    "setup": "S6",
+    "side": -1,
+    "day": "2025-04-06",
+    "won": false,
+    "entry": 78441,
+    "stop": 90848
+   },
+   {
+    "setup": "WR",
+    "side": 1,
+    "day": "2025-08-12",
+    "won": false,
+    "entry": 120080,
+    "stop": 110700
+   }
+  ]
+ }
+}
