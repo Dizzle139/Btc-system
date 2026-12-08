@@ -1,0 +1,38 @@
+[
+ {
+  "label": "Trade alert (long)",
+  "text": "🟢 <b>LONG BTC</b>  ·  Volume Thrust\n\n<b>Entry</b>  75,637\n<b>Stop</b>  69,284  <i>(daily close below, 9% away)</i>\n\n<b>Target 1</b>  83,201  → take half\n<b>Target 2</b>  96,444  → close the rest\n\n<b>Size</b>  100%  ·  <b>Record</b>  92% of 26\n\n<i>+9% day on 4.3x volume, new 20-day high</i>\n<i>Volume high on other exchanges too (4.6x)</i>\n<i>Safety order 63,741  ·  after target 1, stop moves to entry</i>\n<i>Less proven setup</i>"
+ },
+ {
+  "label": "Trade alert (short)",
+  "text": "🔴 <b>SHORT BTC</b>  ·  Zone Rejection  ·  grade B\n\n<b>Entry</b>  52,759\n<b>Stop</b>  61,365  <i>(daily close above, 14% away)</i>\n\n<b>Target 1</b>  47,483  → take half\n<b>Target 2</b>  30,560  → close the rest\n\n<b>Size</b>  71%  ·  <b>Record</b>  89% of 10\n\n<i>Rejected from the zone 60,883-61,365</i>\n<i>⚠️ Entry is 15% from the zone (chasing)</i>\n<i>Safety order 66,274  ·  after target 1, stop moves to entry</i>"
+ },
+ {
+  "label": "Target 1 hit",
+  "text": "✅ <b>Volume Thrust long  ·  Target 1 hit</b>\n\nTake half at <b>83,201</b>\nMove the stop to <b>75,637</b> (entry)\n\n<i>Now +17.4%</i>"
+ },
+ {
+  "label": "Target 2 hit",
+  "text": "🏁 <b>Volume Thrust long  ·  Target 2 hit</b>\n\nTrade closed  ·  <b>+18.8%</b>"
+ },
+ {
+  "label": "Stop hit",
+  "text": "🛑 <b>Volume Thrust long  ·  Stop hit</b>\n\nTrade closed  ·  <b>-11.2%</b>\n\n<i>Close the trade.</i>"
+ },
+ {
+  "label": "Watch",
+  "text": "👀 <b>WATCH</b>  ·  possible short  ·  Zone Rejection\n\nPrice reached the zone <b>60,883-61,365</b>.\n<i>Becomes a trade only if the daily trend turns down within 15 days (no close above 61,365). No action yet.</i>"
+ },
+ {
+  "label": "Bias change",
+  "text": "🔄 <b>Bias changed</b>  ·  Neutral → <b>Bullish</b>\n\n<i>In this setting price rose 10% before falling 10% 96% / 81% of the time.</i>"
+ },
+ {
+  "label": "Turn watch",
+  "text": "🔔 <b>TURN WATCH</b>  ·  possible bottom\n\nDown 23% in 30 days  ·  2 of 4 signs\n<i>73% of past alerts saw a 10% bounce. Not a trade.</i>"
+ },
+ {
+  "label": "Weekly summary",
+  "text": "📊 <b>Weekly  ·  Nov 10</b>\n\nBTC <b>80,425</b>  ·  Bias <b>Neutral</b>  ·  Bull phase\n\n<b>Open trades</b>\nTH long  <b>+6.3%</b>\n<i>stop 69,284  ·  next 83,201</i>\n\n<b>Live record</b>  0 closed  ·  1 open\n\n<i>This week: 1 zone reached, 0 signals blocked</i>\n\n<i>Quiet weeks are normal. Research, not financial advice.</i>"
+ }
+]

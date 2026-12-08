@@ -24,17 +24,26 @@ _last = [0.0]
 
 
 def _post(tok, chat, text):
-    """One Telegram message with retries. Returns (ok, reason). Never raises."""
-    import time
+    """One Telegram message with retries. Returns (ok, reason). Never raises.
+    Messages containing <b> are sent with Telegram's HTML formatting (bold, italics); if Telegram cannot read the
+    formatting, the same message is sent again as plain text."""
+    import time, re
+    html = "<b>" in text
     for attempt in range(4):
         wait = 1.2 - (time.time() - _last[0])          # Telegram: about 1 message a second to one chat
         if wait > 0:
             time.sleep(wait)
         try:
-            r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", json={"chat_id": chat, "text": text}, timeout=20)
+            body = {"chat_id": chat, "text": text}
+            if html:
+                body["parse_mode"] = "HTML"
+            r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", json=body, timeout=20)
             _last[0] = time.time()
             if r.ok:
                 return True, ""
+            if html and r.status_code == 400 and "parse" in r.json().get("description", "").lower():
+                html, text = False, re.sub(r"</?(b|i|u|code)>", "", text).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+                continue
             if r.status_code == 429:                       # asked to slow down: wait as told, then retry
                 time.sleep(min(60, int(r.json().get("parameters", {}).get("retry_after", 5)) + 1)); continue
             if r.status_code >= 500:
