@@ -1,9 +1,9 @@
-# Research results (2026-12-07 10:07 UTC)
+# Research results (2026-12-08 00:44 UTC)
 
 ## 0. Data
-- BTC daily: 5515 candles, 2011-11-01 to 2026-12-06, gaps 0, impossible candles 0
+- BTC daily: 5516 candles, 2011-11-01 to 2026-12-07, gaps 0, impossible candles 0
 - BTC weekly (built from daily): 788 candles, 2011-10-31 to 2026-11-30, gaps 0, impossible candles 0
-- BTC 4H: 28340 candles, 2014-01-01 to 2026-12-07, gaps 0, impossible candles 0
+- BTC 4H: 28341 candles, 2014-01-01 to 2026-12-07, gaps 0, impossible candles 0
 
 ## 1. Weekly zones held vs random (era-matched)
 | filter | 2012-2016 | 2016-2021 | 2021-2026 |
@@ -15,13 +15,13 @@
 Conviction (EMA + structure) : 0/2 held 27% (n=11) | 1/2 held 43% (n=30) | 2/2 held 70% (n=57)
 
 ## 2. Daily trigger (daily CHoCH up, stop below 10-day low, 3R, 90 days, 0.2% costs)
-- Grade A (EMA + structure bull): n=51, win 39%, avg +0.98R | 2012-2016: +0.93R vs random +0.82R (n=15) | 2016-2021: +1.74R vs random +1.05R (n=17) | 2021-2026: +0.35R vs random +0.12R (n=19)
+- Grade A (EMA + structure bull): n=51, win 39%, avg +0.98R | 2012-2016: +0.93R vs random +0.82R (n=15) | 2016-2021: +1.74R vs random +1.05R (n=17) | 2021-2026: +0.35R vs random +0.13R (n=19)
 - Grade B (EMA bull, structure not): n=54, win 30%, avg +0.47R | 2012-2016: +1.21R vs random +0.52R (n=11) | 2016-2021: +0.48R vs random +0.53R (n=17) | 2021-2026: +0.14R vs random +0.17R (n=26)
 - Any regime: n=109, win 34%, avg +0.70R | 2012-2016: +1.05R vs random +0.72R (n=26) | 2016-2021: +1.11R vs random +0.85R (n=34) | 2021-2026: +0.21R vs random +0.15R (n=47)
 
 ## 3. Withdrawn rules, re-checked
 - Weekly flush long (20%/8w/40% wick): 2012-2016: +1.67R vs random +1.22R (n=9) | 2016-2021: +0.00R vs random +1.14R (n=4) | 2021-2026: +0.60R vs random +0.37R (n=15)
-- Daily OB held vs random: 2012-2016 47% vs 33% (n=95) | 2016-2021 45% vs 33% (n=111) | 2021-2026 41% vs 41% (n=143)
+- Daily OB held vs random: 2012-2016 47% vs 33% (n=95) | 2016-2021 45% vs 34% (n=111) | 2021-2026 41% vs 40% (n=143)
 - Daily FVG held vs random: 2012-2016 59% vs 41% (n=138) | 2016-2021 51% vs 43% (n=154) | 2021-2026 45% vs 47% (n=172)
 
 ## 4. Extra data (runs when the file exists)
@@ -40,4 +40,4 @@ Daily triggers with derivatives data: 39 (Dec 2021 onward)
 - 7-day funding negative: with +0.47R (n=3) vs without +0.09R (n=36)
 - 7-day taker-buy share > 50%: with -0.04R (n=26) vs without +0.42R (n=13)
 
-_Runtime 100s. Weekly rules were built on 2016-2026; 2012-2016 is unseen data for them._
+_Runtime 98s. Weekly rules were built on 2016-2026; 2012-2016 is unseen data for them._
