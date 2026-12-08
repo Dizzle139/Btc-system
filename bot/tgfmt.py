@@ -11,27 +11,40 @@ NAMES = {"TH": "Volume Thrust", "S6": "Zone Rejection", "BD": "Breakdown", "WR":
          "S1": "Trend Pullback", "DP": "Deep Pullback"}
 
 
+STARS = {3: ("★★★", 96), 2: ("★★☆", 93), 1: ("★☆☆", 85)}   # tested win rate of each rating (2011-2026, research/moves)
+
+
+def quality(core, grade=None, chasing=False, with_bias=False):
+    """Stars: core setup 3 / less proven 2; grade B -1; chasing -1; with the bias +1; kept between 1 and 3."""
+    st = (3 if core else 2) - (grade == "B") - bool(chasing) + bool(with_bias)
+    st = max(1, min(3, st))
+    why = ["core setup" if core else "less proven setup"]
+    if grade:
+        why.append(f"grade {grade}")
+    if chasing:
+        why.append("chasing (entry far from the zone)")
+    if with_bias:
+        why.append("with the bias")
+    return st, why
+
+
 def trade(setup, side, entry, stop, stop_pct, safety, tp1, tp2, size, record=None, why=None, grade=None,
-          less_proven=False, market_vol=None, chasing=None):
+          core=False, chasing=False, with_bias=False):
     up = side > 0
-    head = f"{'🟢' if up else '🔴'} <b>{'LONG' if up else 'SHORT'} BTC</b>  ·  {NAMES.get(setup, setup)}" + (f"  ·  grade {grade}" if grade else "")
-    L = [head, "",
+    st, reasons = quality(core, grade, chasing, with_bias)
+    L = [f"{'🟢' if up else '🔴'} <b>{'LONG' if up else 'SHORT'} BTC</b>  ·  {NAMES.get(setup, setup)}", "",
          f"<b>Entry</b>  {n(entry)}",
          f"<b>Stop</b>  {n(stop)}  <i>(daily close {'below' if up else 'above'}, {stop_pct:.0f}% away)</i>", "",
          f"<b>Target 1</b>  {n(tp1)}  → take half",
          f"<b>Target 2</b>  {n(tp2)}  → close the rest", "",
-         f"<b>Size</b>  {int(size * 100)}%" + (f"  ·  <b>Record</b>  {record}" if record else "")]
-    notes = []
+         f"<b>Size</b>  {int(size * 100)}%",
+         f"<b>Quality</b>  {STARS[st][0]}  <i>({STARS[st][1]}% won in testing)</i>", ""]
+    r0 = ", ".join(reasons)
+    notes = [r0[:1].upper() + r0[1:]]
     if why:
         notes.append(esc(why))
-    if market_vol:
-        notes.append(esc(market_vol))
-    if chasing:
-        notes.append(f"⚠️ {esc(chasing)}")
     notes.append(f"Safety order {n(safety)}  ·  after target 1, stop moves to entry")
-    if less_proven:
-        notes.append("Less proven setup")
-    L += [""] + [f"<i>{x}</i>" for x in notes]
+    L += [f"<i>{x}</i>" for x in notes]
     return "\n".join(L)
 
 
