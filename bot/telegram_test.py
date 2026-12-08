@@ -20,3 +20,14 @@ if not r.ok:
     sys.exit(f"SEND FAILED - {r.status_code} {r.json().get('description', '')}. If 'chat not found': open @{me.json()['result']['username']} in Telegram and press Start, "
              "and check the chat ID is the Id from @userinfobot.")
 print("Test message sent.")
+
+# optional: send the TEST samples (real messages the bot produced in a replay), clearly marked, 1.5 s apart
+import json, time, pathlib
+sp = os.environ.get("TEST_SAMPLES", "").strip()
+if sp:
+    items = json.load(open(pathlib.Path(__file__).resolve().parent.parent / sp))
+    for k, it in enumerate(items, 1):
+        time.sleep(1.5)
+        txt = f"TEST {k}/{len(items)} - {it['label']} - NOT a live signal\n\n{it['text']}"
+        rr = requests.post(f"{api}/sendMessage", timeout=20, json={"chat_id": chat, "text": txt[:4096]})
+        print(f"sample {k}: {'sent' if rr.ok else 'FAILED ' + str(rr.status_code)}")

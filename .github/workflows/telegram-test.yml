@@ -1,5 +1,10 @@
 name: Telegram test
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "path of a samples file to send as TEST messages (blank = connection test only)"
+        default: ""
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,3 +17,4 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEST_SAMPLES: ${{ github.event.inputs.samples }}
