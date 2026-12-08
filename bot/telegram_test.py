@@ -30,5 +30,6 @@ if sp:
     items = json.load(open(pathlib.Path(__file__).resolve().parent.parent / sp))
     stamp = __import__("datetime").datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
     for k, it in enumerate(items, 1):
-        ok = run.send(f"TEST {k}/{len(items)} ({stamp}) - {it['label']} - NOT a live signal\n\n{it['text']}", False)
+        head = f"<i>TEST {k}/{len(items)} - {it['label']} - not a live signal</i>" if "<b>" in it["text"] else f"TEST {k}/{len(items)} ({stamp}) - {it['label']} - NOT a live signal"
+        ok = run.send(f"{head}\n\n{it['text']}", False)
         print(f"sample {k}: {'delivered' if ok else 'FAILED'}")
