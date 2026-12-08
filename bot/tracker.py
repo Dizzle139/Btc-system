@@ -60,25 +60,23 @@ def updates(M, send):
         ev = [x for x in r["events"].split(";") if x]
         side, px, now = s["side"], s["entry"], float(M.C[-1])
         pnl = lambda price: (price / px - 1) * side * 100
-        head = f"[TRADE UPDATE] {r['setup']} {r['side'].upper()} from {fmt(px)} ({r['entry_day']})"
+        tag = f"{r['setup']} {r['side'].upper()}"
         new = []
         if o.get("hit10") and "tp1" not in ev:
-            new.append(("tp1", f"{head}\n+10% TARGET HIT on {o['hit10']} ({fmt(float(r['tp1']))}).\n"
-                               f"Action: take HALF the position at {fmt(float(r['tp1']))}; move the stop on the rest to the entry {fmt(px)}.\n"
-                               f"Runner target: {fmt(float(r['tp2']))} (3x the stop distance). Close now {fmt(now)} ({pnl(now):+.1f}%)."))
+            new.append(("tp1", f"✅ {tag} · +10% hit at {fmt(float(r['tp1']))}\nTake half. Move stop to {fmt(px)}. Now {pnl(now):+.1f}%"))
         if o.get("result") in ("won", "failed") and o.get("day") and "closed" not in ev:
             st = o["status"]
             if st.startswith("FAILED - safety"):
-                txt = f"SAFETY STOP ORDER HIT on {o['day']} ({fmt(float(r['safety']))}). The trade is closed: about {o.get('ret', 0):+.1f}%."
+                txt = f"🛑 {tag} closed · safety order hit · {o.get('ret', 0):+.1f}%"
             elif st.startswith("FAILED - stopped"):
-                txt = f"STOP: daily close beyond {fmt(float(r['stop']))} on {o['day']}. Action: close the trade (about {o.get('ret', 0):+.1f}%)."
+                txt = f"🛑 {tag} closed · stop hit (daily close) · {o.get('ret', 0):+.1f}%\nClose the trade."
             elif "3R" in st:
-                txt = f"3R TARGET HIT on {o['day']} ({fmt(float(r['tp2']))}). Action: close the rest. Trade result about {o.get('ret', 0):+.1f}% (half at +10%, half at 3R)."
+                txt = f"🏁 {tag} closed · 3x target hit · {o.get('ret', 0):+.1f}%\nClose the rest."
             elif "runner stopped" in st:
-                txt = f"Runner stopped at the entry on {o['day']} (daily close back through {fmt(px)}). Trade closed: about +{setuplib.TP1 * 50:.0f}% (half taken at +10%)."
+                txt = f"🏁 {tag} closed · rest stopped at entry · +{setuplib.TP1 * 50:.0f}%"
             else:
-                txt = f"TIME LIMIT (120 days) reached on {o['day']}. Action: close what is left. Close {fmt(float(M.C[M.pos[o['day']]]))}."
-            new.append(("closed", f"{head}\n{txt}\nBest move in the trade: {o.get('best', 0):+.1f}%."))
+                txt = f"⏱ {tag} · 120-day limit reached\nClose what is left at {fmt(float(M.C[M.pos[o['day']]]))}."
+            new.append(("closed", txt))
             T.at[k, "state"], T.at[k, "result"], T.at[k, "closed_day"] = "closed", o["result"], o["day"]
             T.at[k, "ret_pct"] = str(o.get("ret", ""))
         elif o.get("hit10"):
@@ -102,43 +100,34 @@ def record_text(T, since="2026-12-03"):
     closed = t[t.state == "closed"] if len(t) else t
     won = int((closed.result == "won").sum()) if len(closed) else 0
     rets = pd.to_numeric(closed.ret_pct, errors="coerce").dropna() if len(closed) else pd.Series(dtype=float)
-    return (f"Live record since {since}: {len(closed)} closed ({won} won, {len(closed) - won} lost)"
-            + (f", average {rets.mean():+.1f}% per trade" if len(rets) else "") + f"; {len(t) - len(closed)} open. "
-            "Tested history: 92% won.")
+    return (f"Live record: {len(closed)} closed ({won} won)" + (f", avg {rets.mean():+.1f}%" if len(rets) else "") + f" · {len(t) - len(closed)} open")
 
 
 def weekly_summary(M, B, J):
-    """One Sunday message: bias, open trades, live record, watches and filtered signals of the week."""
+    """One clean Sunday message: bias, open trades, live record, zones and blocked signals of the week."""
     T = load()
     day, now = M.dates[-1], float(M.C[-1])
     wk0 = M.dates[max(0, M.n - 7)]
-    L = [f"[WEEKLY SUMMARY] week ending {day} - BTC close {fmt(now)}",
-         f"Bias: {B['label'].split(' - ')[0].split(' (')[0]} (up 10% first {B['up_first'][0]}% / {B['up_first'][1]}% historically)"
-         + (" - no precedent, so it does not block or upgrade trades" if "NO PRECEDENT" in B["label"] else ""),
-         f"Halving phase: {'bull' if M.bull_phase[-1] else 'bear'}; close {'below' if now < M.we200[-1] else 'above'} the weekly EMA200 ({fmt(float(M.we200[-1]))}).", ""]
+    lab = B["label"].split(" - ")[0].split(" (")[0].title()
+    L = [f"📊 Week to {pd.Timestamp(day):%b %-d} · BTC {fmt(now)}",
+         f"Bias: {lab} · {'bull' if M.bull_phase[-1] else 'bear'} phase" + (" · no precedent" if "NO PRECEDENT" in B["label"] else "")]
     op = T[T.state != "closed"] if len(T) else T
-    if len(op):
-        L.append("Open trades:")
-        for _, r in op.iterrows():
-            side = 1 if r["side"] == "long" else -1
-            px = float(r["entry"])
-            stop = px if r["state"] == "half taken" else float(r["stop"])
-            nxt = float(r["tp2"]) if r["state"] == "half taken" else float(r["tp1"])
-            L.append(f"- {r['setup']} {r['side']} from {fmt(px)} ({r['entry_day']}): now {(now / px - 1) * side * 100:+.1f}%; "
-                     f"stop (daily close) {fmt(stop)}; next target {fmt(nxt)}" + ("; half already taken" if r["state"] == "half taken" else ""))
-    else:
-        L.append("Open trades: none.")
+    for _, r in op.iterrows():
+        side = 1 if r["side"] == "long" else -1
+        px = float(r["entry"])
+        stop = px if r["state"] == "half taken" else float(r["stop"])
+        nxt = float(r["tp2"]) if r["state"] == "half taken" else float(r["tp1"])
+        L.append(f"Open: {r['setup']} {r['side']} {(now / px - 1) * side * 100:+.1f}% · stop {fmt(stop)} · next {fmt(nxt)}" + (" · ½ taken" if r["state"] == "half taken" else ""))
+    if not len(op):
+        L.append("Open: none")
     cl = T[(T.state == "closed") & (T.closed_day >= wk0)] if len(T) else T
     for _, r in cl.iterrows():
-        L.append(f"- Closed this week: {r['setup']} {r['side']} from {fmt(float(r['entry']))}: {r['result']} ({r['ret_pct']}%).")
+        L.append(f"Closed: {r['setup']} {r['side']} {r['result']} ({float(r['ret_pct']):+.1f}%)")
     L.append(record_text(T))
     if len(J):
         wk = J[(J.setup_day >= wk0) | (J.entry_day >= wk0)]
-        w = wk[wk.verdict == "watching"]
-        f = wk[wk.verdict.str.startswith("NO TRADE")]
-        if len(w):
-            L += ["", "Zones reached this week (not trades yet):"] + [f"- {r['setup']} {r['side']}: {r['zone']}" for _, r in w.head(4).iterrows()]
-        if len(f):
-            L += ["", f"Signals the filter blocked this week: {len(f)}"] + [f"- {r['setup']} {r['entry_day']}: {r['verdict']}" for _, r in f.head(4).iterrows()]
-    L += ["", "Quiet weeks are normal: about 6 trades a year. Research, not financial advice."]
+        nw, nf = int((wk.verdict == "watching").sum()), int(wk.verdict.str.startswith("NO TRADE").sum())
+        if nw or nf:
+            L.append(f"This week: {nw} zone(s) reached, {nf} signal(s) blocked by the filter")
+    L.append("Quiet weeks are normal. Research, not financial advice.")
     return "\n".join(L)

@@ -118,6 +118,22 @@ def main():
     daily(closed, lambda m: send(m, a.dry_run))
 
 
+def turn_short(m):
+    """3-line turn-watch alert (user 2026-12-08); falls back to the full text if the layout is not recognised."""
+    import re
+    try:
+        side = re.search(r"possible (BOTTOM|TOP)", m).group(1)
+        drop = re.search(r"Extended (?:drop|rise): ([+-]?[\d.]+%) in 30 days", m) or re.search(r"Sharp (?:drop|rise): ([+-]?[\d.]+%) in 7 days", m)
+        items = re.search(r"(\d) of 4 items", m).group(1)
+        past = re.search(r"all past alerts on this side: (\d+) alerts: (\d+)%", m)
+        lines = [f"🔔 TURN WATCH · possible {side}",
+                 (f"{'Down' if side == 'BOTTOM' else 'Up'} {drop.group(1).lstrip('+-')} " + ("in 30 days" if "30 days" in drop.group(0) else "in 7 days") + " · " if drop else "") + f"{items} of 4 signs",
+                 (f"Past alerts: {past.group(2)}% saw a 10% {'bounce' if side == 'BOTTOM' else 'pullback'} (not a trade)" if past else "Not a trade")]
+        return "\n".join(lines)
+    except Exception:
+        return m
+
+
 def daily(closed, send_fn, mac=None, asof=None):
     """Everything that can reach Telegram for the last closed day (also used by the replay tests)."""
     import turnwatch, setupwatch
@@ -125,7 +141,7 @@ def daily(closed, send_fn, mac=None, asof=None):
         mac, asof = turnwatch.market_live()
     day = closed.time.iloc[-1].tz_convert(None).strftime("%Y-%m-%d")
     def tw(m):                                      # option C: new turn alerts only, not the daily repeats
-        return send_fn(m) if "(new alert)" in m.splitlines()[0] else None
+        return send_fn(turn_short(m)) if "(new alert)" in m.splitlines()[0] else None
     msgs, _ = turnwatch.process(closed, mac, asof, [day], "live", send=tw)
     print(f"turn watch {day}: {len(msgs)} alert(s); journal updated")
     smsgs, _ = setupwatch.process(closed, [day], "live", send=send_fn)

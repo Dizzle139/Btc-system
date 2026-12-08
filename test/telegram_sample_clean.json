@@ -1,0 +1,38 @@
+[
+ {
+  "label": "Trade alert (TH long, 2024-11-06)",
+  "text": "🟢 LONG BTC · TH Volume thrust\nEntry  75,637\nStop   69,284 (daily close below) · -9.2%\nSafety 63,741\nTake ½ 83,201 (+10%) → stop to entry\nRest   96,444 (3x stop)\nSize   100% · Record: 26 trades, 92% won\nMarket volume 4.6x · confirms the thrust\nWhy: +9.0% day on 4.3x volume, new 20-day high\nLess proven setup"
+ },
+ {
+  "label": "Trade alert (S6 short, 2026-12-03)",
+  "text": "🔴 SHORT BTC · S6 FVG/OB retest short · grade B\nEntry  52,759\nStop   61,365 (daily close above) · +14.0%\nSafety 66,274\nTake ½ 47,483 (-10%) → stop to entry\nRest   30,560 (3x stop)\nSize   71% · Record: 10 trades, 89% won\nWhy: rejected from daily bearish FVG 60,883-61,365\n⚠️ Chasing: entry 15% from the zone (80% won vs 90% near it)"
+ },
+ {
+  "label": "Watch (S6, 2026-11-26)",
+  "text": "👀 WATCH · possible S6 SHORT\nZone 60,883-61,365 reached. Trade only if the daily trend breaks down within 15 days (no close above 61,365)."
+ },
+ {
+  "label": "Bias change (2026-11-13)",
+  "text": "🔄 Bias: Neutral → Bullish\nHistorically up 10% first 96% / 81% of the time"
+ },
+ {
+  "label": "Sunday summary (trade open)",
+  "text": "📊 Week to Nov 10 · BTC 80,425\nBias: Neutral · bull phase · no precedent\nOpen: TH long +6.3% · stop 69,284 · next 83,201\nLive record: 0 closed (0 won) · 1 open\nQuiet weeks are normal. Research, not financial advice."
+ },
+ {
+  "label": "Trade update (2024-11-11)",
+  "text": "✅ TH LONG · +10% hit at 83,201\nTake half. Move stop to 75,637. Now +17.4%"
+ },
+ {
+  "label": "Trade update (2024-11-21)",
+  "text": "🏁 TH LONG closed · 3x target hit · +18.8%\nClose the rest."
+ },
+ {
+  "label": "Trade update: stop (TH 2023-06-21 loser)",
+  "text": "🛑 TH LONG closed · stop hit (daily close) · -11.2%\nClose the trade."
+ },
+ {
+  "label": "Turn watch (2026-12-02)",
+  "text": "🔔 TURN WATCH · possible BOTTOM\nDown 23.2% in 30 days · 2 of 4 signs\nPast alerts: 73% saw a 10% bounce (not a trade)"
+ }
+]
