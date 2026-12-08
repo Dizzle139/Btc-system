@@ -1,0 +1,20 @@
+name: Telegram replay
+on:
+  workflow_dispatch:
+    inputs:
+      start: { description: "first day (YYYY-MM-DD)", default: "2026-10-01" }
+      end: { description: "last day", default: "2026-12-07" }
+      since: { description: "signals from (YYYY-MM-DD)", default: "2026-09-01" }
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas numpy requests
+      - run: python test/replay_to_telegram.py "${{ github.event.inputs.start }}" "${{ github.event.inputs.end }}" "${{ github.event.inputs.since }}"
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
