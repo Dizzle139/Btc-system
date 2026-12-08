@@ -21,13 +21,14 @@ if not r.ok:
              "and check the chat ID is the Id from @userinfobot.")
 print("Chat reachable." if os.environ.get("TEST_SAMPLES", "").strip() else "Test message sent.")
 
-# optional: send the TEST samples (real messages the bot produced in a replay), clearly marked, 1.5 s apart
-import json, time, pathlib
+# optional: send TEST samples through the REAL live sending path (run.send: retries, rate limits, splitting, duplicate check)
+import json, pathlib
 sp = os.environ.get("TEST_SAMPLES", "").strip()
 if sp:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import run
     items = json.load(open(pathlib.Path(__file__).resolve().parent.parent / sp))
+    stamp = __import__("datetime").datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
     for k, it in enumerate(items, 1):
-        time.sleep(1.5)
-        txt = f"TEST {k}/{len(items)} - {it['label']} - NOT a live signal\n\n{it['text']}"
-        rr = requests.post(f"{api}/sendMessage", timeout=20, json={"chat_id": chat, "text": txt[:4096]})
-        print(f"sample {k}: {'sent' if rr.ok else 'FAILED ' + str(rr.status_code)}")
+        ok = run.send(f"TEST {k}/{len(items)} ({stamp}) - {it['label']} - NOT a live signal\n\n{it['text']}", False)
+        print(f"sample {k}: {'delivered' if ok else 'FAILED'}")
