@@ -16,6 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 import setuplib
+import tracker
 
 ROOT = Path(__file__).resolve().parent.parent
 JDIR = ROOT / "journal"
@@ -109,6 +110,44 @@ def fmt(x):
     return f"{x:,.0f}" if x >= 100 else f"{x:,.2f}"
 
 
+RECORD10 = {  # v10 record, research/moves/stress_v10.py (2011-2026, +10% before the stop) vs matched random entries
+    "BD": "21 trades, 95% won (random 79%)", "TH": "26 trades, 92% won (random 68%)", "S4": "12 trades, 92% won (random 70%)",
+    "WR": "19 trades, 89% won (random 78%)", "S6": "10 trades, 89% won (random 74%)", "S1": "5 trades, 100% won (random 51%)"}
+
+
+def short_message(s, out):
+    """Phone-first Telegram alert (user 2026-12-08, option C). The full text stays in journal/SETUPS.md."""
+    c = s["ctx"]
+    side = "LONG" if s["side"] > 0 else "SHORT"
+    tier = {"CORE": "core setup", "SECONDARY": "less proven setup"}.get(TIER[s["setup"]], "logged setup")
+    if s["pending"]:
+        return "\n".join([f"[WATCH] possible {s['setup']} {side} - {s['name']} ({tier})",
+                          f"Price reached the {s['zone']} on {s['setup_day']}.",
+                          f"Becomes a trade only on a daily {'CHoCH or BOS' if s['setup'] in ('S6', 'WR') else 'CHoCH'} {'up' if s['side'] > 0 else 'down'} within 15 days"
+                          + (f", with no daily close {'below' if s['side'] > 0 else 'above'} {fmt(s['stop'])}." if s["stop"] else "."),
+                          f"Bias: {c['bias'].split(' - ')[0].split(' (')[0]} - Trend: {c['trend'].split(' (')[0]}",
+                          "No action yet. Research, not financial advice."])
+    p = setuplib.plan(s)
+    L = [f"[TRADE] {side} BTC - {s['setup']} {s['name']} ({tier})" + (f", grade {s['grade']}" if s["grade"] else ""),
+         f"Entry: {fmt(s['entry'])} (daily close {s['entry_day']})",
+         f"Stop: a daily close {'below' if s['side'] > 0 else 'above'} {fmt(s['stop'])} ({c['stop_pct']}% away); safety stop order {fmt(p['safety'])}",
+         f"Size: {int(p['size'] * 100)}% of a normal position",
+         f"Take half at {fmt(p['tp1'])} (+10%), then move the stop to the entry",
+         f"Rest at {fmt(p['tp2'])} (3x the stop distance)"]
+    if s["zone"]:
+        L.append(f"Why: {s['zone']}")
+    L.append(f"Bias: {c['bias'].split(' - ')[0].split(' (')[0]}" + (" (with it)" if c["bias_with"] else "") + f" - Trend: {c['trend'].split(' (')[0]}")
+    if s["setup"] in RECORD10:
+        L.append(f"Record: {s['setup']} {RECORD10[s['setup']]}")
+    zb = zone_bounds(s)
+    if zb and s["setup"] in ("S6", "WR"):
+        dist = (zb[0] / s["entry"] - 1) * 100 if s["side"] < 0 else (s["entry"] / zb[1] - 1) * 100
+        if dist > 8:
+            L.append(f"Caution: entry is {dist:.1f}% from the zone (chasing): 80% won in testing vs 90% near the zone.")
+    L.append("Tracking this trade: you will get an update at +10%, at the 3x target, or if the stop closes. Research, not financial advice.")
+    return "\n".join(L)
+
+
 def message(s, out):
     c = s["ctx"]
     side = "LONG" if s["side"] > 0 else "SHORT"
@@ -127,7 +166,7 @@ def message(s, out):
                       tp1=fmt(setuplib.plan(s)["tp1"]), tp2=fmt(setuplib.plan(s)["tp2"]))]
         if s["zone"]:
             lines.append(f"Zone: {s['zone']}")
-        if s["setup"] == "TH" and s["entry_day"] >= (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=3)).strftime("%Y-%m-%d"):
+        if s["setup"] == "TH" and s["entry_day"] >= (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=3)).strftime("%Y-%m-%d") and not s.get("_no_xvol"):
             try:                                   # live alerts only; info line, never changes the verdict
                 import re, xvol
                 m = re.search(r"on ([\d.]+)x volume", s["zone"] or "")
@@ -294,12 +333,21 @@ def process(d, days, source, send=None, since="2026-09-01"):
         txt = message(s, out)
         details[k] = f"{k.split('|')[0]} | {s['setup_day']}\n" + txt + (f"\nOutcome so far: {out.get('status')}, best {out.get('best')}%" if not s["pending"] else "")
         if day in days and not len(prev) and TIER[s["setup"]] != "LOG ONLY" and not s.get("dup_of"):
+            if not s["pending"] and not verdict(s).startswith("VALID"):     # option C: blocked signals go to the journal and the Sunday summary only
+                continue
             if s["pending"]:
                 if not watch_worth_sending(s, J):     # user 2026-12-08: watches only if the trade could pass, once per zone
                     continue
                 with open(JDIR / "watch_sent.csv", "a") as f_:
                     f_.write(f"{s['setup']}|{s['zone']}\n")
-            msgs.append(txt)
+            tg = short_message(s, out)
+            if s["setup"] == "TH" and not s["pending"]:
+                xl = [l for l in txt.splitlines() if l.startswith("Market-wide volume")]
+                if xl:
+                    tg = tg.replace("\nBias:", "\n" + xl[0].replace(" (info only)", "") + "\nBias:", 1)
+            msgs.append(tg)
+            if not s["pending"] and source == "live":
+                tracker.open_trade(s, today)
     # watches that were confirmed or dropped stay in the file as history
     old = J[~J.key.isin(live_keys)].copy()
     if len(old):
@@ -315,8 +363,13 @@ def process(d, days, source, send=None, since="2026-09-01"):
                                                 up_first_2019_26=B["up_first"][1], phase="bull" if M.bull_phase[-1] else "bear",
                                                 vs_weekly_ema200="below" if M.C[-1] < M.we200[-1] else "above")]).astype(str)], ignore_index=True)
         BL.to_csv(bp, index=False)
-        if B["date"] in days and (prev_bias != B["label"] or pd.Timestamp(B["date"]).weekday() == 6):
-            msgs.insert(0, ("BIAS CHANGED\n" if prev_bias and prev_bias != B["label"] else "") + setuplib.bias_text(B))
+        base = lambda x: x.split(" - ")[0].split(" (")[0]
+        if B["date"] in days and prev_bias and base(prev_bias) != base(B["label"]):      # option C: real changes only (not the no-precedent note); Sunday is in the weekly summary
+            msgs.insert(0, f"[BIAS CHANGED] {base(prev_bias)} -> {base(B['label'])} (close {B['close']:,.0f})\n"
+                           f"Up 10% before down 10% in this setting: {B['up_first'][0]}% (2011-18) / {B['up_first'][1]}% (2019-26).\n"
+                           + "\n".join(f"- {x}" for x in B["why"][:3])
+                           + ("\nNo precedent for today's distance from the high, so the bias does not block or upgrade trades." if "NO PRECEDENT" in B["label"] else "")
+                           + "\nResearch, not financial advice.")
     # context alerts (not trades)
     cp = JDIR / "context.csv"
     CX = pd.read_csv(cp, dtype=str).fillna("") if cp.exists() else pd.DataFrame(columns=["day", "kind", "close", "note"])
@@ -326,7 +379,7 @@ def process(d, days, source, send=None, since="2026-09-01"):
         note = (f"Bull market (bull phase, above the weekly EMA200): pullback of {t['pullback']}% from the 60-day high {t['hi60']:,.0f} "
                 f"is over - daily structure turned up. Base low {t['base_low']:,.0f}.")
         CX = pd.concat([CX, pd.DataFrame([dict(day=t["day"], kind="trend resumes", close=f"{t['close']:.2f}", note=note)])], ignore_index=True)
-        if t["day"] in days:
+        if False and t["day"] in days:     # option C (2026-12-08): context notes stay in journal/context.csv
             msgs.append(f"[CONTEXT {t['day']}] Bull-market trend resumes (NOT a trade signal)\n{note}\n"
                         "Tested: no edge over simply being long in a bull market (random longs win about as often), so it is context, not a setup. "
                         "Research, not financial advice.")
@@ -339,4 +392,10 @@ def process(d, days, source, send=None, since="2026-09-01"):
     if send:
         for m in msgs:
             send(m)
+        if source == "live":
+            msgs += tracker.updates(M, send)
+            if pd.Timestamp(today).weekday() == 6 and today in days:
+                wsum = tracker.weekly_summary(M, B, N)
+                send(wsum)
+                msgs.append(wsum)
     return msgs, N

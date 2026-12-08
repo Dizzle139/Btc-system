@@ -19,21 +19,70 @@ from engine import Engine, D1
 SENT = HERE.parent / "journal" / "sent.csv"     # every message actually sent (day, fingerprint) - backup runs never repeat one
 
 
+ERRORS = HERE.parent / "journal" / "send_errors.csv"
+_last = [0.0]
+
+
+def _post(tok, chat, text):
+    """One Telegram message with retries. Returns (ok, reason). Never raises."""
+    import time
+    for attempt in range(4):
+        wait = 1.2 - (time.time() - _last[0])          # Telegram: about 1 message a second to one chat
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", json={"chat_id": chat, "text": text}, timeout=20)
+            _last[0] = time.time()
+            if r.ok:
+                return True, ""
+            if r.status_code == 429:                       # asked to slow down: wait as told, then retry
+                time.sleep(min(60, int(r.json().get("parameters", {}).get("retry_after", 5)) + 1)); continue
+            if r.status_code >= 500:
+                time.sleep(3 * (attempt + 1)); continue
+            return False, f"{r.status_code} {r.json().get('description', '')}"   # 4xx: retrying will not help
+        except Exception as ex:                            # network problem: wait and retry
+            _last[0] = time.time()
+            time.sleep(3 * (attempt + 1)); reason = str(ex)[:120]
+    return False, locals().get("reason", "gave up after retries")
+
+
+def _chunks(text, size=3900):
+    """Telegram allows 4,096 characters: split long messages on line breaks."""
+    out, cur = [], ""
+    for line in text.splitlines(keepends=True):
+        while len(line) > size:
+            out.append(cur + line[:size - len(cur)]); line = line[size - len(cur):]; cur = ""
+        if len(cur) + len(line) > size:
+            out.append(cur); cur = ""
+        cur += line
+    return [c for c in out + [cur] if c.strip()]
+
+
 def send(text, dry):
+    """Send one alert. Never stops the run: failures are logged to journal/send_errors.csv and the next scheduled run
+    tries again (only delivered messages are recorded in journal/sent.csv). Returns True if delivered (or printed)."""
     import hashlib
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not dry and tok and chat:
-        fp = hashlib.sha1(text.encode()).hexdigest()[:16]
-        done = set(SENT.read_text().split()) if SENT.exists() else set()
-        if fp in done:
-            print("already sent, skipped:", text.splitlines()[0]); return
     if dry or not tok or not chat:
-        print(("---- ALERT (Telegram not set up, printed only) ----\n" if not dry else "---- ALERT ----\n") + text + "\n"); return
-    requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
-                  json={"chat_id": chat, "text": text}, timeout=20).raise_for_status()
+        print(("---- ALERT (Telegram not set up, printed only) ----\n" if not dry else "---- ALERT ----\n") + text + "\n")
+        return True
+    fp = hashlib.sha1(text.encode()).hexdigest()[:16]
+    done = set(SENT.read_text().split()) if SENT.exists() else set()
+    if fp in done:
+        print("already sent, skipped:", text.splitlines()[0]); return True
+    parts = _chunks(text)
+    for k, part in enumerate(parts):
+        ok, why = _post(tok, chat, part if len(parts) == 1 else f"({k + 1}/{len(parts)}) {part}")
+        if not ok:
+            ERRORS.parent.mkdir(exist_ok=True)
+            with open(ERRORS, "a") as f:
+                f.write(f"{pd.Timestamp.now(tz='UTC'):%Y-%m-%d %H:%M},{fp},{text.splitlines()[0][:60].replace(',', ' ')},{why.replace(',', ' ')}\n")
+            print("SEND FAILED (will retry next run):", text.splitlines()[0], "-", why)
+            return False
     SENT.parent.mkdir(exist_ok=True)
     with open(SENT, "a") as f:
         f.write(fp + "\n")
+    return True
 
 
 def load_csv(p):
@@ -62,22 +111,25 @@ def main():
     d = bitstamp.daily_history("2011-08-01")
     eng = Engine(d, cfg)
     i = len(eng.D) - 1
-    for al in eng.alerts_for_day(i):
-        send(f"[{al['kind']}] {al['text']}", a.dry_run)
-    if a.status or eng.D.time[i].weekday() == 6:           # weekly status after Sunday's close
-        send("[STATUS]\n" + eng.status(), a.dry_run)
+    for al in eng.alerts_for_day(i):                 # option C (2026-12-08): old-engine notes are printed, not sent
+        print(f"[{al['kind']}] {al['text']}")
     print(f"checked daily close {eng.D.time[i] + D1:%Y-%m-%d}")
-    # turn watch (research/moves): alerts for possible 10%+ turns, daily log and journal
-    import turnwatch
     closed = d[d.time + D1 <= pd.Timestamp.now(tz="UTC")].reset_index(drop=True)
-    mac, asof = turnwatch.market_live()
+    daily(closed, lambda m: send(m, a.dry_run))
+
+
+def daily(closed, send_fn, mac=None, asof=None):
+    """Everything that can reach Telegram for the last closed day (also used by the replay tests)."""
+    import turnwatch, setupwatch
+    if mac is None:
+        mac, asof = turnwatch.market_live()
     day = closed.time.iloc[-1].tz_convert(None).strftime("%Y-%m-%d")
-    msgs, _ = turnwatch.process(closed, mac, asof, [day], "live", send=lambda m: send(m, a.dry_run))
+    def tw(m):                                      # option C: new turn alerts only, not the daily repeats
+        return send_fn(m) if "(new alert)" in m.splitlines()[0] else None
+    msgs, _ = turnwatch.process(closed, mac, asof, [day], "live", send=tw)
     print(f"turn watch {day}: {len(msgs)} alert(s); journal updated")
-    # setup watch (research/moves steps 9-14): approved setups with context, logged and tracked forward
-    import setupwatch
-    smsgs, _ = setupwatch.process(closed, [day], "live", send=lambda m: send(m, a.dry_run))
-    print(f"setup watch {day}: {len(smsgs)} new signal(s); journal/setups.csv updated")
+    smsgs, _ = setupwatch.process(closed, [day], "live", send=send_fn)
+    print(f"setup watch {day}: {len(smsgs)} message(s); journal updated")
 
 
 if __name__ == "__main__":
