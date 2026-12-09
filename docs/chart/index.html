@@ -176,6 +176,7 @@ function pick(i, fromChart) {
     <div><span>Safety</span><b>${n(r.safety)}</b></div><div><span>Size</span><b>${Math.round(r.size * 100)}%</b></div></div>
     <div class="tl">${steps.map(esc).join(" → ")}</div>`;
   document.querySelectorAll("#list li").forEach(li => li.classList.toggle("on", +li.dataset.i === i));
+  if (fromChart === "init") return;
   if (fromChart) document.querySelector(`#list li[data-i="${i}"]`)?.scrollIntoView({block: "nearest"});
   else $("chartBox").scrollIntoView({behavior: "smooth", block: "start"});
 }
@@ -203,7 +204,7 @@ $("list").addEventListener("click", e => { const li = e.target.closest("li[data-
 fetch("data.json?v=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(j => {
   D = j; strip(); build(); list();
   const op = D.trades.map((r, i) => [r, i]).filter(([r]) => r.result === "open");
-  if (op.length) pick(op[op.length - 1][1], true);
+  if (op.length) pick(op[op.length - 1][1], "init");
 }).catch(() => { $("strip").textContent = "Could not load the data. Refresh the page in a minute."; });
 }
 </script>
