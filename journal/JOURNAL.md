@@ -2,13 +2,13 @@
 
 Every alert, what was behind it, and what happened next. Turn = close moved 10% (or 20%) off the most extreme close since the alert, within 30 days. Research, not financial advice.
 
-Last daily close logged: 2026-12-09, 50,431. Setup items today: bottom side 3 of 4 (new 10-day low: False), top side 0 of 4 (new 10-day high: False).
+Last daily close logged: 2026-12-10, 46,873. Setup items today: bottom side 3 of 4 (new 10-day low: False), top side 0 of 4 (new 10-day high: False).
 
 | Date | Side | Alert | Close | Items | Warnings | Phase | +7d | +14d | +30d | 10% turn | 20% turn | Source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-05 | Bottom | Update | 43,025 | sharp drop, extended drop, volume spike, weekly zone | dollar up | 30+ months after halving | – | – | – | 2026-12-07 | – | live |
 | 2026-12-04 | Bottom | Update | 45,414 | sharp drop, extended drop, volume spike, weekly zone | dollar up | 30+ months after halving | – | – | – | 2026-12-07 | – | live |
-| 2026-12-03 | Bottom | Update | 52,759 | sharp drop, extended drop, volume spike, weekly zone | dollar up | 30+ months after halving | – | – | – | 2026-12-07 | – | live |
+| 2026-12-03 | Bottom | Update | 52,759 | sharp drop, extended drop, volume spike, weekly zone | dollar up | 30+ months after halving | -11.2% | – | – | 2026-12-07 | – | live |
 | 2026-12-02 | Bottom | New | 58,863 | extended drop, weekly zone | dollar up | 30+ months after halving | -14.3% | – | – | 2026-12-07 | – | live |
 | 2026-11-20 | Bottom | Update | 58,814 | sharp drop, extended drop, weekly zone | dollar up | 30+ months after halving | +1.8% | -22.8% | – | 2026-12-07 | – | backfill |
 | 2026-11-19 | Bottom | Update | 61,914 | sharp drop, extended drop | dollar up | 30+ months after halving | -2.3% | -14.8% | – | 2026-12-07 | – | backfill |
