@@ -87,8 +87,12 @@
    6
   ],
   "stop more than 25% away (stop cap)": [
-   8,
-   7
+   15,
+   12
+  ],
+  "log-only setup (S2/S5)": [
+   21,
+   18
   ],
   "S6 grade (no bear phase, no volume)": [
    20,
@@ -101,16 +105,12 @@
   "against the bias": [
    3,
    1
-  ],
-  "log-only setup (S2/S5)": [
-   2,
-   1
   ]
  },
  "blind": {
-  "no signal": 151,
-  "late": 65,
+  "no signal": 137,
+  "late": 74,
   "caught": 41,
-  "filtered": 23
+  "filtered": 28
  }
 }

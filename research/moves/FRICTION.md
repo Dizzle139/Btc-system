@@ -1,10 +1,10 @@
 # Friction report — live system
 
-_Data to 2026-12-07. Regenerate: `python research/moves/friction_report.py`._
+_Data to 2026-12-13. Regenerate: `python research/moves/friction_report.py`._
 
 ## 1. Summary
 
-System Score **32** (2011–18: 28, 2019–26: 37) · accuracy 92% · capture 15% (41 of 280 moves) · filter 69% · 6.1 trades/yr · high grade 19 (95%)
+System Score **32** (2011–18: 27, 2019–26: 36) · accuracy 92% · capture 15% (41 of 280 moves) · filter 63% · 6.1 trades/yr · high grade 19 (95%)
 
 ## 2. Where it works — by market setting (traded signals)
 
@@ -60,15 +60,15 @@ Signals the filter turned down, grouped by the rule that said no.
 | Rule that said no | Turned down | Would have won | Would have failed | Win rate of what it blocked |
 |---|---|---|---|---|
 | against the trend | 45 | 20 | 25 | 44% |
+| log-only setup (S2/S5) | 21 | 18 | 3 | 86% |
 | S6 grade (no bear phase, no volume) | 20 | 10 | 10 | 50% |
 | BD only in the bear phase | 16 | 7 | 9 | 44% |
+| stop more than 25% away (stop cap) | 15 | 12 | 3 | 80% |
 | zone thinner than 0.5% - not a real zone | 10 | 6 | 4 | 60% |
-| stop more than 25% away (stop cap) | 8 | 7 | 1 | 88% |
 | short in a leaning-up market | 7 | 5 | 2 | 71% |
 | against the bias | 3 | 1 | 2 | 33% |
-| log-only setup (S2/S5) | 2 | 1 | 1 | 50% |
 
-Overall: the filter turned down 111 signals; 57 would have won (51%). Traded signals won 92%.
+Overall: the filter turned down 137 signals; 79 would have won (58%). Traded signals won 92%.
 A rule whose blocked signals win close to the traded rate is costing us winners; one near 50% or below is doing its job.
 
 ## 6. Blind spots — moves of 10%+ we did not catch
@@ -76,9 +76,9 @@ A rule whose blocked signals win close to the traded rate is costing us winners;
 | | Up-moves | Down-moves |
 |---|---|---|
 | caught | 28 | 13 |
-| filtered | 4 | 19 |
-| late | 14 | 51 |
-| no signal | 94 | 57 |
+| filtered | 9 | 19 |
+| late | 23 | 51 |
+| no signal | 80 | 57 |
 | too fast for a daily-close system (halfway within 3 days) | 58 | 64 |
 
 Catchable moves with NO signal, by setting at the move's start:
@@ -88,7 +88,7 @@ Catchable moves with NO signal, by setting at the move's start:
 | BEARISH | 10 | 3 |
 | BULLISH | 1 | 0 |
 | LEANING | 10 | 4 |
-| NEUTRAL | 24 | 11 |
+| NEUTRAL | 15 | 11 |
 
 Biggest misses (30%+), 62 moves:
 
@@ -107,9 +107,9 @@ Biggest misses (30%+), 62 moves:
 | 2013-04-09 | down | -63.6% | no signal (fast) | NEUTRAL |
 | 2013-04-11 | up | 31.8% | no signal (fast) | NEUTRAL |
 | 2013-04-12 | down | -38.0% | no signal (fast) | NEUTRAL |
-| 2013-04-16 | up | 118.8% | no signal (fast) | NEUTRAL |
+| 2013-04-16 | up | 118.8% | late (fast) | NEUTRAL |
 | 2013-04-29 | down | -31.6% | no signal (fast) | NEUTRAL |
-| 2013-05-03 | up | 32.9% | no signal (fast) | NEUTRAL |
+| 2013-05-03 | up | 32.9% | late (fast) | NEUTRAL |
 | 2013-05-29 | down | -49.1% | late | NEUTRAL |
 | 2013-07-06 | up | 97.0% | filtered | NEUTRAL |
 | 2013-10-02 | up | 96.4% | no signal | NEUTRAL |
@@ -122,21 +122,21 @@ Biggest misses (30%+), 62 moves:
 | 2013-12-21 | up | 54.5% | filtered | NEUTRAL |
 | 2014-01-11 | down | -32.6% | no signal | NEUTRAL |
 | 2014-03-03 | down | -46.4% | late | NEUTRAL |
-| 2014-04-10 | up | 46.0% | no signal | NEUTRAL |
+| 2014-04-10 | up | 46.0% | late | NEUTRAL |
 | 2015-01-09 | down | -41.7% | no signal | BEARISH |
 | 2015-01-14 | up | 60.3% | no signal | LEANING |
 | 2015-02-05 | up | 36.8% | no signal | LEANING |
 | 2015-07-12 | down | -32.5% | filtered | NEUTRAL |
-| 2015-11-11 | up | 49.9% | no signal | NEUTRAL |
+| 2015-11-11 | up | 49.9% | filtered | NEUTRAL |
 | 2017-01-04 | down | -30.2% | late (fast) | NEUTRAL |
 | 2017-05-27 | up | 44.7% | no signal | NEUTRAL |
 | 2017-06-20 | down | -30.0% | no signal | NEUTRAL |
-| 2017-07-16 | up | 49.9% | no signal | NEUTRAL |
+| 2017-07-16 | up | 49.9% | late | NEUTRAL |
 | 2017-07-26 | up | 94.9% | no signal | NEUTRAL |
 | 2017-09-01 | down | -34.4% | no signal | NEUTRAL |
-| 2017-11-12 | up | 182.8% | no signal | NEUTRAL |
+| 2017-11-12 | up | 182.8% | filtered | NEUTRAL |
 | 2017-12-09 | up | 31.4% | no signal | NEUTRAL |
-| 2017-12-30 | up | 35.7% | no signal | NEUTRAL |
+| 2017-12-30 | up | 35.7% | late | NEUTRAL |
 | 2018-01-06 | down | -34.7% | late | NEUTRAL |
 | 2018-02-05 | up | 63.4% | no signal | BEARISH |
 | 2018-03-04 | down | -31.4% | late | BEARISH |
@@ -146,12 +146,12 @@ Biggest misses (30%+), 62 moves:
 | 2019-09-03 | down | -30.0% | late | NEUTRAL |
 | 2020-02-14 | down | -53.3% | filtered | NEUTRAL |
 | 2020-03-16 | up | 34.5% | no signal (fast) | BULLISH |
-| 2020-04-15 | up | 51.1% | late | NEUTRAL |
+| 2020-04-15 | up | 51.1% | filtered | NEUTRAL |
 | 2020-06-27 | up | 36.5% | late | NEUTRAL |
-| 2021-01-27 | up | 89.0% | no signal | NEUTRAL |
-| 2021-02-28 | up | 35.2% | no signal | NEUTRAL |
+| 2021-01-27 | up | 89.0% | filtered | NEUTRAL |
+| 2021-02-28 | up | 35.2% | late | NEUTRAL |
 | 2021-05-08 | down | -37.6% | filtered | NEUTRAL |
-| 2021-09-21 | up | 62.6% | no signal | NEUTRAL |
+| 2021-09-21 | up | 62.6% | filtered | NEUTRAL |
 | 2023-03-10 | up | 50.8% | no signal | BULLISH |
 | 2024-01-22 | up | 85.0% | late | NEUTRAL |
 | 2025-10-06 | down | -32.1% | filtered | NEUTRAL |
