@@ -2,10 +2,11 @@
 
 Every alert, what was behind it, and what happened next. Turn = close moved 10% (or 20%) off the most extreme close since the alert, within 30 days. Research, not financial advice.
 
-Last daily close logged: 2026-12-14, 45,693. Setup items today: bottom side 2 of 4 (new 10-day low: False), top side 0 of 4 (new 10-day high: False).
+Last daily close logged: 2026-12-15, 44,241. Setup items today: bottom side 2 of 4 (new 10-day low: True), top side 0 of 4 (new 10-day high: False).
 
 | Date | Side | Alert | Close | Items | Warnings | Phase | +7d | +14d | +30d | 10% turn | 20% turn | Source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 | Bottom | Update | 44,241 | extended drop, weekly zone | dollar up | 30+ months after halving | – | – | – | – | – | live |
 | 2026-12-05 | Bottom | Update | 43,025 | sharp drop, extended drop, volume spike, weekly zone | dollar up | 30+ months after halving | +10.6% | – | – | 2026-12-07 | – | live |
 | 2026-12-04 | Bottom | Update | 45,414 | sharp drop, extended drop, volume spike, weekly zone | dollar up | 30+ months after halving | +3.3% | – | – | 2026-12-07 | – | live |
 | 2026-12-03 | Bottom | Update | 52,759 | sharp drop, extended drop, volume spike, weekly zone | dollar up | 30+ months after halving | -11.2% | – | – | 2026-12-07 | – | live |

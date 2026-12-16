@@ -3,25 +3,25 @@
 ## Today's bias
 
 ```
-[BIAS 2026-12-14] BULLISH - NO PRECEDENT (today is outside the range of past cases, so the bias does not block or upgrade trades)  (close 45,693)
+[BIAS 2026-12-15] BULLISH - NO PRECEDENT (today is outside the range of past cases, so the bias does not block or upgrade trades)  (close 44,241)
 Up 10% before down 10% in this setting: 96% (2011-18) / 81% (2019-26).
 
 WHY
 - Halving clock: 32 months after the halving = bull phase. In 30+ months after the halving, price rose 10% before falling 10% 74% / 64% of the time (2011-18 / 2019-26; base rate 61% / 57%).
-- Close 45,693 is 33.8% below the weekly EMA200 (69,066). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.
+- Close 44,241 is 35.9% below the weekly EMA200 (69,066). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.
 - Together (bull phase, below the weekly EMA200): up 10% first 96% / 81% of the time.
-- 63.4% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split).
-- Caution: past days in this setting were mostly 66-81% below the ATH; today is 63% (OUTSIDE that range, so history is a weaker guide here).
+- 64.5% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split).
+- Caution: past days in this setting were mostly 66-81% below the ATH; today is 65% (OUTSIDE that range, so history is a weaker guide here).
 - Weekly structure bear, daily structure bear, weekly EMA50 above EMA200. Context only: in testing, structure did not predict the next 10% move's direction (since 2019 a bearish weekly structure was followed by an up-move more often).
 
 Nearest levels above (resistance):
-- 45,871: daily bearish FVG 45,871-50,713, 0.4% away
-- 51,086: daily swing high 51,086 (2026-12-09), 11.8% away
-- 53,530: daily bearish FVG 53,530-58,713, 17.2% away
+- 45,871: daily bearish FVG 45,871-50,713, 3.7% away
+- 48,702: daily swing high 48,702 (2026-12-13), 10.1% away
+- 51,086: daily swing high 51,086 (2026-12-09), 15.5% away
 Nearest levels below (support):
-- 45,620: daily swing low 45,620 (2026-12-11), 0.2% away
-- 42,991: daily bullish OB 42,570-42,991, 5.9% away
-- 41,701: weekly bullish OB 41,560-41,701, 8.7% away
+- 42,991: daily bullish OB 42,570-42,991, 2.8% away
+- 41,701: weekly bullish OB 41,560-41,701, 5.7% away
+- 41,396: daily bullish FVG 40,278-41,396, 6.4% away
 
 A bias is a probability from history, not a forecast. Research, not financial advice.
 ```
