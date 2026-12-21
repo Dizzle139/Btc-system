@@ -1,10 +1,10 @@
 # Friction report — live system
 
-_Data to 2026-12-13. Regenerate: `python research/moves/friction_report.py`._
+_Data to 2026-12-20. Regenerate: `python research/moves/friction_report.py`._
 
 ## 1. Summary
 
-System Score **32** (2011–18: 27, 2019–26: 36) · accuracy 92% · capture 15% (41 of 280 moves) · filter 63% · 6.1 trades/yr · high grade 19 (95%)
+System Score **31** (2011–18: 27, 2019–26: 36) · accuracy 92% · capture 15% (41 of 281 moves) · filter 63% · 6.1 trades/yr · high grade 19 (95%)
 
 ## 2. Where it works — by market setting (traded signals)
 
@@ -37,7 +37,7 @@ System Score **32** (2011–18: 27, 2019–26: 36) · accuracy 92% · capture 15
 | 2023 | 8 | 7 | 1 | 6 | 2 |
 | 2024 | 8 | 8 | 0 | 14 | 2 |
 | 2025 | 6 | 6 | 0 | 10 | 2 |
-| 2026 | 4 | 4 | 0 | 8 | 3 |
+| 2026 | 4 | 4 | 0 | 9 | 3 |
 
 ## 4. Every failed trade
 
@@ -78,8 +78,8 @@ A rule whose blocked signals win close to the traded rate is costing us winners;
 | caught | 28 | 13 |
 | filtered | 9 | 19 |
 | late | 23 | 51 |
-| no signal | 80 | 57 |
-| too fast for a daily-close system (halfway within 3 days) | 58 | 64 |
+| no signal | 80 | 58 |
+| too fast for a daily-close system (halfway within 3 days) | 58 | 65 |
 
 Catchable moves with NO signal, by setting at the move's start:
 
