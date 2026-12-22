@@ -1,6 +1,6 @@
 # Scoreboard
 
-_Updated 2026-12-20. Reference metric for our progress. A trade WINS if it reaches +10% before a daily close beyond the stop._
+_Updated 2026-12-21. Reference metric for our progress. A trade WINS if it reaches +10% before a daily close beyond the stop._
 
 ## Live (since v4 went live, 2026-12-03)
 
@@ -13,7 +13,7 @@ Filtered out on the day but would have won: 1 (S6 2026-12-03)
 
 ## Whole history 2011-2026 (current rules, as tested)
 
-**System Score 32** (accuracy 92%, capture 15% = 41 of 280 moves of 10%+, filter 63%). Trades 6.1 a year; high grade 1.2 a year at 95%.
+**System Score 31** (accuracy 92%, capture 15% = 41 of 281 moves of 10%+, filter 63%). Trades 6.1 a year; high grade 1.2 a year at 95%.
 
 | | Spotted | Passed | Won | Failed | Win rate | Filtered out | ...would have won | High grade | ...won |
 |---|---|---|---|---|---|---|---|---|---|
