@@ -3,25 +3,25 @@
 ## Today's bias
 
 ```
-[BIAS 2026-12-21] BULLISH - NO PRECEDENT (today is outside the range of past cases, so the bias does not block or upgrade trades)  (close 44,989)
+[BIAS 2026-12-22] BULLISH - NO PRECEDENT (today is outside the range of past cases, so the bias does not block or upgrade trades)  (close 47,965)
 Up 10% before down 10% in this setting: 96% (2011-18) / 81% (2019-26).
 
 WHY
 - Halving clock: 32 months after the halving = bull phase. In 30+ months after the halving, price rose 10% before falling 10% 74% / 64% of the time (2011-18 / 2019-26; base rate 61% / 57%).
-- Close 44,989 is 34.6% below the weekly EMA200 (68,841). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.
+- Close 47,965 is 30.3% below the weekly EMA200 (68,841). Below it, price rose 10% first 88% / 72% of the time; above it 56% / 54%.
 - Together (bull phase, below the weekly EMA200): up 10% first 96% / 81% of the time.
-- 63.9% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split).
-- Caution: past days in this setting were mostly 66-81% below the ATH; today is 64% (OUTSIDE that range, so history is a weaker guide here).
-- Weekly structure bear, daily structure bear, weekly EMA50 above EMA200. Context only: in testing, structure did not predict the next 10% move's direction (since 2019 a bearish weekly structure was followed by an up-move more often).
+- 61.5% below the all-time high (shown only: 50%+ below gave 59% / 66% up first, not a clean split).
+- Caution: past days in this setting were mostly 66-81% below the ATH; today is 62% (OUTSIDE that range, so history is a weaker guide here).
+- Weekly structure bear, daily structure bull, weekly EMA50 above EMA200. Context only: in testing, structure did not predict the next 10% move's direction (since 2019 a bearish weekly structure was followed by an up-move more often).
 
 Nearest levels above (resistance):
-- 45,871: daily bearish FVG 45,871-50,713, 2.0% away
-- 47,444: daily swing high 47,444 (2026-12-19), 5.5% away
-- 48,702: daily swing high 48,702 (2026-12-13), 8.3% away
+- 48,702: daily swing high 48,702 (2026-12-13), 1.5% away
+- 51,086: daily swing high 51,086 (2026-12-09), 6.5% away
+- 53,530: daily bearish FVG 53,530-58,713, 11.6% away
 Nearest levels below (support):
-- 42,991: daily bullish OB 42,570-42,991, 4.4% away
-- 42,456: daily swing low 42,456 (2026-12-16), 5.6% away
-- 41,701: weekly bullish OB 41,560-41,701, 7.3% away
+- 47,720: weekly bullish FVG 43,853-47,720, 0.5% away
+- 45,620: daily swing low 45,620 (2026-12-11), 4.9% away
+- 42,991: daily bullish OB 42,570-42,991, 10.4% away
 
 A bias is a probability from history, not a forecast. Research, not financial advice.
 ```
@@ -30,6 +30,7 @@ Every approved setup signal since Sep 1, 2026, newest first, with its context an
 
 | Logged | Setup | Side | Grade | Verdict | Entry day | Entry | Stop | Status | Best |
 |---|---|---|---|---|---|---|---|---|---|
+| live | DP Deep pullback long | long | - | LOG ONLY (would be valid; this setup is logged without alerts) | 2026-12-22 | 47965.23 | 42455.93 | open | 0.0 |
 | backfill | S6 FVG/OB retest short | short | - | watching | (watching) | - | 50713.05 | pending |  |
 | live | WR Weekly zone repeat retest | long | - | watch ended | (watching) | - | 51722.00 | pending |  |
 | live | S6 FVG/OB retest short | short | - | watch ended | (watching) | - | 61365.00 | pending |  |
@@ -45,6 +46,35 @@ Every approved setup signal since Sep 1, 2026, newest first, with its context an
 | backfill | S2 Bear rally into resistance | short | - | LOG ONLY (would be valid; this setup is logged without alerts) | 2026-09-15 | 75577.29 | 86000.00 | FAILED - stopped | 0.8 |
 
 ## Details
+
+```
+DP | 2026-12-22
+[SETUP DP] Deep pullback long (LONG)
+Entry: 2026-12-22 close 47,965
+Stop: a daily close below 42,456 (13.0% away). Safety stop order (fills on any wick): 39,059
+Size: 77% of a normal position (wide stops get smaller size so every trade risks about the same)
+Plan (split exit): take half at 52,762, the other half at 66,638 (3x the stop distance); once the first half is taken, move the stop to the entry.
+Zone: pullback 48% from the 60-day high, then a daily CHoCH/BOS up
+
+CONTEXT
+Trend: MIXED (one of phase / weekly structure agrees)
+Bias: BULLISH - NO PRECEDENT, so it steps aside
+- Cycle: 32 months after the halving (bull phase on the halving clock); 61.5% below the all-time high
+- Weekly structure: bear (last: weekly CHoCH down at 74,913 (week of 2026-11-02))
+- Daily structure: bull (last: daily CHoCH up at 47,444 (2026-12-22))
+- weekly EMA50 73,180 / EMA200 68,841 (50 above 200)
+Where price is likely to meet resistance next (nearest levels in the trade's direction):
+- 48,702: daily swing high 48,702 (2026-12-13), 1.5% away (0.1x the stop distance)
+- 51,086: daily swing high 51,086 (2026-12-09), 6.5% away (0.5x the stop distance)
+- 53,530: daily bearish FVG 53,530-58,713, 11.6% away (0.9x the stop distance)
+
+Verdict: LOG ONLY (would be valid; this setup is logged without alerts)
+Tier: LOG ONLY - no alert (too rare or repeats S6)
+Setup status: LOG ONLY (watch list, 2026-12-07): no alerts, logged to collect live evidence; watch list (upmove_rules.py): 89% vs 78% random (9 trades, 2011-18), 81% vs 74% (16 trades, 2019-26); not proven, logged only.
+Trend record: all setups (2011-18 / 2019-26): kept by the trend + bias rule 82% / 74%; also with the bias 94% / 87%; skipped by the rule 72% / 41%.
+Research, not financial advice.
+Outcome so far: open, best 0.0%
+```
 
 ```
 S6 | 2026-12-17
