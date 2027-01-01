@@ -1,3 +1,3 @@
 id,setup,name,side,entry_day,entry,stop,safety,tp1,tp2,size,events,state,result,ret_pct,closed_day,best_pct,opened
 S6|2026-12-03|short,S6,FVG/OB retest short,short,2026-12-03,52758.53,61365.00,66274.20,47482.68,30560.30,0.71,tp1,half taken,,,,22.7,2026-12-03
-S4|2026-12-27|long,S4,Sweep & reclaim,long,2026-12-27,49250.89,40782.16,37519.59,54175.98,79932.87,0.48,,open,,,,1.8,2026-12-27
+S4|2026-12-27|long,S4,Sweep & reclaim,long,2026-12-27,49250.89,40782.16,37519.59,54175.98,79932.87,0.48,,open,,,,4.9,2026-12-27
